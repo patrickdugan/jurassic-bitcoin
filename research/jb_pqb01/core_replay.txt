@@ -1,0 +1,8 @@
+lock 7bad128d9968b6256977061ea896b838fd2564a51d1dd6ecc9c95bc4c0d66788
+spend 0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757
+consensus accept | No error
+standard reject | Signature hash type missing or not understood
+strictenc reject | Signature hash type missing or not understood
+cleanstack reject | Stack size must be exactly one after execution
+nullfail reject | Signature must be zero for failed CHECK(MULTI)SIG operation
+const_scriptcode reject | Signature is found in scriptCode

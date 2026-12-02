@@ -1,0 +1,66 @@
+name: JB-PQB01 offline research qualification
+on:
+  pull_request:
+    paths:
+      - 'research/jb_pqb01/**'
+      - '.github/workflows/jb-pqb01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GYM: research/jb_pqb01
+      PQB: e99da3d2ed5d7e248bfdadb6f935ca837214572d
+      CORE: 4d7d5f6b79d4c11c47e7a828d81296918fd11d4d
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned sources and engines
+        shell: bash
+        run: |
+          set -euo pipefail
+          for spec in "bitcoin/bitcoin $CORE core" "fireblocks-labs/pqb $PQB pqb"; do
+            read -r repo pin dir <<< "$spec"
+            git init -q "$RUNNER_TEMP/$dir"
+            git -C "$RUNNER_TEMP/$dir" fetch -q --depth=1 "https://github.com/$repo.git" "$pin"
+            git -C "$RUNNER_TEMP/$dir" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$RUNNER_TEMP/$dir" rev-parse HEAD)" = "$pin"
+          done
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar -C "$RUNNER_TEMP" --zstd -xf "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/core.tar.gz" https://bitcoincore.org/bin/bitcoin-core-30.2/bitcoin-30.2-x86_64-linux-gnu.tar.gz
+          echo "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8  $RUNNER_TEMP/core.tar.gz" | sha256sum -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/core.tar.gz"
+      - name: Reproduce models and kernel-checked traces
+        run: |
+          set -euo pipefail
+          ulimit -v 6291456
+          python3 "$GYM/designs.py" "$RUNNER_TEMP/pqb" > "$RUNNER_TEMP/catalog.json"
+          diff -u "$GYM/catalog.json" "$RUNNER_TEMP/catalog.json"
+          python3 -m unittest discover -s "$GYM" -v
+          python3 "$GYM/verify_traces.py" "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" > "$RUNNER_TEMP/traces.jsonl"
+          diff -u "$GYM/datagoblin.jsonl" "$RUNNER_TEMP/traces.jsonl"
+          python3 "$GYM/scenarios.py" > "$RUNNER_TEMP/scenarios.json"
+          python3 "$GYM/check_scenarios.py" "$RUNNER_TEMP/scenarios.json"
+      - name: Replay historical script and run peerless regtest
+        run: |
+          set -euo pipefail
+          ulimit -v 6291456
+          bash "$GYM/build_replay.sh" "$RUNNER_TEMP/core" "$RUNNER_TEMP/build" | tee "$RUNNER_TEMP/core.log"
+          tail -n 8 "$RUNNER_TEMP/core.log" | diff -u "$GYM/core_replay.txt" -
+          python3 "$GYM/fixture_matrix.py" "$RUNNER_TEMP/pqb" "$RUNNER_TEMP/build/bin/jb_fixture_replay" > "$RUNNER_TEMP/matrix.json"
+          diff -u "$GYM/fixture_matrix.json" "$RUNNER_TEMP/matrix.json"
+          b="$RUNNER_TEMP/bitcoin-30.2/bin"
+          python3 "$GYM/regtest.py" "$b/bitcoind" "$b/bitcoin-cli" > "$RUNNER_TEMP/regtest.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jb-pqb01-qualification
+          path: |
+            ${{ runner.temp }}/regtest.json
+            ${{ runner.temp }}/core.log
+            ${{ runner.temp }}/traces.jsonl
+            ${{ runner.temp }}/scenarios.json

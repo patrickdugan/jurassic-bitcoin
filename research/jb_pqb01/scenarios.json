@@ -1,0 +1,127 @@
+{
+  "menu": [
+    {
+      "widths": [
+        12,
+        16,
+        16
+      ],
+      "ideal_grover_bits": 58.261406248918256,
+      "round_pass": [
+        0.7863037774512809,
+        0.9408455406201726
+      ],
+      "expected_pins": 1.3517342162076393,
+      "honest_log2_predicate_calls": 47.19761993854261
+    },
+    {
+      "widths": [
+        1,
+        2,
+        2
+      ],
+      "ideal_grover_bits": 63.05388749927884,
+      "round_pass": [
+        0.17543555222952623,
+        0.29773918494899054
+      ],
+      "expected_pins": 19.14460439849582,
+      "honest_log2_predicate_calls": 49.98068827626255
+    },
+    {
+      "widths": [
+        1,
+        1,
+        1
+      ],
+      "ideal_grover_bits": 64.05388749927883,
+      "round_pass": [
+        0.09194468903569879,
+        0.16198996721339337
+      ],
+      "expected_pins": 67.14060250100732,
+      "honest_log2_predicate_calls": 51.641458709718286
+    }
+  ],
+  "assumptions": {
+    "deadline_hours": 2,
+    "confirmations": 6,
+    "reorg_prob_per_cycle": 0.01,
+    "capital_sats": 100000000,
+    "annual_opportunity_rate": 0.05
+  },
+  "settlement": [
+    {
+      "share": 0.05,
+      "fee_rate": 4,
+      "priority_rate": 2,
+      "threshold": 4,
+      "eligible": true,
+      "p_first_by_deadline": 0.45118836390597356,
+      "expected_final_hours": 4.2087542087542085,
+      "lockup_sats": 2402.2569684670143,
+      "fixed_spend_fee_sats": 6032,
+      "fresh_witnesses_for_identical_rebroadcast": 0
+    },
+    {
+      "share": 0.05,
+      "fee_rate": 4,
+      "priority_rate": 5,
+      "threshold": 10,
+      "eligible": false,
+      "p_first_by_deadline": 0,
+      "expected_final_hours": null,
+      "lockup_sats": null,
+      "fixed_spend_fee_sats": 6032,
+      "fresh_witnesses_for_identical_rebroadcast": 0
+    },
+    {
+      "share": 0.1,
+      "fee_rate": 4,
+      "priority_rate": 2,
+      "threshold": 4,
+      "eligible": true,
+      "p_first_by_deadline": 0.698805788087798,
+      "expected_final_hours": 2.525252525252525,
+      "lockup_sats": 1441.3541810802085,
+      "fixed_spend_fee_sats": 6032,
+      "fresh_witnesses_for_identical_rebroadcast": 0
+    },
+    {
+      "share": 0.1,
+      "fee_rate": 4,
+      "priority_rate": 5,
+      "threshold": 10,
+      "eligible": false,
+      "p_first_by_deadline": 0,
+      "expected_final_hours": null,
+      "lockup_sats": null,
+      "fixed_spend_fee_sats": 6032,
+      "fresh_witnesses_for_identical_rebroadcast": 0
+    },
+    {
+      "share": 0.25,
+      "fee_rate": 4,
+      "priority_rate": 2,
+      "threshold": 4,
+      "eligible": true,
+      "p_first_by_deadline": 0.950212931632136,
+      "expected_final_hours": 1.5151515151515151,
+      "lockup_sats": 864.8125086481251,
+      "fixed_spend_fee_sats": 6032,
+      "fresh_witnesses_for_identical_rebroadcast": 0
+    },
+    {
+      "share": 0.25,
+      "fee_rate": 4,
+      "priority_rate": 5,
+      "threshold": 10,
+      "eligible": false,
+      "p_first_by_deadline": 0,
+      "expected_final_hours": null,
+      "lockup_sats": null,
+      "fixed_spend_fee_sats": 6032,
+      "fresh_witnesses_for_identical_rebroadcast": 0
+    }
+  ]
+}

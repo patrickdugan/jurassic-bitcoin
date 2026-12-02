@@ -1,0 +1,24 @@
+{
+  "reserve": {
+    "revision": "ee2449289b15366fd50d642c2d7b7bdc191d32ea",
+    "script": "experiments/cbm-lightinger-01/run.mjs",
+    "canonical_json_sha256": "adfc0ebba336ad6416e27931fa837c72fd9389f513b2c0e89385453aef929beb"
+  },
+  "stale_root": {
+    "individually_valid": 2,
+    "available_units": 1,
+    "accepted_with_single_successor": 1
+  },
+  "ratios": {
+    "rotating": 0.4592561638111158,
+    "independent": 1.1224489795918366,
+    "synchronized": 1.3430531732418525
+  },
+  "wire": {
+    "revision": "593bd9dbb3ba3cb991e654c4e415c896ac841bf9",
+    "script": "research/mnr05_bitvm3_ln_dlc/lightinger_reference.mjs",
+    "canonical_json_sha256": "2ae1ad309f169e3b668b887f13cacfc9473dc6f332e1cadb42f9a387060db7e5"
+  },
+  "route_txid": "5e72e4a7188c3c8906a7bc25b9986694c3497450d5a84d6972edf8d9184c1f8e",
+  "route_fee": 1000
+}
