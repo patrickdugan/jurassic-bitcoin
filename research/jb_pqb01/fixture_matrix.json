@@ -1,0 +1,56 @@
+[
+  {
+    "format": "v1",
+    "script_bytes": 4696,
+    "allowlist_lock_spend": [
+      true,
+      true
+    ],
+    "core_script_results": [
+      "lock 7bad128d9968b6256977061ea896b838fd2564a51d1dd6ecc9c95bc4c0d66788",
+      "spend 0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757",
+      "consensus accept | No error",
+      "standard reject | Signature hash type missing or not understood",
+      "strictenc reject | Signature hash type missing or not understood",
+      "cleanstack reject | Stack size must be exactly one after execution",
+      "nullfail reject | Signature must be zero for failed CHECK(MULTI)SIG operation",
+      "const_scriptcode reject | Signature is found in scriptCode"
+    ]
+  },
+  {
+    "format": "4887",
+    "script_bytes": 4887,
+    "allowlist_lock_spend": [
+      false,
+      false
+    ],
+    "core_script_results": [
+      "lock 4dc28fb1ad54ed5b45de7135d925ab1e99617c6ded6f7d79893abb82f136fdd2",
+      "spend d85acaefef4a4b82fb682238a03ece6088e620cd131437ffea041973b4ff723e",
+      "consensus accept | No error",
+      "standard reject | Signature hash type missing or not understood",
+      "strictenc reject | Signature hash type missing or not understood",
+      "cleanstack reject | Stack size must be exactly one after execution",
+      "nullfail reject | Signature must be zero for failed CHECK(MULTI)SIG operation",
+      "const_scriptcode reject | Signature is found in scriptCode"
+    ]
+  },
+  {
+    "format": "4908",
+    "script_bytes": 4908,
+    "allowlist_lock_spend": [
+      false,
+      false
+    ],
+    "core_script_results": [
+      "lock 0c3e8dfd332e35f61b29a6d3678d5b07e7cd22cdabd74cb8f0045eeb4140399f",
+      "spend 3b53187f7596428ef647b193812f9999d200486cccda226efd704a684def33af",
+      "consensus accept | No error",
+      "standard reject | Signature hash type missing or not understood",
+      "strictenc reject | Signature hash type missing or not understood",
+      "cleanstack reject | Stack size must be exactly one after execution",
+      "nullfail reject | Signature must be zero for failed CHECK(MULTI)SIG operation",
+      "const_scriptcode reject | Signature is found in scriptCode"
+    ]
+  }
+]

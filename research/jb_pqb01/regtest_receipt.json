@@ -1,0 +1,12 @@
+{
+  "engine": "/Satoshi:31.1.0/",
+  "chain": "regtest",
+  "daemon_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+  "actual_locking_script_bytes": 4696,
+  "lock_policy": "scriptpubkey",
+  "lock_confirmed": "6f5e354ba39e6282694fe6418b1e7535c7549ee4bae54afecd68259fd00d64ea",
+  "synthetic_positive_control": true,
+  "synthetic_spend_policy": "mempool-script-verify-flag-failed (Stack size must be exactly one after execution)",
+  "synthetic_spend_details": "mempool-script-verify-flag-failed (Stack size must be exactly one after execution), input 0 of 67e2b2ebe8320b5400eddfb5228d25677fe6ec318c11daca754baab3a8a69695 (wtxid 67e2b2ebe8320b5400eddfb5228d25677fe6ec318c11daca754baab3a8a69695), spending bb9018015ebd03b2d07021c2aa60eaae69132da57f2a5b850b9e5726a68ebbe0:1",
+  "synthetic_spend_confirmed": "0370b5cd63e7b382034a7218f81a0eab05aa301927fbd352fc0ef58d074d7eb0"
+}

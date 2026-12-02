@@ -1,0 +1,33 @@
+{
+  "backend": "ibm_marrakesh",
+  "shots_per_circuit": 512,
+  "plan": "open",
+  "max_execution_seconds": 30,
+  "ideal_probability_11": {
+    "independent": 0.25,
+    "correlated": 0.5,
+    "amplified_11": 1.0
+  },
+  "status": "DONE",
+  "counts": {
+    "independent": {
+      "11": 130,
+      "10": 116,
+      "00": 136,
+      "01": 130
+    },
+    "correlated": {
+      "11": 264,
+      "00": 234,
+      "10": 10,
+      "01": 4
+    },
+    "amplified_11": {
+      "11": 492,
+      "10": 11,
+      "00": 1,
+      "01": 8
+    }
+  },
+  "quantum_seconds": 3
+}
