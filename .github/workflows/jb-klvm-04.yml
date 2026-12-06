@@ -1,0 +1,58 @@
+name: JB-KLVM-04 partial domain and local-tree capacity
+on:
+  push:
+    branches: [research/jb-klvm-04]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay prior finite suites
+        run: |
+          set -euo pipefail
+          (cd research/jb-klvm-01 && python -m unittest test_jb_klvm01 -v && python finite_models.py --output /tmp/klvm01.json && diff -u finite-model-receipt.json /tmp/klvm01.json)
+          (cd research/jb-klvm-02 && python -m unittest test_review_preflight test_klvm02_audit -v && python klvm02_audit_models.py --output /tmp/klvm02.json && diff -u klvm02-audit-receipt.json /tmp/klvm02.json)
+          (cd research/jb-klvm-03 && python -m unittest test_rectangle_audit -v)
+      - name: Exact partial-domain and local-tree audit
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-04
+          python -m unittest test_partial_capacity -v
+          python partial_capacity.py | tee /tmp/klvm04.json
+          sha256sum /tmp/klvm04.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm04-finite
+          path: /tmp/klvm04.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check prior and new mathematical lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/jb-klvm-01/KeylessAuthSpec.lean | tee /tmp/klvm01.txt
+          lean research/jb-klvm-02/ReviewScope.lean | tee /tmp/klvm02-review.txt
+          lean research/jb-klvm-02/AuditCorrespondence.lean | tee /tmp/klvm02-audit.txt
+          lean research/jb-klvm-03/RectangleInformation.lean | tee /tmp/klvm03.txt
+          lean research/jb-klvm-04/PartialCapacity.lean | tee /tmp/klvm04-lean.txt
+          ! grep -q 'sorryAx\|Classical.choice' /tmp/klvm01.txt /tmp/klvm02-review.txt /tmp/klvm02-audit.txt /tmp/klvm03.txt /tmp/klvm04-lean.txt
+          test "$(wc -l < /tmp/klvm04-lean.txt)" -eq 11
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm04-lean
+          path: /tmp/klvm04-lean.txt
