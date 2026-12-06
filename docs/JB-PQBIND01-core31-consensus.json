@@ -1,0 +1,135 @@
+{
+  "schema": "jb-pqbind01-core31-consensus-v1",
+  "core_version": "/Satoshi:31.1.0/",
+  "chain": "regtest",
+  "confirmed_flows": {
+    "flow1_pq_dlc_quorum": {
+      "block_hash": "0b202d93b3cbb73ab998f5ebd3f7994c051365479c8c3329ac3a5e2d43de54b9",
+      "funding_txid": "60ea0fd845ce3f1e84a4a670548aae3dcac1d675e42aed5bc2dc26e737d3c95e",
+      "spend_txid": "6defbe458e9350db73e1e45fbecd912774368038fd218e1d577952f1b871209a",
+      "vsize": 260,
+      "pqbind_ok": true
+    },
+    "flow2_single_acp_batch_netting": {
+      "block_hash": "4ceada448455cf6bfe33c87b9669e6bdd2ca639f386995068d7f60318422bdfa",
+      "funding_txid": "6ba1c7248b415d363b12b86dd42328984055fe86d3022bec02e304c63c98a68e",
+      "spend_txid": "4aa2324e1cb6d4692023f33e6fa44a87d6cba8e33bb76f77ca6300171d3aa7dd",
+      "vsize": 757,
+      "pqbind_ok": true
+    },
+    "flow3_pq_2stage_vault": {
+      "unvault_block": "2eeea52c141ace8eb688b07c18952857641bf8b2574633beab2cb06b4a52f2af",
+      "unvault_txid": "779e36292436a4f4a718fa0ce341d0573e87547936d8b7d90306a501c2985a7e",
+      "unvault_vsize": 298,
+      "mature_csv_block": "03c47efcff49e5f5781222899701edccc6023ca683a816f5b49d094e31463d48",
+      "mature_csv_txid": "843be5f85a0b68fd34c06f51c63f7a02d28d41388f07e8ec5a03f92a74f8c7e6",
+      "mature_csv_vsize": 227,
+      "pqbind_unvault_ok": true,
+      "pqbind_mature_csv_ok": true
+    },
+    "flow4_oracle_equivocation_slash": {
+      "block_hash": "78de4bffd927039085e7338b5827f1fca0b42a1b01e60883bf41bf72dad4e1d8",
+      "funding_txid": "da3fb5a3a543e0cc95b7042ba5425b4f90910c2f7f2d8d9dd9ae834f3bca3c8a",
+      "slash_txid": "db253f3e4257ea6f6cb83581f5d0c23bc160fb933d03b761c8e5d0d404d350e2",
+      "vsize": 134
+    }
+  },
+  "differential_controls": [
+    {
+      "id": "CE1",
+      "description": "Unauthorized payout redirect on keyless PQ-DLC",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "PQBIND key commitment mismatch (wrong key, adaptor, flag, or outputs)"
+    },
+    {
+      "id": "CE5",
+      "description": "1-sat payout shave on PQ-DLC",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "PQBIND key commitment mismatch (wrong key, adaptor, flag, or outputs)"
+    },
+    {
+      "id": "ADV-6",
+      "description": "ALL|ACP at in_idx=1 (twin-UTXO burn guard)",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "MODE_ALL_ACP requires in_idx==0, got 1"
+    },
+    {
+      "id": "ADV-8b",
+      "description": "Corrupted oracle adaptor preimage",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "PQBIND key commitment mismatch (wrong key, adaptor, flag, or outputs)"
+    },
+    {
+      "id": "CE3",
+      "description": "Cross-input removal under SIGHASH_DEFAULT",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "WOTS+C digit sum 762 != 851"
+    },
+    {
+      "id": "CORE-CTRL-1",
+      "description": "Corrupted Taproot control-block parity",
+      "core_block_accepted": false,
+      "core_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Witness program hash mismatch), input 0 of 6defbe458e9350db73e1e45fbecd912774368038fd218e1d577952f1b871209a (wtxid 09b5cdc564f18b1cb290bfe49deda468f99de77046670b9493aa9bb55e0af5ef), spending 60ea0fd845ce3f1e84a4a670548aae3dcac1d675e42aed5bc2dc26e737d3c95e:0'}",
+      "pqbind_accepted": false,
+      "pqbind_reason": "control block Taproot commitment mismatch"
+    },
+    {
+      "id": "CORE-CTRL-2",
+      "description": "Premature CLTV refund (locktime < tip+144)",
+      "core_block_accepted": false,
+      "core_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Locktime requirement not satisfied), input 0 of 923a77ec2162c8dcac1546fa1070429a0320383492f7eadc0ec1efbac9203f9c (wtxid f04f6802dd405cfc015106508c85d09a77dc695c01229352b3c44ecff6d2ebd5), spending 60ea0fd845ce3f1e84a4a670548aae3dcac1d675e42aed5bc2dc26e737d3c95e:0'}",
+      "pqbind_accepted": false,
+      "pqbind_reason": "OP_CLTV unsatisfied: tx.locktime 110 < 254"
+    },
+    {
+      "id": "ADV-7",
+      "description": "SINGLE|ACP out-of-range (in_idx=1 >= len(vout)=1)",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "MODE_SINGLE_ACP out-of-range: in_idx=1 >= len(vout)=1"
+    },
+    {
+      "id": "CE2",
+      "description": "Sighash flag mutation (0x15 -> 0x14)",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "WOTS+C digit sum 837 != 851"
+    },
+    {
+      "id": "ADV-8a",
+      "description": "WOTS+C off-sum forgery (digit sum != 851)",
+      "core_block_accepted": true,
+      "core_error": null,
+      "pqbind_accepted": false,
+      "pqbind_reason": "WOTS+C digit sum 911 != 851"
+    },
+    {
+      "id": "CORE-CTRL-3",
+      "description": "Oversized witness item (529 B > 520 B)",
+      "core_block_accepted": false,
+      "core_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Push value size limit exceeded), input 0 of 779e36292436a4f4a718fa0ce341d0573e87547936d8b7d90306a501c2985a7e (wtxid 2d33af2b0ba427b11676232259bfe4c47c3d2b4e87578d6728d0c86d5ea5d132), spending fad6075c36d34b8b92297dc08b06a82b7fe1512add2a0b5b8081d6c85368797b:0'}",
+      "pqbind_accepted": false,
+      "pqbind_reason": "witness stack item > 520 B"
+    },
+    {
+      "id": "CORE-CTRL-4",
+      "description": "Premature 12-block CSV spend (sequence=2)",
+      "core_block_accepted": false,
+      "core_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Locktime requirement not satisfied), input 0 of 2b6a3018025c66065eff547e320bf27d4b29a1cf032b81581397687b5159b1b9 (wtxid c87f5624b2ee3426c17cf4c08b6eafe812ea7780b58185f281b7d50e61aa8d01), spending 779e36292436a4f4a718fa0ce341d0573e87547936d8b7d90306a501c2985a7e:0'}",
+      "pqbind_accepted": false,
+      "pqbind_reason": "OP_CSV unsatisfied: seq 2 < 12"
+    }
+  ]
+}

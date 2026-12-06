@@ -1,0 +1,349 @@
+{
+  "schema": "jb-pqbind01-testnet4-v1",
+  "policy_mode": "acceptnonstdtxn=1",
+  "chain": "testnet4",
+  "core_version": "/Satoshi:31.1.0/",
+  "tip": {
+    "height": 165026,
+    "hash": "000000006495cee44c8a48a821b2749156f0fc6d52ae137a5b035360e7822eb4"
+  },
+  "source_utxo": {
+    "txid": "8f9ce3863d474d998008edd66224c28b565e916cddefb83dc48cf7e35920fcb9",
+    "vout": 2,
+    "sats": 99294,
+    "confirmations": 1284
+  },
+  "flows": {
+    "flow1_pq_dlc_quorum": {
+      "description": "4-leaf P2TR PQ-DLC, 3-of-4 keyless hash-oracle quorum + ALL|ACP fee sponsor",
+      "funding_txid": "5e0b4e90e03b711f64d0cb34bead9365446b8cd82967e9a9d39c156c6ab6edb4",
+      "funding_vsize": 173,
+      "funding_tma_solo": {
+        "txid": "5e0b4e90e03b711f64d0cb34bead9365446b8cd82967e9a9d39c156c6ab6edb4",
+        "wtxid": "39812ab5e4044478ae54daa7c2b4513b3cccb1d9a3775bbe104ac9b2007f073e",
+        "allowed": true,
+        "vsize": 173
+      },
+      "settle_txid": "49bc887153f6025187ada9afd91e34119042c3d15a45ad17431474e7e9982a94",
+      "settle_wtxid": "3bcf5779e5e1a3486339cde142d216a0391ef5e387ca7beca698848326d2a43e",
+      "settle_vsize": 268,
+      "settle_weight": 1070,
+      "leaf_script_bytes": 142,
+      "oracle_witness_bytes_each": 33,
+      "pqbind_verdict": {
+        "ok": true,
+        "total_chain_hashes": 0,
+        "inputs": [
+          {
+            "in_idx": 0,
+            "ok": true,
+            "chain_hashes": 0
+          }
+        ]
+      },
+      "core_package_tma": [
+        {
+          "txid": "5e0b4e90e03b711f64d0cb34bead9365446b8cd82967e9a9d39c156c6ab6edb4",
+          "wtxid": "39812ab5e4044478ae54daa7c2b4513b3cccb1d9a3775bbe104ac9b2007f073e",
+          "allowed": true,
+          "vsize": 173
+        },
+        {
+          "txid": "49bc887153f6025187ada9afd91e34119042c3d15a45ad17431474e7e9982a94",
+          "wtxid": "3bcf5779e5e1a3486339cde142d216a0391ef5e387ca7beca698848326d2a43e",
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+          "reject_details": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades), input 0 of 49bc887153f6025187ada9afd91e34119042c3d15a45ad17431474e7e9982a94 (wtxid 3bcf5779e5e1a3486339cde142d216a0391ef5e387ca7beca698848326d2a43e), spending 5e0b4e90e03b711f64d0cb34bead9365446b8cd82967e9a9d39c156c6ab6edb4:0"
+        }
+      ]
+    },
+    "flow2_single_acp_batch_netting": {
+      "description": "3-party non-interactive SINGLE|ACP WOTS+C+Adaptor clearing + fee sponsor w/ change",
+      "funding_txid": "445e8b6736fc3f54a05156069a9e17dc728c7f5c406c63935516038ef768131c",
+      "funding_vsize": 259,
+      "funding_tma_solo": {
+        "txid": "445e8b6736fc3f54a05156069a9e17dc728c7f5c406c63935516038ef768131c",
+        "wtxid": "780f92be6ce447010ec88ee3d99873df2509249fdf7159b7e0440c0c652a7e73",
+        "allowed": true,
+        "vsize": 259
+      },
+      "clear_txid": "56fd42018e8028b8b2c5f8a9b8d585e722cec1b422f82097248b64eb6a88aeac",
+      "clear_wtxid": "e9920a69abf89a080a29717ee69b5599bd048a0d0f0521afc1c0193437bf8ef9",
+      "clear_vsize": 757,
+      "clear_weight": 3026,
+      "leaf_script_bytes_each": 35,
+      "witness_item_bytes_each": 501,
+      "wots_sign_metrics": [
+        {
+          "flags": "0x1e",
+          "sighash_type": "0x83",
+          "wots": {
+            "ctr": 44,
+            "trials": 45,
+            "sign_ms": 0.591,
+            "digit_sum": 851,
+            "payload_bytes": 468
+          },
+          "witness_item_bytes": 501
+        },
+        {
+          "flags": "0x1e",
+          "sighash_type": "0x83",
+          "wots": {
+            "ctr": 268,
+            "trials": 269,
+            "sign_ms": 1.042,
+            "digit_sum": 851,
+            "payload_bytes": 468
+          },
+          "witness_item_bytes": 501
+        },
+        {
+          "flags": "0x1e",
+          "sighash_type": "0x83",
+          "wots": {
+            "ctr": 48,
+            "trials": 49,
+            "sign_ms": 0.569,
+            "digit_sum": 851,
+            "payload_bytes": 468
+          },
+          "witness_item_bytes": 501
+        }
+      ],
+      "pqbind_verdict": {
+        "ok": true,
+        "total_chain_hashes": 2550,
+        "inputs": [
+          {
+            "in_idx": 0,
+            "ok": true,
+            "chain_hashes": 850
+          },
+          {
+            "in_idx": 1,
+            "ok": true,
+            "chain_hashes": 850
+          },
+          {
+            "in_idx": 2,
+            "ok": true,
+            "chain_hashes": 850
+          }
+        ]
+      },
+      "core_package_tma": [
+        {
+          "txid": "445e8b6736fc3f54a05156069a9e17dc728c7f5c406c63935516038ef768131c",
+          "wtxid": "780f92be6ce447010ec88ee3d99873df2509249fdf7159b7e0440c0c652a7e73",
+          "allowed": true,
+          "vsize": 259
+        },
+        {
+          "txid": "56fd42018e8028b8b2c5f8a9b8d585e722cec1b422f82097248b64eb6a88aeac",
+          "wtxid": "e9920a69abf89a080a29717ee69b5599bd048a0d0f0521afc1c0193437bf8ef9",
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+          "reject_details": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades), input 0 of 56fd42018e8028b8b2c5f8a9b8d585e722cec1b422f82097248b64eb6a88aeac (wtxid e9920a69abf89a080a29717ee69b5599bd048a0d0f0521afc1c0193437bf8ef9), spending 445e8b6736fc3f54a05156069a9e17dc728c7f5c406c63935516038ef768131c:0"
+        }
+      ]
+    },
+    "flow3_pq_2stage_vault": {
+      "description": "Cold WOTS+C ALL|ACP unvault forced into 12-block CSV P2TR output + fee sponsor",
+      "funding_txid": "00d13ec9ff875511c49315913cf7db38a0fcf64a92ba4b19b2976a74bc6b5e97",
+      "funding_vsize": 173,
+      "funding_tma_solo": {
+        "txid": "00d13ec9ff875511c49315913cf7db38a0fcf64a92ba4b19b2976a74bc6b5e97",
+        "wtxid": "114fff432e1e4021474d8be23b7552d9fab189e3551c2fcaba80fcf529c86a0a",
+        "allowed": true,
+        "vsize": 173
+      },
+      "unvault_txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+      "unvault_wtxid": "8a998c7b6289a2d95db7615a207f620f83d12bb4de750a1c1165a61878e53848",
+      "unvault_vsize": 298,
+      "unvault_weight": 1192,
+      "leaf_script_bytes": 35,
+      "witness_item_bytes": 469,
+      "wots_sign_metrics": {
+        "flags": "0x15",
+        "sighash_type": "0x81",
+        "wots": {
+          "ctr": 633,
+          "trials": 634,
+          "sign_ms": 1.829,
+          "digit_sum": 851,
+          "payload_bytes": 468
+        },
+        "witness_item_bytes": 469
+      },
+      "pqbind_verdict": {
+        "ok": true,
+        "total_chain_hashes": 850,
+        "inputs": [
+          {
+            "in_idx": 0,
+            "ok": true,
+            "chain_hashes": 850
+          }
+        ]
+      },
+      "core_package_tma": [
+        {
+          "txid": "00d13ec9ff875511c49315913cf7db38a0fcf64a92ba4b19b2976a74bc6b5e97",
+          "wtxid": "114fff432e1e4021474d8be23b7552d9fab189e3551c2fcaba80fcf529c86a0a",
+          "allowed": true,
+          "vsize": 173
+        },
+        {
+          "txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+          "wtxid": "8a998c7b6289a2d95db7615a207f620f83d12bb4de750a1c1165a61878e53848",
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+          "reject_details": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades), input 0 of 3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c (wtxid 8a998c7b6289a2d95db7615a207f620f83d12bb4de750a1c1165a61878e53848), spending 00d13ec9ff875511c49315913cf7db38a0fcf64a92ba4b19b2976a74bc6b5e97:0"
+        }
+      ]
+    },
+    "flow4_oracle_equivocation_slash_standard": {
+      "description": "Pure SHA256 P2TR oracle equivocation slash (0 KEYTYPE 0x51 -> standard even under default policy)",
+      "funding_txid": "34a24f8ff0f981182ee9688bb95b5665ea70e02586eb1579329a4b1483463de4",
+      "slash_txid": "e1c4fc80540be11a52f28abfc2c9e4285355c528633bfbdcdd4d0bbb177c50f3",
+      "slash_vsize": 134,
+      "leaf_script_bytes": 70,
+      "core_package_tma": [
+        {
+          "txid": "34a24f8ff0f981182ee9688bb95b5665ea70e02586eb1579329a4b1483463de4",
+          "wtxid": "171447f0fd6692b91700308cfea882472c52012c4d8815d88f918d08612fca5c",
+          "allowed": true,
+          "vsize": 142
+        },
+        {
+          "txid": "e1c4fc80540be11a52f28abfc2c9e4285355c528633bfbdcdd4d0bbb177c50f3",
+          "wtxid": "43c006f0c1ae2a01a76d847b6f5334b8f158d771205d606ee0c9fc90f8d17554",
+          "allowed": true,
+          "vsize": 134
+        }
+      ]
+    }
+  },
+  "adversarial_controls": [
+    {
+      "id": "CE1",
+      "description": "Unauthorized payout redirect on keyless PQ-DLC",
+      "txid": "43be8740e78902c052239cb352e54764c3c7b02a43b3c448dbe169dd369b2317",
+      "wtxid": "fe7fe07fa695952acddcf046d339ab146f72ed256439a7ee6c5de305c0ac5de9",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "PQBIND key commitment mismatch (wrong key, adaptor, flag, or outputs)"
+    },
+    {
+      "id": "CE2",
+      "description": "Sighash flag byte mutation (0x15 -> 0x14)",
+      "txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+      "wtxid": "aa5939a9fc8643214dfe6c6dff505f1d119dff968032d28e3dd650658d7a7ba2",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "WOTS+C digit sum 755 != 851"
+    },
+    {
+      "id": "CE3",
+      "description": "Cross-input removal under SIGHASH_DEFAULT",
+      "txid": "53dec35d30de5c0ac37ff1f576700ea5eb9deee4b5d30cccdabf4129f5c2408e",
+      "wtxid": "41d3e56818ecde7711f8709b523211f7c20c7bfe9909576bdb9b483ede7fd80d",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "WOTS+C digit sum 874 != 851"
+    },
+    {
+      "id": "CE5",
+      "description": "Single-fraud 1-sat payout shave on PQ-DLC",
+      "txid": "5a5e99980b98f0798035f31a5b4b8c8fb9e1bf52b577e3866f058f46b2562d06",
+      "wtxid": "4d9ac3ead216a936eb083c3edec1d93ba4a33d4ecfafe7d37754fb1142064e3f",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "PQBIND key commitment mismatch (wrong key, adaptor, flag, or outputs)"
+    },
+    {
+      "id": "ADV-6",
+      "description": "ALL|ACP placed at in_idx=1 (twin-UTXO burn guard)",
+      "txid": "1df5f96e23971034c9fce4e08fafe002b89e97dfa6deea06d938c7c0b72dbbc8",
+      "wtxid": "1283b7f48f483782d9774ea46eb0d93cd20b7fcd40a115a8e48d36f39a801bb6",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "MODE_ALL_ACP requires in_idx==0, got 1"
+    },
+    {
+      "id": "ADV-7",
+      "description": "SINGLE|ACP out-of-range (in_idx=1 >= len(vout)=1)",
+      "txid": "c707a2a75c608419953cdd4a0558dfb3e86197c5a913b9cc23ba0710d2ea61e0",
+      "wtxid": "456e637e4a0fffa00d2280dc35f9f71a84d06a87cefb2f0ec2e65798da1d363d",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "MODE_SINGLE_ACP out-of-range: in_idx=1 >= len(vout)=1"
+    },
+    {
+      "id": "ADV-8a",
+      "description": "WOTS+C off-sum forgery (digit sum != 851)",
+      "txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+      "wtxid": "17b5a954d32886ed4ec40f04769cc5fde70341b6d7504f4bc968c31d6c32f8d5",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "WOTS+C digit sum 768 != 851"
+    },
+    {
+      "id": "ADV-8b",
+      "description": "Corrupted oracle adaptor preimage on PQ-DLC",
+      "txid": "49bc887153f6025187ada9afd91e34119042c3d15a45ad17431474e7e9982a94",
+      "wtxid": "7483da7ecc3ca2f42342ed27d7ddce6c9e83b87a79326adbe8baa1da91ca4713",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Public key version reserved for soft-fork upgrades)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "PQBIND key commitment mismatch (wrong key, adaptor, flag, or outputs)"
+    },
+    {
+      "id": "CORE-CTRL-1",
+      "description": "Corrupted Taproot control-block parity",
+      "txid": "49bc887153f6025187ada9afd91e34119042c3d15a45ad17431474e7e9982a94",
+      "wtxid": "d6e1f0260ef7b9a4890567e236711c81da793ddca2039986b32fef5222fd5dce",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Witness program hash mismatch)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "control block Taproot commitment mismatch"
+    },
+    {
+      "id": "CORE-CTRL-2",
+      "description": "Premature CLTV refund (locktime < tip+144)",
+      "txid": "7678bc88c142aee42898ce9074980536100180c403e7c3cb91687ee7c92905af",
+      "wtxid": "53c688b2e6efa42915677b4855f4e840ec0593953a75a964d76f51c2289548b4",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Locktime requirement not satisfied)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "OP_CLTV unsatisfied: tx.locktime 165026 < 165170"
+    },
+    {
+      "id": "CORE-CTRL-3",
+      "description": "Oversized witness item (529 B > 520 B Tapscript limit)",
+      "txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+      "wtxid": "e2c707665fe649ff27377dc7a43982c272eb16698b884af5681b2d7f5fa04d03",
+      "core_spend_allowed": false,
+      "core_reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+      "pqbind_allowed": false,
+      "pqbind_reject_reason": "witness stack item > 520 B"
+    }
+  ],
+  "ce4_txid_stability": {
+    "honest_txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+    "mutated_witness_txid": "3c6f7cef5bcd0a3a13704fbd858a9a4327f06726f261a71ddc4e023f6213096c",
+    "txid_identical": true,
+    "honest_wtxid": "8a998c7b6289a2d95db7615a207f620f83d12bb4de750a1c1165a61878e53848",
+    "mutated_witness_wtxid": "aa5939a9fc8643214dfe6c6dff505f1d119dff968032d28e3dd650658d7a7ba2",
+    "wtxid_changed": true
+  },
+  "elapsed_seconds": 1.359
+}
