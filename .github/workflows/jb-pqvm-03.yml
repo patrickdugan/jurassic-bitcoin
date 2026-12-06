@@ -23,6 +23,7 @@ jobs:
         run: |
           set -o pipefail
           lean research/jb-pqvm-03/ClaimHistory.lean | tee /tmp/pqvm03-lean.txt
+          lean research/jb-pqvm-03/ClaimIsolation.lean | tee -a /tmp/pqvm03-lean.txt
           if grep -q 'sorryAx\|Classical.choice' /tmp/pqvm03-lean.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -31,7 +32,7 @@ jobs:
           path: /tmp/pqvm03-lean.txt
   core:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,11 +55,13 @@ jobs:
         run: |
           mkdir -p /tmp/pqvm03
           python research/jb-pqvm-03/disclosure_history.py /tmp/pqsb/pqai-btc-everything/implementation-app /tmp/pqvm03/history.json
-      - name: Hash receipt
+      - name: Native fixed-claim identity isolation
+        run: python research/jb-pqvm-03/claim_isolation.py /tmp/pqsb/pqai-btc-everything/implementation-app /tmp/pqvm03/isolation.json
+      - name: Hash receipts
         if: always()
         run: |
           cd /tmp/pqvm03
-          sha256sum history.json > SHA256SUMS
+          sha256sum history.json isolation.json > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
