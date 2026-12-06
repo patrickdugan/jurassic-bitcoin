@@ -71,12 +71,14 @@ theorem replayRun {S Q A : Type} {step : S → Step S Q A}
   | advance hs _ ih =>
     intro hc
     exact .advance hs (ih hc)
-  | ask hs hw hk _ ih =>
+  | @ask f b s q k a t tail hs hw hk hrun ih =>
     intro hc
-    apply Run.ask hs (hc _ (by simp)) hw hk
-    apply ih
-    intro e he
-    exact hc e (List.mem_cons.mpr (Or.inr he))
+    have hhead : oracle q = some a :=
+      hc (q,a) (List.mem_cons.mpr (Or.inl rfl))
+    have htail : Consistent oracle tail := by
+      intro e he
+      exact hc e (List.mem_cons.mpr (Or.inr he))
+    exact .ask hs hhead hw hk (ih htail)
 
 theorem traceCharacterization {S Q A : Type}
     (step : S → Step S Q A) (weight : Q → A → Nat)
@@ -143,27 +145,32 @@ theorem boundedTraceComplete {E : Type}
   induction n generalizing b xs with
   | zero =>
     cases xs with
-    | nil => simp [boundedTraces]
-    | cons e tail => simp only [List.length_cons] at hlen; omega
+    | nil => exact List.mem_cons.mpr (Or.inl rfl)
+    | cons e tail =>
+      exact False.elim (Nat.not_succ_le_zero _ hlen)
   | succ n ih =>
     cases xs with
-    | nil => simp [boundedTraces]
+    | nil => exact List.mem_cons.mpr (Or.inl rfl)
     | cons e tail =>
-      have he : e ∈ alphabet := ha e (by simp)
-      have ht : tail.length ≤ n := by simp only [List.length_cons] at hlen; omega
-      have hw : weight e ≤ b := by simp only [totalWeight] at hcost; omega
-      have hb : totalWeight weight tail ≤ b-weight e := by
-        simp only [totalWeight] at hcost
-        omega
+      have he : e ∈ alphabet := ha e (List.mem_cons.mpr (Or.inl rfl))
+      have ht : tail.length ≤ n := Nat.le_of_succ_le_succ hlen
+      have hsum : weight e + totalWeight weight tail ≤ b := hcost
+      have hw : weight e ≤ b :=
+        Nat.le_trans (Nat.le_add_right _ _) hsum
+      have hb : totalWeight weight tail ≤ b-weight e :=
+        Nat.le_sub_of_add_le (by rw [Nat.add_comm]; exact hsum)
       have hall : ∀ v, v ∈ tail → v ∈ alphabet := by
         intro v hv
         exact ha v (List.mem_cons.mpr (Or.inr hv))
-      simp only [boundedTraces]
+      change e::tail ∈ [] :: alphabet.flatMap (fun a =>
+        if weight a ≤ b then
+          (boundedTraces alphabet weight n (b-weight a)).map (List.cons a)
+        else [])
       apply List.mem_cons.mpr
       right
       apply List.mem_flatMap.mpr
       refine ⟨e,he,?_⟩
-      simp only [if_pos hw]
+      rw [if_pos hw]
       exact List.mem_map.mpr ⟨tail,ih (b-weight e) tail ht hb hall,rfl⟩
 
 theorem boundedTraceSound {E : Type}

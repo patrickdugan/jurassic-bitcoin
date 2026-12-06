@@ -1,0 +1,3 @@
+# CI errata
+
+Initial [run 47709343358](https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47709343358): all finite tests passed, with 37,422 run/replay cases, 1,386 existential rectangle checks, 45 counting cases, and zero mismatches. Lean rejected an unresolved transcript-head metavariable in replayRun; boundedTraceComplete also reported Classical.choice. The repair names the head pair explicitly and replaces generic tactic-based enumeration completeness with constructive membership proofs and elementary Nat inequalities. No theorem statement, operational rule or finite fixture changed.
