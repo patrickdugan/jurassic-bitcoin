@@ -1,0 +1,53 @@
+{
+  "schema": "jb-klvm-02-ci-verdict-v1",
+  "source_commit": "7fa23436c251ecbca8f345efc67c5a387bbea1ef",
+  "prepared_review_commit": "75629f9d659ee30898e540e8246fb1634b5a3aec",
+  "preserved_baseline_commit": "3929dbf1b936c5cb2fa53fc58c92c0c5c12c8bcb",
+  "run_id": 47672639309,
+  "run_url": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47672639309",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": {
+    "finite-models": {
+      "id": 146155076196,
+      "conclusion": "success",
+      "artifact_id": 15997317799,
+      "artifact_name": "klvm02-finite-models",
+      "artifact_digest": "sha256:7017e5e3a15523ff3fb776703912298ade84a12f9b234b924f816b10993c1301",
+      "checks": [
+        "research/jb-klvm-01 test_jb_klvm01 (6/6 OK) + exact finite-model-receipt.json diff",
+        "research/jb-klvm-02 test_review_preflight (5/5 OK) + review_preflight.py",
+        "research/jb-klvm-02 test_klvm02_audit (5/5 OK) + exact klvm02-audit-receipt.json diff",
+        "audited-theorem-verdicts.json integrity (21 baseline + 15 new audit entries)"
+      ]
+    },
+    "lean": {
+      "id": 146155076059,
+      "conclusion": "success",
+      "lean_version": "4.19.0",
+      "artifact_id": 15997815589,
+      "artifact_name": "klvm02-lean",
+      "artifact_digest": "sha256:81a4d6bfe8e359d9e31f4fa210f01acfa585879fa5bcb8978e9be9b9bed7c523",
+      "notice": "40/40 theorems verified (21 baseline + 4 preflight + 15 audit: 11 zero-axiom, 4 propext-only, 0 sorryAx, 0 Classical.choice)",
+      "klvm02_audit_zero_axioms": [
+        "JBKLVM02.concreteForwardOutputBlindTransfer",
+        "JBKLVM02.concreteTapscriptAbortNotCatchable",
+        "JBKLVM02.concreteSharedSlotBreaksRealizability",
+        "JBKLVM02.concreteByteConstraintBlocksNaiveResign",
+        "JBKLVM02.compileSSI_sound",
+        "JBKLVM02.computationalBindingWithProvenance",
+        "JBKLVM02.computationalUnforgeabilityBreaksPublicCompleteness",
+        "JBKLVM02.multiInputValueAccounting",
+        "JBKLVM02.appendedOutputBreaksSingleRowFence",
+        "JBKLVM02.conditionalInlineVerifierObstruction",
+        "JBKLVM02.stockValidityVsUpgradedEnforcement"
+      ],
+      "klvm02_audit_propext_only": [
+        "JBKLVM02.ssiWitnessRealizability",
+        "JBKLVM02.concreteEndToEndSSIRealizability",
+        "JBKLVM02.finiteMenuMissesUnboundedTarget",
+        "JBKLVM02.fixedPointExistsYetUnreachableByBoundedQueries"
+      ]
+    }
+  }
+}
