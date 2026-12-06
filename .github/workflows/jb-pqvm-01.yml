@@ -1,0 +1,80 @@
+name: JB-PQVM-01 no-soft-fork binding and dispute boundary
+on:
+  push:
+    branches: [research/jb-pqvm-01]
+    paths:
+      - "research/jb-pqvm-01/**"
+      - ".github/workflows/jb-pqvm-01.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay finite model
+        run: |
+          cd research/jb-pqvm-01
+          node finite_model.js > /tmp/replayed.json
+          diff -u finite-model-receipt.json /tmp/replayed.json
+      - name: Check native harness syntax
+        run: python -m py_compile research/jb-pqvm-01/native_regtest.py
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check abstract authorization boundary
+        run: |
+          set -o pipefail
+          lean --version
+          lean research/jb-pqvm-01/Authorization.lean | tee /tmp/lean-receipt.txt
+          if grep -q 'sorryAx' /tmp/lean-receipt.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm-finite-lean
+          path: |
+            /tmp/replayed.json
+            /tmp/lean-receipt.txt
+  stock-core-and-pqsb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch verified Core 30.2 release
+        run: |
+          curl -fsSL --retry 3 -o /tmp/bitcoin-core.tar.gz https://bitcoincore.org/bin/bitcoin-core-30.2/bitcoin-30.2-x86_64-linux-gnu.tar.gz
+          echo "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8  /tmp/bitcoin-core.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/bitcoin-core.tar.gz -C /tmp
+          echo "BITCOIN_BIN=/tmp/bitcoin-30.2/bin" >> "$GITHUB_ENV"
+      - name: Fetch immutable upstream Espresso PQSB
+        run: |
+          git init -q /tmp/pqsb
+          git -C /tmp/pqsb remote add origin https://github.com/EspressoSystems/PQSB.git
+          git -C /tmp/pqsb fetch --depth 1 origin 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          git -C /tmp/pqsb checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/pqsb rev-parse HEAD)" = 944bc932151ea61bfd4774b6855a36a2b96b62bb
+      - name: Native PQSB, historical inclusion and dispute controls
+        run: |
+          mkdir -p /tmp/pqvm
+          python research/jb-pqvm-01/native_regtest.py /tmp/pqsb/pqai-btc-everything/implementation-app /tmp/pqvm/native.json
+      - name: Hash receipts
+        if: always()
+        run: |
+          if [ -f /tmp/pqvm/native.json ]; then
+            cd /tmp/pqvm
+            sha256sum native.json > SHA256SUMS
+            cat SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm-native
+          path: /tmp/pqvm/
+          if-no-files-found: warn
