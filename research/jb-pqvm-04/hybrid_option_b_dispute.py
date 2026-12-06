@@ -290,8 +290,12 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode, observer=None) 
     sw_wit, sw_stats = solve_p2wsh(safe_lock, safe_script, sweep_tx, SAFE_SATS, 0xFFFFFFFD, pr, pins, ecc, sc)
     sweep_tx.inputs[0].witness = sw_wit + [safe_script]
     if observer is not None:
-        observer.register(node, disprove_a.txid(), 0, b_dis_a, SAFE_SATS, safe_spk,
-                          sweep_tx.txid(), 0, VAULT_SATS, vault_spk, RESERVE_SATS)
+        observer.register(
+            node, disprove_a.txid(), 0, b_dis_a, SAFE_SATS, safe_spk,
+            sweep_tx.txid(), 0, VAULT_SATS, vault_spk, RESERVE_SATS,
+            reserve_info=(ft_res, fi_res, b_fund, res_spk),
+            dispute_info=(a["assert"].txid(), 0, ASSERT_SATS, a["spk"], P2A_SATS, P2A_SPK),
+        )
         observer.capture(node, "safe_holding")
     r_sweep = node.relay(sweep_tx)
     ck("stage2_sweep_to_legacy_vault_rejected_by_std_mempool",

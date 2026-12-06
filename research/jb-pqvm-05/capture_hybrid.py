@@ -58,11 +58,14 @@ class Observer:
             raise RuntimeError("isolated node required")
 
     def register(self, node, safe_txid, safe_vout, safe_block, safe_sats, safe_spk,
-                 terminal_txid, terminal_vout, terminal_sats, terminal_spk, reserve_sats):
+                 terminal_txid, terminal_vout, terminal_sats, terminal_spk, reserve_sats,
+                 reserve_info=None, dispute_info=None):
         self.require_isolated(node)
         if self.pins is not None:
             raise RuntimeError("pins already registered")
         self.safe_block = safe_block
+        self.reserve_block = None
+        recovery_debit = reserve_sats - safe_sats
         self.pins = {
             "schema": "jb-pqvm04-native-capture-v1",
             "profile": "reduced_cpu_fixture",
@@ -72,9 +75,36 @@ class Observer:
             "safe_sats": safe_sats, "safe_script_sha256": sha(safe_spk),
             "terminal_txid": terminal_txid, "terminal_vout": terminal_vout,
             "terminal_sats": terminal_sats, "terminal_script_sha256": sha(terminal_spk),
-            "recovery_debit": reserve_sats-safe_sats,
-            "sweep_fee": safe_sats-terminal_sats,
+            "recovery_debit": recovery_debit,
+            "sweep_fee": safe_sats - terminal_sats,
         }
+        if reserve_info is not None:
+            r_txid, r_vout, r_block, r_spk = reserve_info
+            self.reserve_block = r_block
+            self.anchor(node, r_block)
+            self.pins.update({
+                "reserve_txid": r_txid,
+                "reserve_vout": r_vout,
+                "reserve_script_sha256": sha(r_spk),
+                "reserve_block": r_block,
+            })
+        if dispute_info is not None:
+            a_txid, a_vout, a_sats, a_spk, anc_sats, anc_spk = dispute_info
+            assert_fee = reserve_sats - a_sats
+            disprove_fee = a_sats - safe_sats - anc_sats
+            if assert_fee < 0 or disprove_fee < 0 or assert_fee + disprove_fee + anc_sats != recovery_debit:
+                raise RuntimeError("nonconserving dispute fee/anchor breakdown")
+            self.pins.update({
+                "assert_txid": a_txid,
+                "assert_vout": a_vout,
+                "assert_sats": a_sats,
+                "assert_script_sha256": sha(a_spk),
+                "assert_fee_sats": assert_fee,
+                "anchor_vout": 1,
+                "anchor_sats": anc_sats,
+                "anchor_script_sha256": sha(anc_spk),
+                "disprove_fee_sats": disprove_fee,
+            })
         write_fields(self.dest / "pins.tsv", self.pins)
 
     def set_terminal_block(self, block):
@@ -131,6 +161,12 @@ class Observer:
         if terminal:
             fields.update(spent_safe_hash=self.safe_block,
                           spent_safe_height=self.anchor(node, self.safe_block))
+        if name == "reorg_to_reserve" and self.reserve_block is not None:
+            res = self.output(node, "reserve", self.reserve_block, h)
+            if not res:
+                raise RuntimeError("original reserve UTXO not restored on reorg_to_reserve")
+            fields["reserve_present"] = 1
+            fields.update(res)
         if node.call("getbestblockhash") != tip:
             raise RuntimeError("chain tip changed during observation")
         write_fields(self.dest / (name+".tsv"), fields)
