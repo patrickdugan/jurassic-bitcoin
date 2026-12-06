@@ -11,7 +11,10 @@ theorem evalAppend {S : Type} (step : Nat → S → S) (i a b : Nat) (s : S) :
     evalSteps step (i+a) (evalSteps step i s a) b := by
   induction b with
   | zero => simp [evalSteps]
-  | succ b ih => simp only [Nat.add_succ, evalSteps, ih, Nat.add_assoc]
+  | succ b ih =>
+    change step (i + (a+b)) (evalSteps step i s (a+b)) =
+      step ((i+a)+b) (evalSteps step (i+a) (evalSteps step i s a) b)
+    rw [ih, Nat.add_assoc]
 
 -- An indexed sequence of locally verified segments, with exact shared
 -- boundary states. The premises represent actual verification, not merely
