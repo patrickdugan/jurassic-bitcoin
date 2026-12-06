@@ -1,0 +1,8 @@
+# JB-KLVM-03 follow-on mathematical review
+
+1. Independently replay this package and review the eligible-grid and proof-specific soundness assumptions. Verify the rectangle/coloring equivalence and sharp error-count formula for partial completeness, including overlapping covers.
+2. Formalize the finite-cardinality and full minimization corollaries in Lean, preserving the elementary proof and exact distinction from computational soundness. Check variable-length transcript conventions and fixed versus adaptive public randomness.
+3. For a defensively specified abstract non-SSI language, state a forward representation theorem from a fixed execution to local consistency constraints, and identify all shared data that must be counted. Use source inspection and bounded abstract logic, not transaction-generation experiments. Treat global eligibility and witness realization explicitly.
+4. Identify a defensible upper bound on shared transcript cardinality for a narrowly defined resource-bounded language. Only combine the bound with the rectangle result after verifying its hypotheses. A bit count alone does not imply an opcode count. If no such upper bound follows, record the precise gap.
+5. Compare the resulting abstract information interface with the already documented proposed TXCOMMIT design. Keep stock consensus, proposed extensions, proof-system soundness, and miner policy separate. No mainnet actions, signing, or cryptographic search; no presigned graph optimization.
+6. Push the next research bundle with theorem statements, premises, reproducible finite receipts, CI results and unresolved assumptions.

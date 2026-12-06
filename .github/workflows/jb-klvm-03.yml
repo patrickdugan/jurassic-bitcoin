@@ -1,0 +1,60 @@
+name: JB-KLVM-03 rectangle information bounds
+on:
+  push:
+    branches: [research/jb-klvm-03]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay earlier finite models
+        run: |
+          set -euo pipefail
+          (cd research/jb-klvm-01 && python -m unittest test_jb_klvm01 -v && python finite_models.py --output /tmp/klvm01.json && diff -u finite-model-receipt.json /tmp/klvm01.json)
+          (cd research/jb-klvm-02 && python -m unittest test_review_preflight test_klvm02_audit -v && python klvm02_audit_models.py --output /tmp/klvm02.json && diff -u klvm02-audit-receipt.json /tmp/klvm02.json)
+      - name: Exact rectangle-cover and sharp count audit
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-03
+          python -m unittest test_rectangle_audit -v
+          python rectangle_audit.py | tee /tmp/klvm03.json
+          sha256sum /tmp/klvm03.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm03-finite
+          path: /tmp/klvm03.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check preserved and new abstract lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/jb-klvm-01/KeylessAuthSpec.lean | tee /tmp/klvm01.txt
+          lean research/jb-klvm-02/ReviewScope.lean | tee /tmp/klvm02-review.txt
+          lean research/jb-klvm-02/AuditCorrespondence.lean | tee /tmp/klvm02-audit.txt
+          lean research/jb-klvm-03/RectangleInformation.lean | tee /tmp/klvm03-lean.txt
+          ! grep -q 'sorryAx\|Classical.choice' /tmp/klvm01.txt /tmp/klvm02-review.txt /tmp/klvm02-audit.txt /tmp/klvm03-lean.txt
+          test "$(wc -l < /tmp/klvm03-lean.txt)" -eq 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm03-lean
+          path: |
+            /tmp/klvm01.txt
+            /tmp/klvm02-review.txt
+            /tmp/klvm02-audit.txt
+            /tmp/klvm03-lean.txt
