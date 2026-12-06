@@ -1,0 +1,165 @@
+{
+  "schema": "jb-klvm-01-evidence-inventory-v1",
+  "work_package": "JB-KLVM-01",
+  "base_commit": "c30bd301946d83cda89ef177cf564a8c7bfaaf59",
+  "scope": "Theoretical research, Lean 4.19.0 formalization, synthetic finite models, and reused empirical controls. Real funds and production deployment are strictly out of scope.",
+  "source_bundles": [
+    {
+      "id": "spiral-keyless-checksig",
+      "repo": "patrickdugan/Spiral",
+      "commit": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG",
+      "url": "https://github.com/patrickdugan/Spiral/tree/c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861/BIPSpace/Keyless-CHECKSIG"
+    },
+    {
+      "id": "spiral-private-signet",
+      "repo": "patrickdugan/Spiral",
+      "commit": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "Private Signet",
+      "url": "https://github.com/patrickdugan/Spiral/tree/c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861/Private%20Signet"
+    },
+    {
+      "id": "jb-ossification-grants",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "commit": "1444bd4a73cf028c6d88f6a8a6dd58443e26ee68",
+      "path": "docs/grants",
+      "url": "https://github.com/patrickdugan/jurassic-bitcoin/tree/1444bd4a73cf028c6d88f6a8a6dd58443e26ee68/docs/grants"
+    },
+    {
+      "id": "jb-fad05",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "commit": "1444bd4a73cf028c6d88f6a8a6dd58443e26ee68",
+      "path": "docs/JB-FAD05.md",
+      "url": "https://github.com/patrickdugan/jurassic-bitcoin/blob/1444bd4a73cf028c6d88f6a8a6dd58443e26ee68/docs/JB-FAD05.md"
+    },
+    {
+      "id": "jb-pqvm-04",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "commit": "a63ec2836182142522e5ea1b12ff392534a9e69a",
+      "path": "research/jb-pqvm-04",
+      "url": "https://github.com/patrickdugan/jurassic-bitcoin/tree/a63ec2836182142522e5ea1b12ff392534a9e69a/research/jb-pqvm-04"
+    },
+    {
+      "id": "jb-pqvm-05",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "commit": "c30bd301946d83cda89ef177cf564a8c7bfaaf59",
+      "path": "research/jb-pqvm-05",
+      "url": "https://github.com/patrickdugan/jurassic-bitcoin/tree/c30bd301946d83cda89ef177cf564a8c7bfaaf59/research/jb-pqvm-05"
+    }
+  ],
+  "empirical_controls": [
+    {
+      "id": "CTRL-FAD03A",
+      "ci_runs": [44995003647],
+      "oracle": "unmodified Bitcoin Core 30.2 regtest (miner-direct)",
+      "key_metrics": {
+        "sighash_bytes_tested": 256,
+        "accepted_direct_block": 248,
+        "rejected_under_59b_gate": 8,
+        "payout_alias_0x82_honest_block": "33a2a3a3a77e8d57d18065c1a9e3f8cc3c932c0f5be162961a7eeb18145e0af5",
+        "payout_alias_0x82_theft_block": "1f052d5b7803fcc663eed5da63fe534dbca0856c901cea627968aceb67fa4f46"
+      },
+      "preserved_qualification": "Toy 59-byte gate on isolated regtest only; demonstrates consensus-accepted output-blind aliasing."
+    },
+    {
+      "id": "CTRL-FAD04",
+      "ci_runs": [44993684844],
+      "oracle": "unmodified Bitcoin Core 30.2 regtest (miner-direct)",
+      "key_metrics": {
+        "locking_script_bytes": 2150,
+        "nonpush_ops": 120,
+        "spend_tx_bytes": 499,
+        "confirmed_spend_txid": "fc30e42869e54e873b77b43e33eaa59eebfd833eb7cba8d0d1a3efc8fdf14faf"
+      },
+      "preserved_qualification": "Toy 15.95-bit subset space; CI policy is a research fixture; no on-chain BitVM enforcement."
+    },
+    {
+      "id": "CTRL-FAD05",
+      "ci_runs": [45012434031, 45015858932, 45016723978],
+      "oracle": "unmodified Bitcoin Core 30.2 / 31.1 + bitcoin-rs dd6c2040 regtest (miner-direct)",
+      "key_metrics": {
+        "locking_script_bytes": 2695,
+        "counted_ops": 182,
+        "max_ops": 201,
+        "two_engine_local_comparisons": 312,
+        "two_engine_disagreements": 0,
+        "counterexamples_confirmed": ["CE1", "CE2", "CE3", "CE4", "CE5"],
+        "honest_ci_txid": "def45c21c0d18299e5dfb3462d5583ad96db86f8b7f880f4cd9c2eaf36d3ce3f",
+        "front_run_ci_txid": "e612f1bc24977b03034c6885e8f02c5634a5379364a0eca91cfc494952a2e8e3",
+        "unauthorized_ci_txid": "e0b0693f1074a82ef23f928f3125f516f7c33bd2a8b919c7118e61d409358eee"
+      },
+      "preserved_qualification": "Toy 15.95-bit subset space (not a security level); HORS key K is a setup secret; no BitVM disprove circuit built; CONST_SCRIPTCODE blocks mempool relay even with -acceptnonstdtxn=1."
+    },
+    {
+      "id": "CTRL-PQVM04",
+      "ci_runs": [47642637153],
+      "oracle": "unmodified Bitcoin Core 31.1 regtest (-acceptnonstdtxn=0)",
+      "key_metrics": {
+        "total_checks_passed": 77,
+        "local_receipt_sha256": "8baed1e3618ec37f32fec2abb4abda2aa3ec5a75f81cc7093049b141d38b2fed",
+        "d58_script_bytes": 105,
+        "d58_ops": 16,
+        "d58_honest_tries": 186833,
+        "d58_theft_tries": 24256,
+        "d59_16trial_ratio": 0.549,
+        "lean_theorems_zero_axioms": 9
+      },
+      "preserved_qualification": "Empirical evidence for the specific single-round fixed-subset public-pool construction; legacy_four live spend uses REDUCED_D_FOR_CPU_CI D=(59,59,59,59); isolated regtest only."
+    },
+    {
+      "id": "CTRL-SPIRAL-SIGNET",
+      "ci_runs": [45143128356, 45187341988, 45209526517, 45282607416, 45326772649],
+      "oracle": "patched Bitcoin Core d0f6d995 (-keylessresearch=1) vs. unpatched & stock Core 30.2 / 31.1",
+      "key_metrics": {
+        "ab_regtest_trials": 37,
+        "ab_csfs_regtest_trials": 55,
+        "shz_k1_regtest_trials": 19,
+        "shz_k2_regtest_trials": 26,
+        "shz_k2_book_leaves": 8282,
+        "k4_ci_settlement_txid": "6450a38eaa6926ce55f58534534a1b210312991a97f91b02255365d74574a3bb"
+      },
+      "preserved_qualification": "Private Signet / regtest only; requires unactivated soft-fork opcodes (TXCOMMIT, OP_CAT, P2MR, CSFS); stock legacy node accepts C1 theft and forks; CSFS lab restricted to 32-byte messages."
+    },
+    {
+      "id": "CTRL-SPIRAL-CIRCLE",
+      "ci_runs": [43168685081],
+      "oracle": "patched Bitcoin Core d0f6d995 VerifyScript with opt-in CAT, TXCOMMIT, restricted P2MR flags",
+      "key_metrics": {
+        "linked_core_transitions": 72,
+        "total_vectors": 223,
+        "accepted_as_expected": 76,
+        "rejected_as_expected": 147,
+        "compiled_upstream_verifier_bytes": 3104345,
+        "sum_contract_script_bytes": 3270088,
+        "sum_linked_transaction_weight": 3437720,
+        "maximum_initial_stack_items": 971,
+        "start_value_sats": 10000000,
+        "fee_per_transition_sats": 10000,
+        "terminal_value_sats": 9280000
+      },
+      "preserved_qualification": "Upstream 32-row Fibonacci PLONK example with 8 query groups; no production security estimate; synthetic initial UTXO; no block mining or relay-policy testing."
+    },
+    {
+      "id": "CTRL-PQBIND01",
+      "ci_runs": [],
+      "oracle": "unmodified Bitcoin Core 31.1 testnet4 (testmempoolaccept, nothing broadcast) + regtest generateblock",
+      "key_metrics": {
+        "tapscript_std_item_cliff_bytes": 80,
+        "nonliftable_mempool_flag": "SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_PUBKEYTYPE",
+        "softfork_containment_controls": ["CE1", "CE2", "CE3", "CE5", "ADV-6", "ADV-7", "ADV-8a", "ADV-8b"]
+      },
+      "preserved_qualification": "Soft-fork containment matrix; nothing broadcast to testnet4; stock consensus accepts all unknown-keytype spends."
+    }
+  ],
+  "klvm01_deliverables": {
+    "lean_version": "4.19.0",
+    "lean_theorems_total": 21,
+    "lean_theorems_zero_axioms": 18,
+    "lean_theorems_propext_only": 3,
+    "lean_sorry_count": 0,
+    "lean_classical_choice_count": 0,
+    "finite_model_unit_tests": 6,
+    "exhaustive_depth2_sodt_checked": 202,
+    "regime_b1_equal_density_pairs": 1274
+  }
+}

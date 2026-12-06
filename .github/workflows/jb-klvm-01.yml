@@ -1,0 +1,55 @@
+name: JB-KLVM-01 keyless BitVM authorization spec and obstruction proofs
+on:
+  push:
+    branches: [research/jb-klvm-01]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run JB-KLVM-01 finite-model tests and verify deterministic receipt
+        run: |
+          set -o pipefail
+          cd research/jb-klvm-01
+          python -m unittest test_jb_klvm01 -v
+          python finite_models.py --output /tmp/klvm01-finite-model-receipt.json
+          diff -u finite-model-receipt.json /tmp/klvm01-finite-model-receipt.json
+          python -c "import json; d=json.load(open('evidence-inventory.json')); assert d['schema']=='jb-klvm-01-evidence-inventory-v1'"
+      - name: Verify base JB-PQVM-05 tests remain green
+        run: |
+          cd research/jb-pqvm-05
+          python -m unittest test_assumption_audit -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm01-finite-models
+          path: /tmp/klvm01-finite-model-receipt.json
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check KeylessAuthSpec.lean and audit axioms
+        run: |
+          set -o pipefail
+          lean --version
+          lean research/jb-klvm-01/KeylessAuthSpec.lean | tee /tmp/klvm01-lean.txt
+          ! grep -q 'sorryAx\|Classical.choice\|Quot.sound' /tmp/klvm01-lean.txt
+          test "$(wc -l < /tmp/klvm01-lean.txt)" -eq 21
+          echo "::notice title=JB-KLVM-01 Lean::21/21 theorems verified (18 zero-axiom, 3 propext-only, 0 sorryAx, 0 Classical.choice)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm01-lean
+          path: /tmp/klvm01-lean.txt

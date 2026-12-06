@@ -1,0 +1,25 @@
+# Lean 4.19.0 Kernel Verification Receipt for JB-KLVM-01
+# Tool: Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+# Command: lean research/jb-klvm-01/KeylessAuthSpec.lean
+
+'JBKLVM01.soundnessImpliesNoBypass' does not depend on any axioms
+'JBKLVM01.proofValidityWithoutBindingFailsSoundness' does not depend on any axioms
+'JBKLVM01.bareTxCommitWithoutProofFailsSoundness' does not depend on any axioms
+'JBKLVM01.txCommitPlusProofSoundnessDerivesAuthSoundness' does not depend on any axioms
+'JBKLVM01.outpointBindingImpliesReplayResistance' does not depend on any axioms
+'JBKLVM01.sodtOutputBlindPreservesEval' does not depend on any axioms
+'JBKLVM01.sodtPublicResignPreservesEval' does not depend on any axioms
+'JBKLVM01.unforgeableKeylessGateForcesFalseBranch' does not depend on any axioms
+'JBKLVM01.singlePartyKeyDelegationBreaksSplitPolicy' does not depend on any axioms
+'JBKLVM01.preFundingFixedDigestImpossible' does not depend on any axioms
+'JBKLVM01.equalDensityExactSymmetry' does not depend on any axioms
+'JBKLVM01.twoRoundBinohashBreaksSymmetry' depends on axioms: [propext]
+'JBKLVM01.sighashLeakErasesToyAsymmetry' depends on axioms: [propext]
+'JBKLVM01.legacyOpsOverflowObstruction' does not depend on any axioms
+'JBKLVM01.legacyBytesOverflowObstruction' does not depend on any axioms
+'JBKLVM01.concreteLegacyCeilingCorollaries' does not depend on any axioms
+'JBKLVM01.stateLinkedInductionSafety' depends on axioms: [propext]
+'JBKLVM01.unboundOldStateAdmitsInvalidJump' does not depend on any axioms
+'JBKLVM01.boundPayoutRejectsShave' does not depend on any axioms
+'JBKLVM01.optInMinerIncludesStockValidNonstd' does not depend on any axioms
+'JBKLVM01.strictExtensionRequiresSoftFork' does not depend on any axioms

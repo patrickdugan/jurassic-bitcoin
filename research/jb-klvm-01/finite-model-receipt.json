@@ -1,0 +1,548 @@
+{
+  "schema": "jb-klvm-01-finite-models-v1",
+  "scope": "synthetic finite noncryptographic models; real funds and production deployment out of scope",
+  "sodt_obstruction_audit": {
+    "cases": [
+      {
+        "case": "output_blind_hashlock",
+        "honest_accept": true,
+        "same_witness_theft_accept": true,
+        "obstruction": "SODT Theorem 6: zero-work same-witness theft"
+      },
+      {
+        "case": "output_blind_sighash_none_0x82",
+        "honest_accept": true,
+        "same_witness_theft_accept": true,
+        "obstruction": "SODT Theorem 6: SIGHASH_NONE|ACP ignores tx.out (JB-FAD03A)"
+      },
+      {
+        "case": "output_blind_single_constant_one",
+        "honest_accept": true,
+        "same_witness_theft_accept": true,
+        "obstruction": "SODT Theorem 6: constant-one 0^63||1 ignores tx.out (Jurassic Fact 4 / R3)"
+      },
+      {
+        "case": "output_blind_unknown_keytype_stock",
+        "honest_accept": true,
+        "same_witness_theft_accept": true,
+        "obstruction": "SODT Theorem 6: stock BIP342 accepts nonempty unknown-key sigs without digest check"
+      },
+      {
+        "case": "public_unconstrained_adaptive_branch",
+        "honest_accept": true,
+        "same_witness_theft_accept": false,
+        "retargeted_theft_accept": true,
+        "obstruction": "SODT Theorem 7: deterministic O(m) retargeting breaks binding"
+      },
+      {
+        "case": "unforgeable_nums_keyless",
+        "honest_accept": false,
+        "theft_accept": false,
+        "obstruction": "SODT Theorem 8: unforgeable keyless gate breaks completeness"
+      },
+      {
+        "case": "single_party_key_delegation_on_split",
+        "honest_accept": true,
+        "third_party_mallory_same_witness_accept": false,
+        "carol_defects_stealing_bob_accept": true,
+        "obstruction": "SODT Theorem 8b: recipient key cannot enforce split payout or keyless change"
+      },
+      {
+        "case": "reference_softfork_txcommit_plus_proof",
+        "honest_accept": true,
+        "theft_stale_witness_accept": false,
+        "theft_fresh_digest_accept": false,
+        "shave_1sat_fresh_digest_accept": false,
+        "outpoint_replay_stale_witness_accept": false,
+        "obstruction": "NONE (requires TXCOMMIT + OP_CAT + P2MR soft fork)"
+      }
+    ],
+    "exhaustive_depth2_sodt_retarget_checked": 202,
+    "exhaustive_depth2_sodt_retarget_mismatches": 0
+  },
+  "binohash_audit": {
+    "regime_b1_equal_density_pairs_checked": 1274,
+    "regime_b1_equal_density_violations": 0,
+    "regime_b2_breakeven_F240_bits": 16.814,
+    "regime_b2_curve_F1": [
+      {
+        "w_bits_per_round": 2,
+        "f_sighash_flags": 1,
+        "M": 4,
+        "w_honest_exact": "8",
+        "w_attacker_exact": "16",
+        "w_honest_log2": 3.0,
+        "w_attacker_log2": 4.0,
+        "attacker_to_honest_ratio_log2": 1.0,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 2
+      },
+      {
+        "w_bits_per_round": 8,
+        "f_sighash_flags": 1,
+        "M": 256,
+        "w_honest_exact": "512",
+        "w_attacker_exact": "65536",
+        "w_honest_log2": 9.0,
+        "w_attacker_log2": 16.0,
+        "attacker_to_honest_ratio_log2": 7.0,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 2
+      },
+      {
+        "w_bits_per_round": 16,
+        "f_sighash_flags": 1,
+        "M": 65536,
+        "w_honest_exact": "131072",
+        "w_attacker_exact": "4294967296",
+        "w_honest_log2": 17.0,
+        "w_attacker_log2": 32.0,
+        "attacker_to_honest_ratio_log2": 15.0,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 2
+      },
+      {
+        "w_bits_per_round": 24,
+        "f_sighash_flags": 1,
+        "M": 16777216,
+        "w_honest_exact": "33554432",
+        "w_attacker_exact": "281474976710656",
+        "w_honest_log2": 25.0,
+        "w_attacker_log2": 48.0,
+        "attacker_to_honest_ratio_log2": 23.0,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 2
+      },
+      {
+        "w_bits_per_round": 32,
+        "f_sighash_flags": 1,
+        "M": 4294967296,
+        "w_honest_exact": "8589934592",
+        "w_attacker_exact": "18446744073709551616",
+        "w_honest_log2": 33.0,
+        "w_attacker_log2": 64.0,
+        "attacker_to_honest_ratio_log2": 31.0,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 2
+      },
+      {
+        "w_bits_per_round": 42,
+        "f_sighash_flags": 1,
+        "M": 4398046511104,
+        "w_honest_exact": "8796093022208",
+        "w_attacker_exact": "19342813113834066795298816",
+        "w_honest_log2": 43.0,
+        "w_attacker_log2": 84.0,
+        "attacker_to_honest_ratio_log2": 41.0,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 2
+      }
+    ],
+    "regime_b2_curve_F240": [
+      {
+        "w_bits_per_round": 8,
+        "f_sighash_flags": 240,
+        "M": 256,
+        "w_honest_exact": "512",
+        "w_attacker_exact": "256/225",
+        "w_honest_log2": 9.0,
+        "w_attacker_log2": 0.186,
+        "attacker_to_honest_ratio_log2": -8.814,
+        "breaks_symmetry_attacker_harder": false,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 12,
+        "f_sighash_flags": 240,
+        "M": 4096,
+        "w_honest_exact": "8192",
+        "w_attacker_exact": "65536/225",
+        "w_honest_log2": 13.0,
+        "w_attacker_log2": 8.186,
+        "attacker_to_honest_ratio_log2": -4.814,
+        "breaks_symmetry_attacker_harder": false,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 16,
+        "f_sighash_flags": 240,
+        "M": 65536,
+        "w_honest_exact": "131072",
+        "w_attacker_exact": "16777216/225",
+        "w_honest_log2": 17.0,
+        "w_attacker_log2": 16.186,
+        "attacker_to_honest_ratio_log2": -0.814,
+        "breaks_symmetry_attacker_harder": false,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 17,
+        "f_sighash_flags": 240,
+        "M": 131072,
+        "w_honest_exact": "262144",
+        "w_attacker_exact": "67108864/225",
+        "w_honest_log2": 18.0,
+        "w_attacker_log2": 18.186,
+        "attacker_to_honest_ratio_log2": 0.186,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 20,
+        "f_sighash_flags": 240,
+        "M": 1048576,
+        "w_honest_exact": "2097152",
+        "w_attacker_exact": "4294967296/225",
+        "w_honest_log2": 21.0,
+        "w_attacker_log2": 24.186,
+        "attacker_to_honest_ratio_log2": 3.186,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 24,
+        "f_sighash_flags": 240,
+        "M": 16777216,
+        "w_honest_exact": "33554432",
+        "w_attacker_exact": "1099511627776/225",
+        "w_honest_log2": 25.0,
+        "w_attacker_log2": 32.186,
+        "attacker_to_honest_ratio_log2": 7.186,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 32,
+        "f_sighash_flags": 240,
+        "M": 4294967296,
+        "w_honest_exact": "8589934592",
+        "w_attacker_exact": "72057594037927936/225",
+        "w_honest_log2": 33.0,
+        "w_attacker_log2": 48.186,
+        "attacker_to_honest_ratio_log2": 15.186,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 42,
+        "f_sighash_flags": 240,
+        "M": 4398046511104,
+        "w_honest_exact": "8796093022208",
+        "w_attacker_exact": "75557863725914323419136/225",
+        "w_honest_log2": 43.0,
+        "w_attacker_log2": 68.186,
+        "attacker_to_honest_ratio_log2": 25.186,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 115200
+      },
+      {
+        "w_bits_per_round": 48,
+        "f_sighash_flags": 240,
+        "M": 281474976710656,
+        "w_honest_exact": "562949953421312",
+        "w_attacker_exact": "309485009821345068724781056/225",
+        "w_honest_log2": 49.0,
+        "w_attacker_log2": 80.186,
+        "attacker_to_honest_ratio_log2": 31.186,
+        "breaks_symmetry_attacker_harder": true,
+        "threshold_2_F2_c": 115200
+      }
+    ],
+    "regime_b2_exhaustive_M64": [
+      {
+        "M": 64,
+        "f_flags": 1,
+        "pinned_joint_hits": 1,
+        "total_joint_pairs": 4096,
+        "w_honest_exact": "128",
+        "w_attacker_exact": "4096",
+        "ratio_exact": "32",
+        "strict_asymmetry": true
+      },
+      {
+        "M": 64,
+        "f_flags": 2,
+        "pinned_joint_hits": 4,
+        "total_joint_pairs": 4096,
+        "w_honest_exact": "128",
+        "w_attacker_exact": "1024",
+        "ratio_exact": "8",
+        "strict_asymmetry": true
+      },
+      {
+        "M": 64,
+        "f_flags": 4,
+        "pinned_joint_hits": 16,
+        "total_joint_pairs": 4096,
+        "w_honest_exact": "128",
+        "w_attacker_exact": "256",
+        "ratio_exact": "2",
+        "strict_asymmetry": true
+      },
+      {
+        "M": 64,
+        "f_flags": 8,
+        "pinned_joint_hits": 64,
+        "total_joint_pairs": 4096,
+        "w_honest_exact": "128",
+        "w_attacker_exact": "64",
+        "ratio_exact": "1/2",
+        "strict_asymmetry": false
+      }
+    ],
+    "legacy_bare_budget_frontier": [
+      {
+        "shape": "10C5x2",
+        "pool_mode": "fixed_key_single",
+        "with_hors": false,
+        "extractor_bytes": 2198,
+        "extractor_ops": 122,
+        "remaining_bytes": 7802,
+        "remaining_ops": 79,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 15.95,
+        "effective_bits_after_F240": 0.14
+      },
+      {
+        "shape": "10C5x2",
+        "pool_mode": "fixed_key_single",
+        "with_hors": true,
+        "extractor_bytes": 2728,
+        "extractor_ops": 182,
+        "remaining_bytes": 7272,
+        "remaining_ops": 19,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 15.95,
+        "effective_bits_after_F240": 0.14
+      },
+      {
+        "shape": "48C5x2",
+        "pool_mode": "fixed_key_single",
+        "with_hors": true,
+        "extractor_bytes": 9872,
+        "extractor_ops": 182,
+        "remaining_bytes": 128,
+        "remaining_ops": 19,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 41.42,
+        "effective_bits_after_F240": 25.6
+      },
+      {
+        "shape": "120C8x1",
+        "pool_mode": "fixed_key_single",
+        "with_hors": false,
+        "extractor_bytes": 9346,
+        "extractor_ops": 95,
+        "remaining_bytes": 654,
+        "remaining_ops": 106,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 39.61,
+        "effective_bits_after_F240": 31.71
+      },
+      {
+        "shape": "120C8x1",
+        "pool_mode": "fixed_key_single",
+        "with_hors": true,
+        "extractor_bytes": 11954,
+        "extractor_ops": 143,
+        "remaining_bytes": 0,
+        "remaining_ops": 58,
+        "fits_bare_legacy_bytes": false,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": false,
+        "raw_subset_bits": 39.61,
+        "effective_bits_after_F240": 31.71
+      },
+      {
+        "shape": "120C8x2",
+        "pool_mode": "fixed_key_single",
+        "with_hors": false,
+        "extractor_bytes": 18534,
+        "extractor_ops": 176,
+        "remaining_bytes": 0,
+        "remaining_ops": 25,
+        "fits_bare_legacy_bytes": false,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": false,
+        "raw_subset_bits": 79.22,
+        "effective_bits_after_F240": 63.41
+      },
+      {
+        "shape": "10C5x2",
+        "pool_mode": "recovered_dummy_9b",
+        "with_hors": false,
+        "extractor_bytes": 618,
+        "extractor_ops": 132,
+        "remaining_bytes": 9382,
+        "remaining_ops": 69,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 15.95,
+        "effective_bits_after_F240": 0.14
+      },
+      {
+        "shape": "48C5x2",
+        "pool_mode": "recovered_dummy_9b",
+        "with_hors": false,
+        "extractor_bytes": 1378,
+        "extractor_ops": 132,
+        "remaining_bytes": 8622,
+        "remaining_ops": 69,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 41.42,
+        "effective_bits_after_F240": 25.6
+      },
+      {
+        "shape": "120C8x2",
+        "pool_mode": "recovered_dummy_9b",
+        "with_hors": false,
+        "extractor_bytes": 2902,
+        "extractor_ops": 192,
+        "remaining_bytes": 7098,
+        "remaining_ops": 9,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 79.22,
+        "effective_bits_after_F240": 63.41
+      },
+      {
+        "shape": "256C8x2",
+        "pool_mode": "recovered_dummy_9b",
+        "with_hors": false,
+        "extractor_bytes": 5622,
+        "extractor_ops": 192,
+        "remaining_bytes": 4378,
+        "remaining_ops": 9,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": true,
+        "fits_bare_legacy": true,
+        "raw_subset_bits": 97.08,
+        "effective_bits_after_F240": 81.27
+      },
+      {
+        "shape": "256C9x2",
+        "pool_mode": "recovered_dummy_9b",
+        "with_hors": false,
+        "extractor_bytes": 5650,
+        "extractor_ops": 212,
+        "remaining_bytes": 4350,
+        "remaining_ops": 0,
+        "fits_bare_legacy_bytes": true,
+        "fits_bare_legacy_ops": false,
+        "fits_bare_legacy": false,
+        "raw_subset_bits": 106.65,
+        "effective_bits_after_F240": 90.84
+      }
+    ],
+    "spiral_circle_stark_reference_bytes": 3104345,
+    "legacy_max_bytes": 10000,
+    "legacy_max_ops": 201
+  },
+  "enforcement_matrix_audit": [
+    {
+      "enforcement_class": "stock_consensus_keyless_single_round_binohash",
+      "representative": "JB-PQVM-04 keyless_binohash_symmetry.py (unmodified Core 31.1)",
+      "completeness": true,
+      "soundness_tx_binding": false,
+      "post_funding_output_selection": true,
+      "value_conservation_exact_payout": false,
+      "replay_resistance": false,
+      "state_continuity": false,
+      "no_discretionary_setup_auth": true,
+      "requires_soft_fork": false,
+      "blocking_failure": "Grinding symmetry (W_attacker == W_honest); no output-binding predicate."
+    },
+    {
+      "enforcement_class": "miner_local_inclusion_policy",
+      "representative": "Minority opt-in miner enforcing local TXCOMMIT/referee filter (h_optin <= h_stock)",
+      "completeness": true,
+      "soundness_tx_binding": false,
+      "post_funding_output_selection": true,
+      "value_conservation_exact_payout": false,
+      "replay_resistance": false,
+      "state_continuity": false,
+      "no_discretionary_setup_auth": true,
+      "requires_soft_fork": false,
+      "blocking_failure": "Theorem 15b: minority miner policy cannot reject stock-consensus-valid thefts."
+    },
+    {
+      "enforcement_class": "external_proof_verification",
+      "representative": "JB-FAD04/05 Python referee; UTXORef testnet4 route & cadence referees",
+      "completeness": true,
+      "soundness_tx_binding": false,
+      "post_funding_output_selection": true,
+      "value_conservation_exact_payout": false,
+      "replay_resistance": false,
+      "state_continuity": false,
+      "no_discretionary_setup_auth": false,
+      "requires_soft_fork": false,
+      "blocking_failure": "Theorem 2: off-chain proof validity does not constrain on-chain spending."
+    },
+    {
+      "enforcement_class": "optimistic_dispute_enforcement",
+      "representative": "BitVM / JB-PQVM-03/04 presigned CSV(delta) dispute graph",
+      "completeness": true,
+      "soundness_tx_binding": true,
+      "post_funding_output_selection": false,
+      "value_conservation_exact_payout": true,
+      "replay_resistance": true,
+      "state_continuity": false,
+      "no_discretionary_setup_auth": false,
+      "requires_soft_fork": false,
+      "blocking_failure": "Depends on presigned custody graph, setup-secret deletion, and challenger liveness."
+    },
+    {
+      "enforcement_class": "secret_dependent_authorization",
+      "representative": "Spiral Arm A adaptor DLC; JB-FAD05 HORS key K; Jurassic Prim 4; single-party CHECKSIG",
+      "completeness": true,
+      "soundness_tx_binding": false,
+      "post_funding_output_selection": false,
+      "value_conservation_exact_payout": false,
+      "replay_resistance": true,
+      "state_continuity": false,
+      "no_discretionary_setup_auth": false,
+      "requires_soft_fork": false,
+      "blocking_failure": "Theorem 7 / 8b: secret-key holder possesses unilateral discretionary bypass."
+    },
+    {
+      "enforcement_class": "proposed_consensus_extension",
+      "representative": "Spiral Signet Arm B/C, SHZ-K1/K2, 72-stage Circle-STARK (TXCOMMIT + OP_CAT + P2MR [+ CSFS])",
+      "completeness": true,
+      "soundness_tx_binding": true,
+      "post_funding_output_selection": true,
+      "value_conservation_exact_payout": true,
+      "replay_resistance": true,
+      "state_continuity": true,
+      "no_discretionary_setup_auth": true,
+      "requires_soft_fork": true,
+      "blocking_failure": "Requires soft-fork activation (>50% enforcing hashrate + upgraded nodes); stock nodes fork on C1."
+    }
+  ],
+  "state_linked_chain_audit": {
+    "stages": 72,
+    "start_value_sats": 10000000,
+    "fee_per_stage_sats": 10000,
+    "terminal_value_sats": 9280000,
+    "cumulative_fee_conservation_exact": true,
+    "honest_72_stage_bound_accept": true,
+    "controls": {
+      "wrong_old_state_bound_rejects": true,
+      "wrong_old_state_unbound_accepts": true,
+      "wrong_successor_bound_rejects": true,
+      "wrong_successor_unbound_accepts": true,
+      "shave_1sat_bound_rejects": true
+    }
+  }
+}
