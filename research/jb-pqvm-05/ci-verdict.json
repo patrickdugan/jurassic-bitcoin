@@ -1,0 +1,83 @@
+{
+  "schema": "jb-pqvm-05-ci-verdict-v1",
+  "source_commit": "0407b46c8ef32770565f22e2f91b7c325a25b050",
+  "parent_commit": "a63ec2836182142522e5ea1b12ff392534a9e69a",
+  "upstream_pqsb_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+  "bitcoin_core_linux_tarball_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+  "run_id": 47653493286,
+  "run_url": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47653493286",
+  "zk_layer_used": false,
+  "jobs": {
+    "lean-and-syntax": {
+      "id": 146094559765,
+      "conclusion": "success",
+      "artifact_name": "pqvm05-lean",
+      "lean_version": "4.19.0",
+      "notice": "10 theorems verified (zero sorryAx, zero Classical.choice)",
+      "theorems_zero_axioms": [
+        "JBPQVM05.popAtShrinksLength",
+        "JBPQVM05.legacyFourForwardHashIsolation",
+        "JBPQVM05.disjointScalarVectorsZeroCrossAssignment",
+        "JBPQVM05.exactProductForgeryBound",
+        "JBPQVM05.dlpIndependenceOfCompositeLock",
+        "JBPQVM05.partitionedOneOfNResidualSecurity",
+        "JBPQVM05.partitionedResidualWorkLowerBound",
+        "JBPQVM05.corruptUpstreamBreaksSequentialHops"
+      ],
+      "theorems_propext_only": [
+        "JBPQVM05.clampedIndexNeverEscapesPool",
+        "JBPQVM05.popAtEliminatesReuse"
+      ]
+    },
+    "core-31-1-native": {
+      "id": 146094559932,
+      "conclusion": "success",
+      "artifact_name": "pqvm05-core31-native",
+      "core": "/Satoshi:31.1.0/",
+      "acceptnonstdtxn": 0,
+      "elapsed_seconds": 14.35,
+      "notice": "72/72 checks PASSED in 14.35s (real+gpu_replay=54, part1ofn=17)",
+      "local_core31_receipt_sha256": "a6366c6f992c6a60cfda5f0d6b6a0d32950fafc83e7f1e8b7721a184cf0b169c",
+      "rtx5080_real_levels_receipt_sha256": "5e66a766b49f61ed6c2d7e389f2024259d22b48e0f818f2897036b902f684684",
+      "summary": {
+        "total_checks": 72,
+        "all_passed": true,
+        "standardness_probe_checks": 1,
+        "real_level_cpu_live_checks": 30,
+        "archived_rtx5080_gpu_replay_checks": 24,
+        "partitioned_1ofn_checks": 17
+      }
+    }
+  },
+  "rtx5080_local_live_core31_summary": {
+    "checks_passed": 36,
+    "checks_total": 36,
+    "elapsed_seconds": 94.6,
+    "levels_confirmed_live_core31": {
+      "p2wsh_L80": {
+        "classical_bits": 80.09,
+        "grover_bits": 40.05,
+        "solver_seconds": 1.48,
+        "std_relay": true
+      },
+      "p2wsh_L87": {
+        "classical_bits": 87.0,
+        "grover_bits": 43.5,
+        "solver_seconds": 45.95,
+        "std_relay": true
+      },
+      "legacy_L124": {
+        "classical_bits": 124.0,
+        "grover_bits": 62.0,
+        "solver_seconds": 0.81,
+        "std_relay": false
+      },
+      "legacy_L132": {
+        "classical_bits": 132.0,
+        "grover_bits": 66.0,
+        "solver_seconds": 25.97,
+        "std_relay": false
+      }
+    }
+  }
+}
