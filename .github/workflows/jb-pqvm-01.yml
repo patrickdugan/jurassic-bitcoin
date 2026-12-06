@@ -64,12 +64,16 @@ jobs:
         run: |
           mkdir -p /tmp/pqvm
           python research/jb-pqvm-01/native_regtest.py /tmp/pqsb/pqai-btc-everything/implementation-app /tmp/pqvm/native.json
+      - name: Shared-suffix two-pool P2WSH contest (explicit standardness)
+        run: |
+          mkdir -p /tmp/pqvm
+          python research/jb-pqvm-01/shared_branch_regtest.py /tmp/pqsb/pqai-btc-everything/implementation-app /tmp/pqvm/shared-branch.json
       - name: Hash receipts
         if: always()
         run: |
           if [ -f /tmp/pqvm/native.json ]; then
             cd /tmp/pqvm
-            sha256sum native.json > SHA256SUMS
+            sha256sum *.json > SHA256SUMS
             cat SHA256SUMS
           fi
       - uses: actions/upload-artifact@v4
