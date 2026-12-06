@@ -1,0 +1,27 @@
+# JB-PQVM-03: claim-history and setup audit
+
+Parent: JB-PQVM-02 immutable bundle https://github.com/patrickdugan/jurassic-bitcoin/tree/9f507aac8cee9c56fcd544a981c293dabac4f5b2/research/jb-pqvm-02 . The prior 129 native checks and 16 Lean theorems are evidence for the tested graph. The new tests target a missing history assumption.
+
+## Witness-history boundary
+
+The existing attach_operator_assertion routine appends independently opened Lamport bits to a single presigned AssertTx. BIP143 signatures and SegWit txid exclude those witness values. Different claims can therefore share an outpoint. U_assert checks opening hashes, not inclusion of the exact witness in the current chain. A watcher retains disclosed openings forever, including mempool and orphaned history. An orphaned invalid (0,0) followed by confirmed locally valid (0,1) may allow recovery based on the former. More strongly, locally valid (0,1) and (1,0) can supply one coordinate each to form a locally invalid (0,0) witness. The second control does not imply both assertions correspond to a globally valid application trace: it isolates the local NOT relation. Reusing a one-time assertion key across distinct claims violates the original one-time anti-framing premise.
+
+Native script tests both sequences on fresh synthetic stock Core 31.1 regtest with explicit standardness, real test lengths (58,59*7), original setup, and same funding outpoint. Expect recovery to be accepted in both. Fresh watcher controls should reject disproofs based only on the active locally valid assertion. CI has to confirm all outcomes; no results asserted before completion.
+
+For a general relation R, per-coordinate openings authenticate the Cartesian product of the seen coordinate values, not the set of signed tuples. Without a history restriction or tuple-binding mechanism, validity of each signed tuple does not ensure validity of every mixed tuple. ClaimHistory.lean formalizes the abstract product-closure, monotonicity and two-row counterexample. This is not a SHA256 or Script soundness proof.
+
+## Design choice before scaling
+
+A. Sticky-fraud / sticky-equivocation semantics: a once-disclosed invalid tuple or conflicting opening is permanently eligible for recovery, even across reorgs. Explicitly define equivocation as a fault and add same-coordinate opposite-opening controls, require data availability, persist cumulative knowledge independent of wallet rollback, and model that recovery is safe rather than theft. An honest party must never sign a distinct claim under the same Lamport domain; legitimate updates need a new domain. Define what happens if the protocol allows multiple locally valid claims. Mere knowledge of unrelated openings is not evidence of a specific signed tuple.
+
+B. Canonical claim semantics: encode claim identity in the actual non-witness transaction data, e.g. claim-specific successor script commitment. Independent one-time PQSB pools per permitted presigned choice and domain-separated fraud keys can separate identities. A bare OP_RETURN marker does not automatically bind the disprove branch to the marker. The successor must enforce the corresponding claim, and the presigned parent must bind that successor. A finite compiler for two claims is the first test; general dynamic choices need a construction that avoids exponential branches. BIP141 proofs can authenticate an active witness off-chain, but verifying them off-chain has no effect on U_assert. Do not present either design as implemented here.
+
+## Distributed setup
+
+A sequence of independently controlled pools does not by itself establish 1-of-N setup honesty. A corrupt earlier owner with unrestricted signing authority can redirect before the honest hop. A valid ceremony needs a binding to every next hop even under upstream corruption. One promising direction is a partitioned commitment pool in a single input with enforced contributor quotas and jointly authorized templates; the residual security bound must hold when all but the honest contributor's secrets are disclosed, and the shared nonce search/availability cost must be measured. Generic sequential composition or a multiparty classical co-signature cannot substitute for that bound. Compare an MPC-generated single pool under explicit corruption assumptions; neither route is claimed implemented.
+
+Terminal recovery/reimbursement outputs of the current fixture use ordinary wallet spending scripts. End-to-end post-quantum custody would need its own successor authorization and explicit at-rest/in-flight security review. The graph's ~63-bit classical target is a research profile, not production quantum security. Verify all intermediate and terminal paths separately.
+
+## Follow-up
+
+After CI, choose A or B as the normative claim semantics. Build a two-choice output-bound assertion regression, including prior valid/invalid disclosures, reorg and unauthorized cross-identity recovery. For A, prove recovery rules over cumulative disclosure and require durable per-domain one-time claim fencing. Extend to a minimal four-gate committed computation, then a depth-two interactive dispute, with each edge using one independent preauthorized pool and explicit output binding. Derive the graph-level error/work bound with adaptive attempts, multiple disclosed templates and 1-of-N setup games. Use only synthetic isolated regtest and existing consensus. Retain raw receipts and publish immutable bundle.

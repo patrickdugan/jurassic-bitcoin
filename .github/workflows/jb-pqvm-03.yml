@@ -1,0 +1,67 @@
+name: JB-PQVM-03 claim history and setup boundary
+on:
+  push:
+    branches: [research/jb-pqvm-03]
+    paths:
+      - 'research/jb-pqvm-03/**'
+      - '.github/workflows/jb-pqvm-03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check claim history and setup lemmas
+        run: |
+          set -o pipefail
+          lean research/jb-pqvm-03/ClaimHistory.lean | tee /tmp/pqvm03-lean.txt
+          if grep -q 'sorryAx\|Classical.choice' /tmp/pqvm03-lean.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm03-lean
+          path: /tmp/pqvm03-lean.txt
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch SHA256-verified Core 31.1
+        run: |
+          curl -fsSL --retry 3 -o /tmp/core31.tar.gz https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  /tmp/core31.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/core31.tar.gz -C /tmp
+          echo "BITCOIN_BIN=/tmp/bitcoin-31.1/bin" >> "$GITHUB_ENV"
+      - name: Pin Espresso upstream
+        run: |
+          git init -q /tmp/pqsb
+          git -C /tmp/pqsb remote add origin https://github.com/EspressoSystems/PQSB.git
+          git -C /tmp/pqsb fetch --depth 1 origin 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          git -C /tmp/pqsb checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/pqsb rev-parse HEAD)" = 944bc932151ea61bfd4774b6855a36a2b96b62bb
+      - name: Native witness-history controls
+        run: |
+          mkdir -p /tmp/pqvm03
+          python research/jb-pqvm-03/disclosure_history.py /tmp/pqsb/pqai-btc-everything/implementation-app /tmp/pqvm03/history.json
+      - name: Hash receipt
+        if: always()
+        run: |
+          cd /tmp/pqvm03
+          sha256sum history.json > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm03-history
+          path: /tmp/pqvm03/
