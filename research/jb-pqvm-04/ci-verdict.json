@@ -1,0 +1,55 @@
+{
+  "schema": "jb-pqvm-04-ci-verdict-v1",
+  "source_commit": "463aad8a0a09e5c374094bdae74ad576331d9366",
+  "parent_commit": "8b8fdb5a9e98938c805eab41234b453241004f98",
+  "upstream_pqsb_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+  "bitcoin_core_linux_tarball_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+  "run_id": 47642637153,
+  "run_url": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47642637153",
+  "source": "Retrieved GitHub Actions run status, job conclusions, check-run notice annotations, and artifact listings from github.com; local Core 31.1 receipt archived as local-core31-receipt.json.",
+  "jobs": {
+    "lean-and-syntax": {
+      "id": 146060256104,
+      "conclusion": "success",
+      "artifact_name": "pqvm04-lean",
+      "lean_version": "4.19.0",
+      "notice": "9 theorems verified with ZERO axioms",
+      "theorems_zero_axioms": [
+        "JBPQVM04.keylessGrindingSymmetry",
+        "JBPQVM04.trapdoorRequiredForAsymmetry",
+        "JBPQVM04.singleMinerSufficesForNonstandardVault",
+        "JBPQVM04.softForkRequiredToBlockStockAcceptedTheft",
+        "JBPQVM04.ce4BreaksPresignedLegacyChild",
+        "JBPQVM04.optionBClaimIsolation",
+        "JBPQVM04.otherDomainDisclosurePreservesIsolation",
+        "JBPQVM04.urgentDisputeAllStandard",
+        "JBPQVM04.hybridTerminalImmunityToCE4"
+      ]
+    },
+    "core-31-1-native": {
+      "id": 146060256320,
+      "conclusion": "success",
+      "artifact_name": "pqvm04-core31-native",
+      "core": "/Satoshi:31.1.0/",
+      "acceptnonstdtxn": 0,
+      "elapsed_seconds": 26.43,
+      "notice": "77/77 checks PASSED in 26.43s (sym=8, leg=27, hyb=41)",
+      "local_core31_receipt_sha256": "8baed1e3618ec37f32fec2abb4abda2aa3ec5a75f81cc7093049b141d38b2fed",
+      "summary": {
+        "total_checks": 77,
+        "all_passed": true,
+        "standardness_probe_checks": 1,
+        "keyless_symmetry_checks": 8,
+        "legacy_pqsb_checks": 27,
+        "hybrid_option_b_checks": 41
+      }
+    }
+  },
+  "remaining_obstructions": [
+    "Keyless Binohash / FindAndDelete dynamic-output binding without OP_CAT or TXCOMMIT has exact grinding symmetry (W_attacker == W_honest); breaking symmetry under stock consensus strictly requires a secret trapdoor pool.",
+    "Blocking a stock-consensus-valid theft (e.g. Signet Arm B C1 or keyless T_theft) requires >50% hashrate (a soft fork); single-miner opt-in only provides inclusion of nonstandard stock-consensus-valid outputs.",
+    "Bare Legacy PQSB (legacy_four.py) admits 3 live Core 31.1 consensus txid malleation vectors (OP_NOP prefix, OP_1 OP_DROP prefix, push-only high-S cosig) that break presigned children (CE4), confining it strictly to terminal leaf / vault-at-rest outputs.",
+    "Direct bare legacy outputs on DisproveTx fail -acceptnonstdtxn=0 (scriptpubkey), requiring a two-stage standard-relay P2WSH safe holding output before asynchronous miner-direct vault sweep.",
+    "Live CI spend of legacy_four.py uses REDUCED_D_FOR_CPU_CI D=(59,59,59,59) over exact level-124 9,987 B / 199-op geometry alongside offline verification of Espresso mainnet legacy-124-1; real D=(56,56,56,56) CPU/GPU solver benchmark and 1-of-N distributed PQSB setup remain for JB-PQVM-05."
+  ]
+}
