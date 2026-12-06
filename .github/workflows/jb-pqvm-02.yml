@@ -1,0 +1,106 @@
+name: JB-PQVM-02 post-quantum BitVM binding and dispute graph
+on:
+  push:
+    branches: [research/jb-pqvm-02]
+    paths:
+      - "research/jb-pqvm-02/**"
+      - ".github/workflows/jb-pqvm-02.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-and-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax-check JB-PQVM-02 Python modules
+        run: |
+          python -m py_compile \
+            research/jb-pqvm-02/core_node.py \
+            research/jb-pqvm-02/pqvm_relation.py \
+            research/jb-pqvm-02/dlp_binding_game.py \
+            research/jb-pqvm-02/dispute_graph.py \
+            research/jb-pqvm-02/run_all.py
+      - name: Run offline BIP141 and transparent relation unit tests
+        run: python research/jb-pqvm-02/pqvm_relation.py
+      - name: Fetch immutable upstream Espresso PQSB and run upstream tests
+        run: |
+          git init -q /tmp/pqsb
+          git -C /tmp/pqsb remote add origin https://github.com/EspressoSystems/PQSB.git
+          git -C /tmp/pqsb fetch --depth 1 origin 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          git -C /tmp/pqsb checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/pqsb rev-parse HEAD)" = 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          python /tmp/pqsb/pqai-btc-everything/implementation-app/tests/pins.py | tee /tmp/upstream-pins.txt
+          python /tmp/pqsb/pqai-btc-everything/implementation-app/tests/run.py | tee /tmp/upstream-run.txt
+      - name: Install pinned Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check JB-PQVM-01 and JB-PQVM-02 Lean verification suites
+        run: |
+          set -o pipefail
+          lean --version
+          lean research/jb-pqvm-01/Authorization.lean | tee /tmp/lean-pqvm01.txt
+          lean research/jb-pqvm-02/GraphVerification.lean | tee /tmp/lean-pqvm02.txt
+          if grep -q 'sorryAx\|Classical.choice' /tmp/lean-pqvm01.txt /tmp/lean-pqvm02.txt; then exit 1; fi
+          echo "::notice title=JB-PQVM-02 Lean::$(wc -l < /tmp/lean-pqvm02.txt) axiom lines verified, zero sorryAx, zero Classical.choice"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm02-lean-and-upstream
+          path: |
+            /tmp/lean-pqvm01.txt
+            /tmp/lean-pqvm02.txt
+            /tmp/upstream-pins.txt
+            /tmp/upstream-run.txt
+
+  core-31-1-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch SHA256-verified Bitcoin Core 31.1 release
+        run: |
+          curl -fsSL --retry 3 -o /tmp/bitcoin-core-31.1.tar.gz \
+            https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  /tmp/bitcoin-core-31.1.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/btc31
+          tar -xzf /tmp/bitcoin-core-31.1.tar.gz -C /tmp/btc31
+          BTC_BIN="$(dirname "$(find /tmp/btc31 -name bitcoind -type f | head -n1)")"
+          echo "BITCOIN_BIN=$BTC_BIN" >> "$GITHUB_ENV"
+          "$BTC_BIN/bitcoind" --version | head -n 2
+      - name: Fetch immutable upstream Espresso PQSB
+        run: |
+          git init -q /tmp/pqsb
+          git -C /tmp/pqsb remote add origin https://github.com/EspressoSystems/PQSB.git
+          git -C /tmp/pqsb fetch --depth 1 origin 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          git -C /tmp/pqsb checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/pqsb rev-parse HEAD)" = 944bc932151ea61bfd4774b6855a36a2b96b62bb
+      - name: Run full JB-PQVM-02 native suite on Core 31.1 (-acceptnonstdtxn=0)
+        run: |
+          mkdir -p /tmp/pqvm02
+          python research/jb-pqvm-02/run_all.py \
+            /tmp/pqsb/pqai-btc-everything/implementation-app \
+            /tmp/pqvm02/native-core31.json
+      - name: Hash CI receipts
+        if: always()
+        run: |
+          if [ -f /tmp/pqvm02/native-core31.json ]; then
+            cd /tmp/pqvm02
+            sha256sum native-core31.json > SHA256SUMS
+            cat SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm02-core31-native
+          path: /tmp/pqvm02/
+          if-no-files-found: warn

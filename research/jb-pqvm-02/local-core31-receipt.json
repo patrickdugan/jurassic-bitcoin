@@ -1,0 +1,445 @@
+{
+  "schema": "jb-pqvm-02-native-receipt-v1",
+  "upstream_pqsb_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+  "core_node": {
+    "chain": "regtest",
+    "subversion": "/Satoshi:31.1.0/",
+    "version": 310100,
+    "protocolversion": 70016,
+    "acceptnonstdtxn": 0,
+    "mempoolminfee": 1e-06,
+    "minrelaytxfee": 1e-06,
+    "blocks": 110,
+    "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
+  },
+  "policy_flags": [
+    "-regtest",
+    "-acceptnonstdtxn=0"
+  ],
+  "elapsed_seconds": 40.59,
+  "summary": {
+    "total_checks": 129,
+    "all_passed": true,
+    "pqvm01_repro_checks": 34,
+    "dlp_and_level64_checks": 54,
+    "dispute_graph_checks": 41
+  },
+  "part1_pqvm01_repro": {
+    "schema": "jb-pqvm-01-repro-on-core31-std-v1",
+    "label": "INSECURE_REDUCED_FIXTURE (reproduces JB-PQVM-01 all-59 baseline with -acceptnonstdtxn=0)",
+    "check_count": 34,
+    "all_passed": true,
+    "solve_trials": {
+      "honest": 133,
+      "fresh_invalid": 160
+    },
+    "checks": {
+      "upstream_layout_201_ops": true,
+      "digest_contexts_match_good": true,
+      "digest_contexts_match_bad": true,
+      "honest_output_policy": true,
+      "fresh_owner_policy_invalid": true,
+      "honest_upstream_model_accept": true,
+      "honest_relay_accept": true,
+      "fresh_invalid_upstream_model_accept": true,
+      "fresh_invalid_relay_accept": true,
+      "fixed_witness_recipient_relay_reject": true,
+      "fixed_witness_recipient_block_reject": true,
+      "fixed_witness_one_sat_relay_reject": true,
+      "fixed_witness_one_sat_block_reject": true,
+      "fixed_witness_locktime_relay_reject": true,
+      "fixed_witness_locktime_block_reject": true,
+      "fixed_witness_sequence_relay_reject": true,
+      "fixed_witness_sequence_block_reject": true,
+      "statement_changes_for_false_output": true,
+      "statement_changes_for_state": true,
+      "honest_block_accept": true,
+      "historical_inclusion": true,
+      "historical_output": true,
+      "historical_corrupt_proof_reject": true,
+      "reorg_restores_funding": true,
+      "historical_stale_anchor_reject": true,
+      "fresh_invalid_block_accept": true,
+      "wrong_hash_opening_rejected": true,
+      "premature_release_rejected": true,
+      "same_opening_two_destinations_relay": true,
+      "challenge_block_accept": true,
+      "competing_spend_excluded": true,
+      "redirected_challenge_block_accept_after_rollback": true,
+      "mature_release_block_accept": true,
+      "contest_excludes_late_challenge": true
+    }
+  },
+  "part2_dlp_and_level64": {
+    "schema": "jb-pqvm-02-dlp-and-level64-v1",
+    "checks": {
+      "core31_standardness_explicitly_enforced": true,
+      "control_ecdsa_only_broken_by_dlp_relay": true,
+      "control_ecdsa_only_broken_by_dlp_block": true,
+      "control_taproot_keypath_broken_by_dlp_relay": true,
+      "control_taproot_keypath_broken_by_dlp_block": true,
+      "level64_real_201_ops": true,
+      "level64_real_script_1985b": true,
+      "level64_real_limits_58_then_59s": true,
+      "level64_real_solved_on_cpu": true,
+      "level64_real_all_10_bip143_contexts_match": true,
+      "level64_real_model_accept": true,
+      "level64_real_p2wsh_standard_limits": true,
+      "level64_real_relay_accept_std": true,
+      "dlp_resigned_ecdsa_only_recipient_relay_reject": true,
+      "dlp_resigned_ecdsa_only_recipient_block_reject": true,
+      "dlp_recomputed_all33_ecdsa_recipient_fails_at_size_gate": true,
+      "dlp_recomputed_all33_ecdsa_recipient_relay_reject": true,
+      "dlp_recomputed_all33_ecdsa_recipient_block_reject": true,
+      "dlp_resigned_ecdsa_only_one_sat_relay_reject": true,
+      "dlp_resigned_ecdsa_only_one_sat_block_reject": true,
+      "dlp_recomputed_all33_ecdsa_one_sat_fails_at_size_gate": true,
+      "dlp_recomputed_all33_ecdsa_one_sat_relay_reject": true,
+      "dlp_recomputed_all33_ecdsa_one_sat_block_reject": true,
+      "dlp_resigned_ecdsa_only_locktime_relay_reject": true,
+      "dlp_resigned_ecdsa_only_locktime_block_reject": true,
+      "dlp_recomputed_all33_ecdsa_locktime_fails_at_size_gate": true,
+      "dlp_recomputed_all33_ecdsa_locktime_relay_reject": true,
+      "dlp_recomputed_all33_ecdsa_locktime_block_reject": true,
+      "dlp_resigned_ecdsa_only_sequence_relay_reject": true,
+      "dlp_resigned_ecdsa_only_sequence_block_reject": true,
+      "dlp_recomputed_all33_ecdsa_sequence_fails_at_size_gate": true,
+      "dlp_recomputed_all33_ecdsa_sequence_relay_reject": true,
+      "dlp_recomputed_all33_ecdsa_sequence_block_reject": true,
+      "dlp_resigned_ecdsa_only_extra_output_relay_reject": true,
+      "dlp_resigned_ecdsa_only_extra_output_block_reject": true,
+      "dlp_recomputed_all33_ecdsa_extra_output_fails_at_size_gate": true,
+      "dlp_recomputed_all33_ecdsa_extra_output_relay_reject": true,
+      "dlp_recomputed_all33_ecdsa_extra_output_block_reject": true,
+      "noncanonical_sighash_0x41_rejected_by_std_relay": true,
+      "noncanonical_sighash_0x41_accepted_by_consensus_block": true,
+      "level64_real_block_accept": true,
+      "bounded_toy_dlp_1disc_forgery_relay_accept": true,
+      "bounded_toy_dlp_1disc_forgery_block_accept": true,
+      "bounded_toy_dlp_2disc_forgery_relay_accept": true,
+      "bounded_toy_dlp_2disc_forgery_block_accept": true,
+      "bounded_toy_reuse_strictly_expands_arrangements": true,
+      "real_level_reuse_blowup_computed": true,
+      "cutoff_prevents_adaptive_arrangement_inflation": true,
+      "joint_two_input_pqsb_solved": true,
+      "joint_two_input_pqsb_relay_accept": true,
+      "fixed_disclosure_strip_second_input_relay_reject": true,
+      "fixed_disclosure_strip_second_input_block_reject": true,
+      "joint_two_input_pqsb_block_accept": true,
+      "ce3_split_input_owner_spends_utxoA_alone": true
+    },
+    "measurements": {
+      "standardness_probe": {
+        "nonstd_probe_rejected": true,
+        "relay_result": {
+          "txid": "7dea0efc42efc6958004b8e45781a9a0b1b2b69bb92e570ddaf5532147f4220c",
+          "wtxid": "f69fc912dcf102a56e86a65fd30e70bde2833ae664cb65ef1382a233dcffe96a",
+          "allowed": false,
+          "reject-reason": "scriptpubkey",
+          "reject-details": "scriptpubkey"
+        }
+      },
+      "taproot_keypath_bypass": {
+        "p2tr_spk_hex": "5120ccbc5c04ac39fe67d994ba8cc2dc7cf84179b11b26145a6a4840c64598670f49",
+        "forged_txid": "70c711e8a3f6b91d8ed53ffa7d3893143d9bfa136f6a4775571421184c839ec8",
+        "relay_allowed": true,
+        "mined_block": "5dde481243dc1e79e3be20dd2c8aa742b9b2e511fe896c9c443722019799b1bc",
+        "implication": "P2TR cannot secure post-quantum BitVM reserves without a soft fork (e.g. BIP360 P2MR)."
+      },
+      "level64_real_profile": {
+        "profile": "Espresso SegWit PQSB level 64 (real signature lengths)",
+        "security_note": "64.09-bit classical per-trial bound (idealized ~32-bit Grover query bound); research benchmark only, NOT production PQ security.",
+        "positions": 9,
+        "commitments": 79,
+        "pins": 4,
+        "limits": [
+          58,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "script_bytes": 1985,
+        "opcount": 201,
+        "ecdsa_sigops": 37,
+        "witness_items_excl_script": 50,
+        "max_witness_item_bytes": 71,
+        "witness_payload_bytes": 3857,
+        "tx_weight": 4241,
+        "tx_vsize": 1061,
+        "peak_stack": 130,
+        "fee_sats": 4000,
+        "feerate_sat_vb": 3.77,
+        "arrangements_left": 120,
+        "theoretical_forgery_bound_log2": -64.093,
+        "theoretical_expected_tries": 56580.2,
+        "measured_keygen_s": 0.0027,
+        "measured_solve_s": 0.0971,
+        "measured_tries": 29774,
+        "measured_tries_per_sec": 306665.5,
+        "relay_accept_with_acceptnonstdtxn_0": true,
+        "relay_vsize_core": 1061,
+        "txid": "02d551619ad02fb04ad10be0e896ded8c36dd4c61e34225e6641e6f897e45349",
+        "wtxid": "c6ff39d3818ee4914c088ef1234ad4797da8632d841b2bec273116911bd141f6"
+      },
+      "noncanonical_sighash_audit": {
+        "flag_byte": "0x41",
+        "relay_allowed": false,
+        "relay_reason": "mempool-script-verify-flag-failed (Signature hash type missing or not understood)",
+        "consensus_block_accepted": true,
+        "implication": "STRICTENC rejects undefined sighash bytes in mempool, NOT at consensus; confirms PQSB Lemma 1 delta(D) must sum over all 256 flag bytes."
+      }
+    },
+    "security_game": {
+      "bounded_fixed_disclosure_game": {
+        "label": "INSECURE_REDUCED_FIXTURE",
+        "params": {
+          "n": 14,
+          "h": 2,
+          "k": 1,
+          "limits": [
+            59,
+            59
+          ]
+        },
+        "rounds": 5,
+        "theoretical_alpha_1disc_log2": -14.0,
+        "theoretical_expected_trials_1disc": 16384.0,
+        "empirical_trials_1disc": [
+          7442,
+          8561,
+          21833,
+          29417,
+          2960
+        ],
+        "empirical_mean_1disc": 14042.6,
+        "sample_forged_1disc_txid": "47f29693f1a4a1cd4ed7f6b3658fe70beab16c2829407b29443ae650cdcf220b",
+        "arrangements_2disc": [
+          6,
+          6,
+          8,
+          5,
+          8
+        ],
+        "empirical_trials_2disc": [
+          350,
+          1316,
+          556,
+          3202,
+          3910
+        ],
+        "empirical_mean_2disc": 1866.8,
+        "sample_forged_2disc_txid": "2e961bfb2de088098ebc696d47f74e038fce2d520c8faa87a63d3434648e733a"
+      },
+      "real_profile_one_time_reuse_degradation": {
+        "layout_79_9_4_single_arrangements": 120,
+        "layout_79_9_4_two_disjoint_spends_arrangements_exact": 46849440,
+        "layout_79_9_4_bits_lost_on_single_reuse": 18.57,
+        "layout_88_8_6_single_arrangements": 2,
+        "layout_88_8_6_two_disjoint_spends_arrangements_exact": 64334,
+        "layout_88_8_6_bits_lost_on_single_reuse": 14.97
+      },
+      "adaptive_cutoff_and_conditional_digests": {
+        "sample_2000_hist_79_9_4": {
+          "120": 1907,
+          "240": 89,
+          "360": 3,
+          "480": 1
+        },
+        "sample_2000_hist_88_8_6": {
+          "2": 1896,
+          "4": 99,
+          "6": 4,
+          "8": 1
+        },
+        "sha256_mod_q_statistical_distance_log2": -127.65,
+        "shared_digest_bijection": "d_i = 2*(z_{i+1} - z_i) mod q is bijective on (ZMod q)^(h+1) for fixed z_0; independent uniform digests yield independent uniform differences."
+      },
+      "split_input_ce3_and_joint_spend": {
+        "label": "INSECURE_REDUCED_FIXTURE (all-59 test lengths for joint search speed)",
+        "joint_two_input_trials": 5563,
+        "joint_two_input_vsize": 2080,
+        "joint_work_scaling_note": "SIGHASH_ALL hashSequences commits all input sequences, so varying seq_1 invalidates input 0; joint honest work scales multiplicatively as 1/(theta_A * theta_B) (~2^31.6 at level 64, ~2^63.6 at level 80)."
+      }
+    }
+  },
+  "part3_dispute_graph": {
+    "schema": "jb-pqvm-02-dispute-graph-v1",
+    "checks": {
+      "trackA_bip141_honest_payment_valid": true,
+      "trackA_witness_mutation_keeps_txid_but_fails_bip141": true,
+      "trackA_wrong_recipient_reject": true,
+      "trackA_wrong_amount_reject": true,
+      "trackA_corrupt_witness_reserved_reject": true,
+      "trackA_wrong_trusted_anchor_reject": true,
+      "trackB_honest_assert_txid_witness_independent": true,
+      "trackB_honest_assert_relay_accept_std": true,
+      "trackB_honest_assert_block_accept": true,
+      "transparent_relation_accepts_honest_reimbursement": true,
+      "trackB_honest_claim_extracted_valid": true,
+      "trackB_honest_claim_disprove_case_0_relay_reject": true,
+      "trackB_honest_claim_disprove_case_0_block_reject": true,
+      "trackB_honest_claim_disprove_case_1_relay_reject": true,
+      "trackB_honest_claim_disprove_case_1_block_reject": true,
+      "trackB_honest_premature_take_relay_reject": true,
+      "trackB_honest_premature_take_block_reject": true,
+      "trackB_honest_take_still_premature_at_delta_minus_1": true,
+      "trackB_honest_mature_take_relay_accept_std": true,
+      "trackB_honest_mature_take_block_accept": true,
+      "trackB_adv_dlp_redirect_u_reserve_relay_reject": true,
+      "trackB_adv_dlp_redirect_u_reserve_block_reject": true,
+      "trackB_adv_missing_lamport_assertion_block_reject": true,
+      "trackB_adv_invalid_assert_same_witness_independent_txid": true,
+      "trackB_adv_invalid_assert_relay_accept_std": true,
+      "trackB_adv_invalid_assert_block_accept": true,
+      "trackB_adv_premature_take_blocked": true,
+      "trackB_adv_dlp_redirect_take_block_reject": true,
+      "trackB_adv_challenger_detects_invalid_claim_from_block": true,
+      "trackB_adv_dlp_frontrun_disprove_relay_reject": true,
+      "trackB_adv_dlp_frontrun_disprove_block_reject": true,
+      "trackB_p2a_cpfp_package_accepted_std": true,
+      "trackB_adv_disprove_and_cpfp_mined_before_release": true,
+      "trackB_adv_reserve_routed_to_safe_recovery": true,
+      "trackB_adv_invalid_claim_take_permanently_excluded": true,
+      "audit_reorg_restores_u_assert": true,
+      "audit_challenger_censorship_allows_invalid_take": true,
+      "audit_disprove_succeeds_after_reorg_rollback": true,
+      "audit_pq_timeout_reserve_201_ops_std_size": true,
+      "audit_pq_timeout_reserve_premature_reject": true,
+      "audit_pq_timeout_reserve_mature_relay_and_block_accept": true
+    },
+    "track_a_historical_bip141": {
+      "payment_txid": "6957471229f8647eec58078ecdbdf42cb1219d79a854872ebd443a23d88d36a7",
+      "payment_wtxid": "e3732b5f3a1123b72902c595c26d87f7bed9cea21cae46e3e23732f95ae672b1",
+      "payment_block": "562fde5d27d82303c47911f6ae544ba0ccb74b129c28ae05faed345ce01e1079",
+      "witness_sha256": "8a2a95f9e72813f93e439636e778c50da6f90c18ec0f65aaa0fa3fe5b00f5e92",
+      "txid_passes_on_witness_mutation": true,
+      "bip141_rejects_witness_mutation": true
+    },
+    "track_b_honest_graph": {
+      "metrics": {
+        "limits": [
+          58,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "forgery_bound_log2_per_edge": -63.0,
+        "u_reserve_script_bytes": 1804,
+        "u_reserve_ops": 201,
+        "u_assert_script_bytes": 2763,
+        "u_assert_ops": 201,
+        "assert_solve": {
+          "tries": 207145,
+          "seconds": 0.684,
+          "arrangements": 2
+        },
+        "take_solve": {
+          "tries": 3453175,
+          "seconds": 12.406,
+          "arrangements": 2,
+          "vsize": 1224,
+          "weight": 4895
+        },
+        "disprove_solve": {
+          "tries": 491407,
+          "seconds": 1.846,
+          "arrangements": 2
+        }
+      },
+      "assert_txid": "8a9f98a34e9ded825b0626864e2bc930e9e1f05359da3783ab42aa5ada4063c2",
+      "assert_vsize": 1027,
+      "assert_witness_items": 51,
+      "assert_block": "07be32ed09ba6adff96072e464c1c65d924bf126dc9dad49f536cda0a857db13",
+      "take_txid": "2a13d95dfef8b22fd3aab9c49316e0f13923344bcb92a41e152ae840a6c70f67",
+      "take_vsize": 1224,
+      "take_witness_items": 48,
+      "take_block": "0b5ab04e9f21e55ed4c5b70d1ef07c88c9bcb95d3ef0df69ce8506b3061efd5c",
+      "statement_hash": "735646dc7d5e085225be14a3cec402d8a4c45ce7b91919ee25c8d3c6bb4d34e0",
+      "trace_root": "1af3c77a5ec236c2a086bc45252e6f66dd806848b47d8912db0fc70fe741b892",
+      "prev_state": "fa76ae4084857de946f079d8d6faf9a6fcb74fbc7bc7a1a9a33caa2820305964",
+      "next_state": "a1e7ba884377b96a47183ff6502a75969c5249fe6403023d3c353def77c16f69"
+    },
+    "track_b_adversarial_dispute": {
+      "metrics": {
+        "limits": [
+          58,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "forgery_bound_log2_per_edge": -63.0,
+        "u_reserve_script_bytes": 1804,
+        "u_reserve_ops": 201,
+        "u_assert_script_bytes": 2763,
+        "u_assert_ops": 201,
+        "assert_solve": {
+          "tries": 542362,
+          "seconds": 1.751,
+          "arrangements": 2
+        },
+        "take_solve": {
+          "tries": 1274495,
+          "seconds": 3.731,
+          "arrangements": 2,
+          "vsize": 1224,
+          "weight": 4896
+        },
+        "disprove_solve": {
+          "tries": 3611941,
+          "seconds": 11.094,
+          "arrangements": 2
+        }
+      },
+      "assert_txid": "dad3c01e74191cb256e5aa069e64b00397ea84a579f45115df4462a3db7a21a0",
+      "assert_block": "0f887e00bf6d98b04216a5dd9f3b713ba95c4d4cbb28fcc2f766476526cead1b",
+      "disprove_txid": "b7ee3ac78aac247e98317d402a7b9b26cff38e7ca13c7a6e3f2ee228cbfbd611",
+      "disprove_vsize": 1254,
+      "disprove_witness_items": 51,
+      "disprove_block": "2c8fb00e45854543fe2d7cabf78752534c34d38c1b8b4cde8da17dbbaff7c3b6",
+      "p2a_cpfp_package_msg": "success",
+      "recovery_amount_sats": 190000,
+      "invalid_take_permanently_excluded": true
+    },
+    "track_b_timeout_and_p2a_audit": {
+      "challenger_censorship_confirmed_invalid_take": true,
+      "reorg_recovery_disprove_block": "5a6379f29af5fefaa3af0c7966bf3b6038cb05905a759f0039c7164fbe9be609",
+      "pq_timeout_safe_u_reserve": {
+        "consensus_test_label": "INSECURE_REDUCED_FIXTURE (all-59 lengths for fast Core 31.1 consensus verification)",
+        "script_bytes": 2595,
+        "opcount": 201,
+        "pool_size_per_branch": 50,
+        "real_length_58_forgery_bound_log2": -63.0,
+        "real_length_58_expected_tries_log2": 21.67,
+        "recovery_vsize": 1183,
+        "relay_accept_std": true,
+        "block": "07131d42cf77b333744dd7bec61fb8048b88d49dec57cb27630519af09807edc"
+      },
+      "enforcement_classification": {
+        "outpoint_mutual_exclusion": "bitcoin-consensus",
+        "csv_challenge_delay": "bitcoin-consensus",
+        "lamport_assertion_and_single_fraud_disprove": "bitcoin-consensus",
+        "p2a_cpfp_fee_sponsorship": "bitcoin-consensus",
+        "output_binding_anti_frontrunning": "bitvm-dispute-graph (PQSB P_disprove / P_release, conditional on setup-assumption)",
+        "full_historical_bip141_and_4step_trace": "transparent-verifier-only (anchored by trusted-anchor; full STARK/SHA256 verifier exceeds 201-op P2WSH cap)",
+        "timely_disprove_inclusion": "challenger-availability"
+      }
+    },
+    "track_c_obstruction": {
+      "status": "OPEN",
+      "summary": "Proof-conditioned release of PQSB openings without setup deletion remains OPEN under stock Bitcoin consensus. Publicly derivable pools collapse to unrestrictedOwnerCannotEnforce; stock P2WSH lacks introspection (no TXCOMMIT/CAT/CSFS) and caps all branches at 201 ops; P2TR is broken under DLP via key-path spends."
+    }
+  }
+}

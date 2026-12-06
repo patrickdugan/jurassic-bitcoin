@@ -1,0 +1,16 @@
+'PQVM02.unrestrictedOwnerCannotEnforce' does not depend on any axioms
+'PQVM02.exactBinding' does not depend on any axioms
+'PQVM02.exactBindingStillPermitsBad' does not depend on any axioms
+'PQVM02.ecdsaOnlyBrokenUnderDLP' does not depend on any axioms
+'PQVM02.taprootKeyPathBypassUnderDLP' does not depend on any axioms
+'PQVM02.compositeSafetyReducesToPQ' does not depend on any axioms
+'PQVM02.oneTimeReuseExpandsForgerSpace' does not depend on any axioms
+'PQVM02.outpointMutualExclusion' does not depend on any axioms
+'PQVM02.prematureTakeImpossible' does not depend on any axioms
+'PQVM02.invalidClaimBlockedBeforeRelease' does not depend on any axioms
+'PQVM02.honestClaimCannotBeDisproved' does not depend on any axioms
+'PQVM02.challengerCensorshipCounterexample' does not depend on any axioms
+'PQVM02.unboundDisproveFrontRunCounterexample' depends on axioms: [propext]
+'PQVM02.singleStepConservation' does not depend on any axioms
+'PQVM02.multiStepStateContinuityAndConservation' does not depend on any axioms
+'PQVM02.publicPoolCollapsesToUnrestrictedOwner' does not depend on any axioms

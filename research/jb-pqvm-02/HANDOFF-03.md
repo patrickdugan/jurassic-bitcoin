@@ -1,0 +1,15 @@
+# JB-PQVM-03: scaling no-soft-fork post-quantum BitVM beyond single-gate disprove
+
+Stack `research/jb-pqvm-03` on `research/jb-pqvm-02` (pinned bundle & CI verdict recorded in `research/jb-pqvm-02/ci-verdict.json`). Keep stock Bitcoin Core 31.1+ consensus (`-acceptnonstdtxn=0`), zero Taproot key paths, synthetic regtest only, and pinned Espresso PQSB `944bc932151ea61bfd4774b6855a36a2b96b62bb`.
+
+## Completed in JB-PQVM-02
+- Reproduced all 34 JB-PQVM-01 checks on Core 31.1 with `-acceptnonstdtxn=0` explicitly enforced (plus bare-script nonstandardness negative probe).
+- Benchmarked published level-64 PQSB at real signature lengths `(58, 59*8)` and isolated PQSB transaction binding from ECDSA using an explicit DLP oracle (including re-signed ECDSA co-sig, recomputed all-33-ECDSA witnesses stopped solely by `OP_SIZE`, noncanonical `0x41` sighash relay vs consensus split, Taproot NUMS key-path DLP bypass, bounded 1-vs-2 disclosure forgery game, and exact one-time reuse degradation on `(79,9,4)` and `(88,8,6)`).
+- Built and verified the **Shared-Gate Dual-Pool P2WSH** BitVM dispute graph (`U_reserve` -> `U_assert` -> `TakeTx` / `DisproveTx`) using three independent real-length `(58, 59*7)` PQSB commitment pools (`2^-63.00` per-trial forgery bound, `201/201` ops, `<= 2,750` B standard relayable), dynamic 2-bit Lamport single-fraud disprove, `CSV` delay, `240`-sat P2A CPFP package sponsorship, full BIP141 witness commitment historical payment verification, and a 4-step transparent SHA-256 state-transition relation.
+- Kernel-checked 16 Lean 4.19.0 theorems covering DLP-break separation, shared-outpoint exclusion, invalid-claim-before-release safety, anti-framing, censorship & unbound-disprove counterexamples, inductive state continuity & conservation, and the Track C public-pool obstruction.
+
+## Remaining obstructions & next work packages
+1. **Multi-step bisection under the 201-op P2WSH ceiling**: JB-PQVM-02 proves single-gate dynamic disprove (`10` ops) inside `U_assert`. Scaling to a full transparent SHA-256 / Circle-STARK step verifier without P2TR (broken under DLP) requires either a multi-UTXO interactive bisection tree of `<= 201`-op P2WSH stages (measuring total graph size, rounds, watcher latency, and storage) or a soft fork (BIP360 P2MR).
+2. **1-of-N distributed PQSB setup**: Eliminate single-party setup deletion by benchmarking a sequential `k`-hop presigned PQSB chain (`Pool_1 -> Pool_2 -> ... -> Pool_k`) or MPC-assisted PQSB search using Espresso's compiled SHA-NI CPU solver at level-80 / level-87 real lengths.
+3. **Two-engine differential consensus verification**: Replay the Shared-Gate Dual-Pool dispute graph and P2A packages across Bitcoin Core 31.1 and `bitcoin-rs`, checking 0 consensus disagreements.
+4. **Track C (proof-conditioned opening release) remains OPEN**: Do not claim strict keyless custody without an explicit cryptographic construction (e.g., practical PQ witness encryption or a consensus introspection soft fork such as TXCOMMIT + P2MR + OP_CAT).
