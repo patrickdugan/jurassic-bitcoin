@@ -20,7 +20,8 @@ jobs:
       - name: Durable claim fence and finite trace planner
         run: |
           cd research/jb-pqvm-03
-          python -m unittest test_claim_fence -v
+          python -m unittest test_claim_fence test_graph_quotient -v
+          python graph_quotient.py | tee /tmp/graph-quotient.json
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -36,6 +37,7 @@ jobs:
           set -o pipefail
           lean research/jb-pqvm-03/ClaimHistory.lean | tee /tmp/pqvm03-lean.txt
           lean research/jb-pqvm-03/ClaimIsolation.lean | tee -a /tmp/pqvm03-lean.txt
+          lean research/jb-pqvm-03/GraphQuotient.lean | tee -a /tmp/pqvm03-lean.txt
           if grep -q 'sorryAx\|Classical.choice' /tmp/pqvm03-lean.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
