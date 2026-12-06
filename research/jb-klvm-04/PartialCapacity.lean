@@ -188,7 +188,7 @@ theorem localTreeLeafCapacity {P O : Type} (d : Nat) (t : LocalTree P O)
   induction d generalizing t with
   | zero =>
     cases t with
-    | halt b => cases b <;> decide
+    | halt b => cases b <;> simp only [compile,List.length_nil,List.length_cons,capacity] <;> omega
     | left _ _ _ => exact False.elim h
     | right _ _ _ => exact False.elim h
   | succ d ih =>
@@ -211,13 +211,13 @@ theorem bucketTangent (n q : Int) :
   · have hp := Int.mul_nonneg (show 0 ≤ n-q by omega)
                                (show 0 ≤ n-q-1 by omega)
     simp only [Int.mul_sub,Int.sub_mul,Int.mul_one] at hp
-    rw [Int.mul_comm q n] at hp
+    have hcomm : q*n = n*q := Int.mul_comm q n
     simp only [Int.add_mul,Int.mul_add,Int.mul_sub,Int.mul_one]
     omega
   · have hp := Int.mul_nonneg (show 0 ≤ q-n by omega)
                                (show 0 ≤ q+1-n by omega)
     simp only [Int.mul_sub,Int.sub_mul,Int.mul_add,Int.add_mul,Int.mul_one,Int.one_mul] at hp
-    rw [Int.mul_comm q n] at hp
+    have hcomm : q*n = n*q := Int.mul_comm q n
     simp only [Int.add_mul,Int.mul_add,Int.mul_sub,Int.mul_one]
     omega
 
