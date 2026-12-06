@@ -9,6 +9,18 @@ on:
 permissions:
   contents: read
 jobs:
+  custody-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Durable claim fence and finite trace planner
+        run: |
+          cd research/jb-pqvm-03
+          python -m unittest test_claim_fence -v
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 10
