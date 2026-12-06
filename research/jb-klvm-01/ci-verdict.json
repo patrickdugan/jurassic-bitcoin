@@ -1,0 +1,57 @@
+{
+  "schema": "jb-klvm-01-ci-verdict-v1",
+  "source_commit": "cb0985e6c274014310886b41571a814d74f21bde",
+  "base_commit": "c30bd301946d83cda89ef177cf564a8c7bfaaf59",
+  "run_id": 47668571243,
+  "run_url": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47668571243",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": {
+    "finite-models": {
+      "id": 146142104609,
+      "conclusion": "success",
+      "artifact_id": 15995158942,
+      "artifact_name": "klvm01-finite-models",
+      "artifact_digest": "sha256:94e83452ebaeddde0a18f4261ed60b93706e952ef876c2d6fc5a61974e850ff0",
+      "checks": [
+        "python -m unittest test_jb_klvm01 -v (6/6 OK)",
+        "diff -u finite-model-receipt.json /tmp/klvm01-finite-model-receipt.json (exact match)",
+        "research/jb-pqvm-05 test_assumption_audit (6/6 OK, non-regression)"
+      ]
+    },
+    "lean": {
+      "id": 146142104763,
+      "conclusion": "success",
+      "lean_version": "4.19.0",
+      "artifact_id": 15995439186,
+      "artifact_name": "klvm01-lean",
+      "artifact_digest": "sha256:e361c4f589ee14c17ddd2bd5cd4cd459eb1a789db9db58b9550d011628052d68",
+      "notice": "21/21 theorems verified (18 zero-axiom, 3 propext-only, 0 sorryAx, 0 Classical.choice)",
+      "theorems_zero_axioms": [
+        "JBKLVM01.soundnessImpliesNoBypass",
+        "JBKLVM01.proofValidityWithoutBindingFailsSoundness",
+        "JBKLVM01.bareTxCommitWithoutProofFailsSoundness",
+        "JBKLVM01.txCommitPlusProofSoundnessDerivesAuthSoundness",
+        "JBKLVM01.outpointBindingImpliesReplayResistance",
+        "JBKLVM01.sodtOutputBlindPreservesEval",
+        "JBKLVM01.sodtPublicResignPreservesEval",
+        "JBKLVM01.unforgeableKeylessGateForcesFalseBranch",
+        "JBKLVM01.singlePartyKeyDelegationBreaksSplitPolicy",
+        "JBKLVM01.preFundingFixedDigestImpossible",
+        "JBKLVM01.equalDensityExactSymmetry",
+        "JBKLVM01.legacyOpsOverflowObstruction",
+        "JBKLVM01.legacyBytesOverflowObstruction",
+        "JBKLVM01.concreteLegacyCeilingCorollaries",
+        "JBKLVM01.unboundOldStateAdmitsInvalidJump",
+        "JBKLVM01.boundPayoutRejectsShave",
+        "JBKLVM01.optInMinerIncludesStockValidNonstd",
+        "JBKLVM01.strictExtensionRequiresSoftFork"
+      ],
+      "theorems_propext_only": [
+        "JBKLVM01.twoRoundBinohashBreaksSymmetry",
+        "JBKLVM01.sighashLeakErasesToyAsymmetry",
+        "JBKLVM01.stateLinkedInductionSafety"
+      ]
+    }
+  }
+}
