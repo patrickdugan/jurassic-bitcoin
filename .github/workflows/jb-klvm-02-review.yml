@@ -1,0 +1,57 @@
+name: JB-KLVM-02 review preflight
+on:
+  push:
+    branches: [research/jb-klvm-02-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve and replay baseline
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-01
+          python -m unittest test_jb_klvm01 -v
+          python finite_models.py --output /tmp/baseline.json
+          diff -u finite-model-receipt.json /tmp/baseline.json
+      - name: Review preflight and ledger
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-02
+          python -m unittest test_review_preflight -v
+          python review_preflight.py | tee /tmp/review-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm02-review-preflight
+          path: /tmp/review-preflight.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check original and review lemmas
+        run: |
+          set -euo pipefail
+          lean research/jb-klvm-01/KeylessAuthSpec.lean | tee /tmp/klvm01-lean.txt
+          lean research/jb-klvm-02/ReviewScope.lean | tee /tmp/klvm02-lean.txt
+          ! grep -q 'sorryAx\|Classical.choice' /tmp/klvm01-lean.txt /tmp/klvm02-lean.txt
+          test "$(wc -l < /tmp/klvm01-lean.txt)" -eq 21
+          test "$(wc -l < /tmp/klvm02-lean.txt)" -eq 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm02-lean
+          path: |
+            /tmp/klvm01-lean.txt
+            /tmp/klvm02-lean.txt

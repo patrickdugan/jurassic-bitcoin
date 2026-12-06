@@ -1,0 +1,111 @@
+{
+  "schema": "jb-klvm02-theorem-ledger-v1",
+  "baseline_commit": "3929dbf1b936c5cb2fa53fc58c92c0c5c12c8bcb",
+  "entries": [
+    {
+      "theorem": "soundnessImpliesNoBypass",
+      "category": "abstract-definition",
+      "limit": "Output soundness implies the stated absence of unauthorized witnesses; no computational or setup model."
+    },
+    {
+      "theorem": "proofValidityWithoutBindingFailsSoundness",
+      "category": "abstract-separation",
+      "limit": "Consensus predicate is defined to omit actual-output linkage."
+    },
+    {
+      "theorem": "bareTxCommitWithoutProofFailsSoundness",
+      "category": "abstract-separation",
+      "limit": "Digest equality alone permits a digest for every target; no application predicate."
+    },
+    {
+      "theorem": "txCommitPlusProofSoundnessDerivesAuthSoundness",
+      "category": "conditional-binding",
+      "limit": "Explicit proof soundness and output injectivity hypotheses; real digest binding is computational, not literal global injectivity."
+    },
+    {
+      "theorem": "outpointBindingImpliesReplayResistance",
+      "category": "conditional-binding",
+      "limit": "Assumes injectivity on outpoints at fixed metadata and outputs; scope and cryptographic reduction remain."
+    },
+    {
+      "theorem": "sodtOutputBlindPreservesEval",
+      "category": "tree-only",
+      "limit": "All node answers assumed equal for the pair of contexts; fixed witness compilation and global transaction eligibility need separate proof."
+    },
+    {
+      "theorem": "sodtPublicResignPreservesEval",
+      "category": "tree-only",
+      "limit": "Retargeted tree equality is proved; existence of a consistent witness realizing that tree in the original program is not."
+    },
+    {
+      "theorem": "unforgeableKeylessGateForcesFalseBranch",
+      "category": "conditional-gate",
+      "limit": "Quantifies over every signature in abstract type; this is stronger than computational inability to find a signature."
+    },
+    {
+      "theorem": "singlePartyKeyDelegationBreaksSplitPolicy",
+      "category": "tree-only",
+      "limit": "Single unconstrained gate case; not a classification of all recipient-key policies."
+    },
+    {
+      "theorem": "preFundingFixedDigestImpossible",
+      "category": "conditional-fixed-point",
+      "limit": "Absence of fixed points is a hypothesis, not derived from dependency on funding identity."
+    },
+    {
+      "theorem": "equalDensityExactSymmetry",
+      "category": "finite-count",
+      "limit": "Equal counts imply equal law under common sampling assumptions."
+    },
+    {
+      "theorem": "twoRoundBinohashBreaksSymmetry",
+      "category": "arithmetic-only",
+      "limit": "Cross-multiplied assumed work expressions; no derivation of concrete trial law, independence, or proof-transcript binding."
+    },
+    {
+      "theorem": "sighashLeakErasesToyAsymmetry",
+      "category": "arithmetic-only",
+      "limit": "Complementary inequality under assumed expressions; no concrete consensus equivalence."
+    },
+    {
+      "theorem": "legacyOpsOverflowObstruction",
+      "category": "resource-accounting",
+      "limit": "Rejects a supplied sum exceeding a stated cap."
+    },
+    {
+      "theorem": "legacyBytesOverflowObstruction",
+      "category": "resource-accounting",
+      "limit": "Rejects a supplied sum exceeding a stated cap."
+    },
+    {
+      "theorem": "concreteLegacyCeilingCorollaries",
+      "category": "resource-accounting",
+      "limit": "Instantiates specific geometries; no lower bound over all encodings or proof verifiers."
+    },
+    {
+      "theorem": "stateLinkedInductionSafety",
+      "category": "conditional-chain",
+      "limit": "ValidChain includes exact continuity, validity and fee premises."
+    },
+    {
+      "theorem": "unboundOldStateAdmitsInvalidJump",
+      "category": "abstract-separation",
+      "limit": "A witness-side valid relation and a disallowed actual relation can coexist."
+    },
+    {
+      "theorem": "boundPayoutRejectsShave",
+      "category": "abstract-separation",
+      "limit": "Different values imply different outputs; enforcement requires separate binding."
+    },
+    {
+      "theorem": "optInMinerIncludesStockValidNonstd",
+      "category": "policy-model",
+      "limit": "Includability is defined by validity and positive opt-in hashrate; no liveness or inclusion distribution."
+    },
+    {
+      "theorem": "strictExtensionRequiresSoftFork",
+      "category": "policy-model",
+      "limit": "Stock/extension verdict separation; majority threshold follows from a stipulated chain-rejection definition."
+    }
+  ]
+}
