@@ -46,7 +46,7 @@ theorem treeEdgesClosed (d : Nat) : treeEdges d + 2 = 2^(d+1) := by
   induction d with
   | zero => rfl
   | succ d ih =>
-    rw [treeEdges, pow_succ, ← ih]
+    rw [treeEdges, Nat.pow_succ, ← ih]
     omega
 
 def sharedEdges : Nat → Nat
