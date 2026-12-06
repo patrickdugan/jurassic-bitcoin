@@ -102,7 +102,7 @@ def solve_p2wsh(lock, script, tx, amount: int, sequence: int, pr, pins, ecc, sc)
     return wit, {"tries": tries, "seconds": round(dt, 3), "arrangements": arr}
 
 
-def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
+def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode, observer=None) -> dict:
     sys.path.insert(0, str(upstream_dir))
     from qsb2 import ecc, legacy as ls, legacy_four as lf, model, p2wsh_pins as pins, predicate as pr, script as sc
     from qsb2.tx import Input, Tx, p2wsh_address, parse_tx, varint
@@ -289,11 +289,18 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
     sweep_tx.outputs = [(VAULT_SATS, vault_spk)]
     sw_wit, sw_stats = solve_p2wsh(safe_lock, safe_script, sweep_tx, SAFE_SATS, 0xFFFFFFFD, pr, pins, ecc, sc)
     sweep_tx.inputs[0].witness = sw_wit + [safe_script]
+    if observer is not None:
+        observer.register(node, disprove_a.txid(), 0, b_dis_a, SAFE_SATS, safe_spk,
+                          sweep_tx.txid(), 0, VAULT_SATS, vault_spk, RESERVE_SATS)
+        observer.capture(node, "safe_holding")
     r_sweep = node.relay(sweep_tx)
     ck("stage2_sweep_to_legacy_vault_rejected_by_std_mempool",
        (not r_sweep["allowed"]) and ("scriptpubkey" in r_sweep.get("reject-reason", "")))
     b_sweep = node.mine(sweep_tx)
     ck("stage2_sweep_to_legacy_vault_accepted_by_consensus", bool(b_sweep))
+    if observer is not None:
+        observer.set_terminal_block(b_sweep)
+        observer.capture(node, "terminal_holding")
 
     # Now spend terminal U_vault_legacy via miner-direct VaultSpendTx!
     vault_outputs = [(FINAL_SATS, final_vault_dest_spk)]
@@ -330,8 +337,12 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
     #    Invalidate A's entire branch -> U_reserve restored -> confirm valid B ->
     #    prove exposed A openings & mixed openings CANNOT frame confirmed B!
     # -------------------------------------------------------------------------
+    if observer is not None:
+        observer.capture(node, "terminal_spent")
     node.invalidate(b_aa)
     ck("stage3_reorg_restores_u_reserve", node.call("gettxout", ft_res, fi_res, False) is not None)
+    if observer is not None:
+        observer.capture(node, "reorg_to_reserve")
     # Note: Core 31.1 resurrects orphaned assert_A into mempool on invalidateblock, so
     # testmempoolaccept(assert_B) sees txn-mempool-conflict at equal fee; assert_B was
     # already verified standard-relayable before conflict, and mining assert_B evicts A cleanly.
