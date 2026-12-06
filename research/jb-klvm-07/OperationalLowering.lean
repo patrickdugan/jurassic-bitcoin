@@ -75,12 +75,12 @@ theorem loweringSound (w : Env) (p : Program) (st : List Expr) :
   | abort => rfl
   | push b n ih => simp [lower,run,ih,eval]
   | read v n ih => simp [lower,run,ih,eval]
-  | dup n ih => cases st <;> simp [lower,run,ih]
-  | drop n ih => cases st <;> simp [lower,run,ih]
+  | dup n ih => cases st <;> simp [lower,run,ih,eval]
+  | drop n ih => cases st <;> simp [lower,run,ih,eval]
   | swap n ih =>
     cases st with
     | nil => rfl
-    | cons a rest => cases rest <;> simp [lower,run,ih]
+    | cons a rest => cases rest <;> simp [lower,run,ih,eval]
   | neg n ih => cases st <;> simp [lower,run,ih,eval]
   | both n ih =>
     cases st with
