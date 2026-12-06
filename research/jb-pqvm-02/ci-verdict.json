@@ -1,0 +1,77 @@
+{
+  "schema": "jb-pqvm-02-ci-verdict-v1",
+  "source_commit": "5873206714e4f05e9bf17852122f8cfaf45b4529",
+  "parent_commit": "e07b2ad9fbbddb3c99ad0d5a6ca85d628f6104f3",
+  "upstream_pqsb_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+  "bitcoin_core_linux_tarball_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+  "run_id": 47615578206,
+  "run_url": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47615578206",
+  "source": "Retrieved GitHub Actions API run status, step statuses, check-run notice annotations, and artifact metadata; local Core 31.1 receipt archived separately as local-core31-receipt.json.",
+  "jobs": {
+    "lean-and-unit": {
+      "id": 145974842578,
+      "conclusion": "success",
+      "artifact_id": 15973370932,
+      "artifact_name": "pqvm02-lean-and-upstream",
+      "lean_version": "4.19.0",
+      "notice": "16 axiom lines verified, zero sorryAx, zero Classical.choice",
+      "upstream_suites": [
+        "tests/pins.py",
+        "tests/run.py"
+      ],
+      "offline_unit_suite": "research/jb-pqvm-02/pqvm_relation.py",
+      "theorems_zero_axioms": [
+        "PQVM02.unrestrictedOwnerCannotEnforce",
+        "PQVM02.exactBinding",
+        "PQVM02.exactBindingStillPermitsBad",
+        "PQVM02.ecdsaOnlyBrokenUnderDLP",
+        "PQVM02.taprootKeyPathBypassUnderDLP",
+        "PQVM02.compositeSafetyReducesToPQ",
+        "PQVM02.oneTimeReuseExpandsForgerSpace",
+        "PQVM02.outpointMutualExclusion",
+        "PQVM02.prematureTakeImpossible",
+        "PQVM02.invalidClaimBlockedBeforeRelease",
+        "PQVM02.honestClaimCannotBeDisproved",
+        "PQVM02.challengerCensorshipCounterexample",
+        "PQVM02.singleStepConservation",
+        "PQVM02.multiStepStateContinuityAndConservation",
+        "PQVM02.publicPoolCollapsesToUnrestrictedOwner"
+      ],
+      "theorems_propext_only": [
+        "PQVM02.unboundDisproveFrontRunCounterexample"
+      ]
+    },
+    "core-31-1-native": {
+      "id": 145974842747,
+      "conclusion": "success",
+      "artifact_id": 15973570457,
+      "artifact_name": "pqvm02-core31-native",
+      "core": "/Satoshi:31.1.0/",
+      "acceptnonstdtxn": 0,
+      "elapsed_seconds": 14.62,
+      "reported_ci_native_json_sha256": "80f006a6d7053d0de5e83c7aaee5e76f69be3e9d296484cca64f9e215055778f",
+      "local_core31_receipt_sha256": "1fd4653e1b2ae91b1c58c11cd32b69a81cd346aeb7d0b6a379e9db3b77c7e7a8",
+      "summary": {
+        "total_checks": 129,
+        "all_passed": true,
+        "pqvm01_repro_checks": 34,
+        "dlp_and_level64_checks": 54,
+        "dispute_graph_checks": 41
+      },
+      "key_ci_measurements": {
+        "level64_vsize": 1061,
+        "level64_solve_s": 0.063,
+        "dispute_u_assert_bytes": 2763,
+        "dispute_u_assert_ops": 201,
+        "dispute_forge_bound_log2": -63.0
+      }
+    }
+  },
+  "remaining_obstructions": [
+    "P2TR key-path is broken under DLP, confining stock PQ BitVM to P2WSH's 201-op cap across all branches (single-gate disprove fits; full transparent STARK/SHA256 verifier requires multi-UTXO bisection or soft fork such as BIP360 P2MR).",
+    "Track B presigned PQSB graphs require setup deletion (or sequential multi-hop 1-of-N PQSB setup); pools do not aggregate linearly like MuSig2.",
+    "Track C proof-conditioned release of PQSB openings without setup deletion remains OPEN.",
+    "Track B dispute safety requires challenger liveness and censorship resistance within delta blocks (proven necessary by Core 31.1 censorship control and Lean challengerCensorshipCounterexample).",
+    "Fixed presigned TakeTx destinations require Track A operator fronting + delayed reimbursement for dynamic user payouts."
+  ]
+}
