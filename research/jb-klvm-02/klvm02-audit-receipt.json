@@ -1,0 +1,201 @@
+{
+  "schema": "jb-klvm-02-audit-models-v1",
+  "scope": "abstract interpreter and finite-logic models only; no live spending, no exploit code, no universal impossibility claimed",
+  "miniscript_correspondence_audit": {
+    "forward_output_blind": {
+      "honest": [
+        true,
+        "accepted"
+      ],
+      "theft_tx_wide_valid": [
+        true,
+        "accepted"
+      ],
+      "inflate_tx_wide_invalid": [
+        false,
+        "tx_wide_invalid"
+      ]
+    },
+    "three_valued_abort_vs_false": {
+      "legacy_checksig_not_wrong_nonempty": [
+        true,
+        "accepted"
+      ],
+      "tapscript_checksig_not_wrong_nonempty": [
+        false,
+        "abort_checksig"
+      ],
+      "tapscript_checksig_not_empty": [
+        true,
+        "accepted"
+      ]
+    },
+    "shared_slot_counterexample": {
+      "sig_cs0_distinct_from_cs1": true,
+      "try_sig_cs0": [
+        false,
+        "abort_checksigverify"
+      ],
+      "try_sig_cs1": [
+        false,
+        "abort_checksigverify"
+      ]
+    },
+    "byte_constrained_slot_counterexample": {
+      "honest_58b": [
+        true,
+        "accepted"
+      ],
+      "naive_resign_71b": [
+        false,
+        "abort_equalverify"
+      ]
+    },
+    "exhaustive_ssi_concrete_realizability": {
+      "trees_count": 32,
+      "witness_trials_checked": 256,
+      "honest_accepts": 128,
+      "retargeted_concrete_witness_mismatches": 0
+    },
+    "tapscript_validation_weight_control": {
+      "tiny_2b_witness_two_sigops": [
+        false,
+        "abort_tapscript_validation_weight"
+      ],
+      "padded_64b_witness_two_sigops": [
+        true,
+        "accepted"
+      ]
+    }
+  },
+  "repaired_txcommit_audit": {
+    "cross_binding_attack_baseline_wrongly_accepts": true,
+    "cross_binding_attack_repaired_rejects": true,
+    "exhaustive_27_triples_baseline_inconsistent_accepts": 2,
+    "exhaustive_27_triples_repaired_inconsistent_accepts": 0,
+    "exhaustive_27_triples_repaired_honest_accepts": 1,
+    "computational_collision_control_accepts_under_broken_hash": true
+  },
+  "fixed_point_random_function_audit": {
+    "exhaustive_all_functions_N1_to_N5": [
+      {
+        "N": 1,
+        "total_functions": 1,
+        "functions_with_fixed_point": 1,
+        "prob_exists_fixed_point_exact": "1",
+        "prob_exists_fixed_point_float": 1.0,
+        "matches_closed_form": true,
+        "expected_fixed_point_count_exact": "1"
+      },
+      {
+        "N": 2,
+        "total_functions": 4,
+        "functions_with_fixed_point": 3,
+        "prob_exists_fixed_point_exact": "3/4",
+        "prob_exists_fixed_point_float": 0.75,
+        "matches_closed_form": true,
+        "expected_fixed_point_count_exact": "1"
+      },
+      {
+        "N": 3,
+        "total_functions": 27,
+        "functions_with_fixed_point": 19,
+        "prob_exists_fixed_point_exact": "19/27",
+        "prob_exists_fixed_point_float": 0.703704,
+        "matches_closed_form": true,
+        "expected_fixed_point_count_exact": "1"
+      },
+      {
+        "N": 4,
+        "total_functions": 256,
+        "functions_with_fixed_point": 175,
+        "prob_exists_fixed_point_exact": "175/256",
+        "prob_exists_fixed_point_float": 0.683594,
+        "matches_closed_form": true,
+        "expected_fixed_point_count_exact": "1"
+      },
+      {
+        "N": 5,
+        "total_functions": 3125,
+        "functions_with_fixed_point": 2101,
+        "prob_exists_fixed_point_exact": "2101/3125",
+        "prob_exists_fixed_point_float": 0.67232,
+        "matches_closed_form": true,
+        "expected_fixed_point_count_exact": "1"
+      }
+    ],
+    "asymptotic_existence_limit": "1 - 1/e ~= 0.632121",
+    "bounded_query_vs_existence": [
+      {
+        "N": 16,
+        "queries_q": 1,
+        "prob_exists_float": 0.643926,
+        "prob_find_in_q_queries_float": 0.0625,
+        "upper_bound_q_over_N": "1/16",
+        "find_le_q_over_N": true
+      },
+      {
+        "N": 64,
+        "queries_q": 4,
+        "prob_exists_float": 0.635013,
+        "prob_find_in_q_queries_float": 0.06105,
+        "upper_bound_q_over_N": "1/16",
+        "find_le_q_over_N": true
+      },
+      {
+        "N": 256,
+        "queries_q": 4,
+        "prob_exists_float": 0.63284,
+        "prob_find_in_q_queries_float": 0.015534,
+        "upper_bound_q_over_N": "1/64",
+        "find_le_q_over_N": true
+      },
+      {
+        "N": 1024,
+        "queries_q": 16,
+        "prob_exists_float": 0.6323,
+        "prob_find_in_q_queries_float": 0.015511,
+        "upper_bound_q_over_N": "1/64",
+        "find_le_q_over_N": true
+      }
+    ]
+  },
+  "contract_scope_audit": {
+    "finite_menu_vs_unbounded": [
+      {
+        "menu_size": 2,
+        "satisfies_two_distinct_outputs": true,
+        "missing_unbounded_target": 2,
+        "target_in_menu": false
+      },
+      {
+        "menu_size": 4,
+        "satisfies_two_distinct_outputs": true,
+        "missing_unbounded_target": 4,
+        "target_in_menu": false
+      },
+      {
+        "menu_size": 16,
+        "satisfies_two_distinct_outputs": true,
+        "missing_unbounded_target": 16,
+        "target_in_menu": false
+      }
+    ],
+    "multi_input_value_checks": {
+      "total_in": 1500,
+      "honest_total_out": 1450,
+      "honest_conserves": true,
+      "appended_leak_exceeds_in": true,
+      "single_row0_invariant_to_row1_mutation": true
+    }
+  },
+  "theorem_inventory": {
+    "klvm01_baseline_theorems": 21,
+    "klvm02_review_preflight_theorems": 4,
+    "klvm02_audit_correspondence_theorems": 15,
+    "total_lean_theorems_verified": 40,
+    "ledger_matches_klvm01_exactly": true
+  },
+  "universal_impossibility_established": false,
+  "new_stock_consensus_candidate_established": false
+}

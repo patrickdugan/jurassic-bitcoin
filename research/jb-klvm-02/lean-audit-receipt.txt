@@ -1,0 +1,19 @@
+# Lean 4.19.0 Kernel Verification Receipt for JB-KLVM-02
+# Tool: Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+# Command: lean research/jb-klvm-02/AuditCorrespondence.lean
+
+'JBKLVM02.concreteForwardOutputBlindTransfer' does not depend on any axioms
+'JBKLVM02.concreteTapscriptAbortNotCatchable' does not depend on any axioms
+'JBKLVM02.concreteSharedSlotBreaksRealizability' does not depend on any axioms
+'JBKLVM02.concreteByteConstraintBlocksNaiveResign' does not depend on any axioms
+'JBKLVM02.compileSSI_sound' does not depend on any axioms
+'JBKLVM02.ssiWitnessRealizability' depends on axioms: [propext]
+'JBKLVM02.concreteEndToEndSSIRealizability' depends on axioms: [propext]
+'JBKLVM02.computationalBindingWithProvenance' does not depend on any axioms
+'JBKLVM02.computationalUnforgeabilityBreaksPublicCompleteness' does not depend on any axioms
+'JBKLVM02.finiteMenuMissesUnboundedTarget' depends on axioms: [propext]
+'JBKLVM02.multiInputValueAccounting' does not depend on any axioms
+'JBKLVM02.appendedOutputBreaksSingleRowFence' does not depend on any axioms
+'JBKLVM02.fixedPointExistsYetUnreachableByBoundedQueries' depends on axioms: [propext]
+'JBKLVM02.conditionalInlineVerifierObstruction' does not depend on any axioms
+'JBKLVM02.stockValidityVsUpgradedEnforcement' does not depend on any axioms

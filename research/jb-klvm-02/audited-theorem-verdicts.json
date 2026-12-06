@@ -1,0 +1,220 @@
+{
+  "schema": "jb-klvm-02-audited-theorem-verdicts-v1",
+  "baseline_commit": "3929dbf1b936c5cb2fa53fc58c92c0c5c12c8bcb",
+  "review_prep_commit": "75629f9d659ee30898e540e8246fb1634b5a3aec",
+  "pinned_core_reference": "bitcoin/bitcoin@d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3 (v30.0)",
+  "classification_taxonomy": [
+    "definition",
+    "conditional-theorem",
+    "empirical-observation",
+    "verified-concrete-consensus"
+  ],
+  "klvm01_baseline_verdicts": [
+    {
+      "theorem": "soundnessImpliesNoBypass",
+      "ledger_category": "abstract-definition",
+      "audit_class": "definition",
+      "axioms": [],
+      "explicit_premises": ["SpecSoundness spec"],
+      "transfers_to_concrete_consensus": "Abstract specification consequence only; no computational or setup model.",
+      "erratum_ref": "Erratum 6"
+    },
+    {
+      "theorem": "proofValidityWithoutBindingFailsSoundness",
+      "ledger_category": "abstract-separation",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["consensus omits tx.out", "one valid honest proof exists", "one disallowed oBad exists"],
+      "transfers_to_concrete_consensus": "Transfers directly to any concrete script/referee that checks proofValid without output-dependent consensus checks (verified empirically by JB-FAD05 referee-only checks).",
+      "erratum_ref": null
+    },
+    {
+      "theorem": "bareTxCommitWithoutProofFailsSoundness",
+      "ledger_category": "abstract-separation",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["consensus checks only d = actualSigHash tx", "disallowed oBad exists"],
+      "transfers_to_concrete_consensus": "Transfers directly to bare TXCOMMIT leaves; corroborated empirically by Spiral Signet K3.",
+      "erratum_ref": null
+    },
+    {
+      "theorem": "txCommitPlusProofSoundnessDerivesAuthSoundness",
+      "ledger_category": "conditional-binding",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["hProofSound", "hDigestBindsOut (global injectivity on out)"],
+      "transfers_to_concrete_consensus": "Requires weakening global injectivity to computational collision resistance + adding proof provenance (repaired in JBKLVM02.computationalBindingWithProvenance).",
+      "erratum_ref": "Erratum 2, Erratum 6"
+    },
+    {
+      "theorem": "outpointBindingImpliesReplayResistance",
+      "ledger_category": "conditional-binding",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["hPrevInjective (global injectivity on prev at fixed meta/out)"],
+      "transfers_to_concrete_consensus": "Conditional on computational collision resistance of SigHash on prevout and witness-fixed digest; does not prevent re-deriving a fresh witness for a twin UTXO with identical script (as observed in Spiral Signet Arm B fresh-witness trials).",
+      "erratum_ref": "Erratum 6"
+    },
+    {
+      "theorem": "sodtOutputBlindPreservesEval",
+      "ledger_category": "tree-only",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["treeOutputInvariant sigHash1 sigHash2 verify tree"],
+      "transfers_to_concrete_consensus": "TRANSFERS to concrete consensus via JBKLVM02.concreteForwardOutputBlindTransfer for fixed witness w, subject to equal metadata, 3-valued checkSig invariance, and tx-wide validity (CheckTransaction, CheckTxInputs, sigop cap).",
+      "erratum_ref": "Erratum 1"
+    },
+    {
+      "theorem": "sodtPublicResignPreservesEval",
+      "ledger_category": "tree-only",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["hSignValid", "hEmptyFails", "abstract ScriptTree rewrite"],
+      "transfers_to_concrete_consensus": "DOES NOT transfer to arbitrary stock Script without witness-realizability hypotheses. Transfers strictly to Signature-Slot-Isolated (SSI) scripts via JBKLVM02.concreteEndToEndSSIRealizability (plus tx-wide validity and Tapscript weight preservation); fails on shared or byte-constrained slots.",
+      "erratum_ref": "Erratum 1"
+    },
+    {
+      "theorem": "unforgeableKeylessGateForcesFalseBranch",
+      "ledger_category": "conditional-gate",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["∀ sig, verify pk d sig = false (absolute non-existence)"],
+      "transfers_to_concrete_consensus": "Premise is strictly stronger than ECDSA/Schnorr EUF-CMA; repaired to bounded-prover computational completeness failure in JBKLVM02.computationalUnforgeabilityBreaksPublicCompleteness.",
+      "erratum_ref": "Erratum 4"
+    },
+    {
+      "theorem": "singlePartyKeyDelegationBreaksSplitPolicy",
+      "ledger_category": "tree-only",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["single unconstrained checkSig gate", "party holds signParty"],
+      "transfers_to_concrete_consensus": "Transfers to concrete single-slot unconstrained <pk_P> CHECKSIG scripts (an instance of SSI with 1 slot), subject to tx-wide validity of the redirected spend; does not classify constrained or multi-sig recipient policies.",
+      "erratum_ref": "Erratum 1"
+    },
+    {
+      "theorem": "preFundingFixedDigestImpossible",
+      "ledger_category": "conditional-fixed-point",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["hNoFixedPoint (assumed directly)"],
+      "transfers_to_concrete_consensus": "Does NOT prove SHA-256d has no fixed point (random functions have fixed points with prob ~1 - 1/e); concrete barrier is computational search cost (~2^256 ROM queries), separated in JBKLVM02.fixedPointExistsYetUnreachableByBoundedQueries.",
+      "erratum_ref": "Erratum 3"
+    },
+    {
+      "theorem": "equalDensityExactSymmetry",
+      "ledger_category": "finite-count",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["cGood = cBad over common uniform finite space M"],
+      "transfers_to_concrete_consensus": "Elementary finite-count law; applies to concrete constructions only where equal accepting density is empirically or cryptographically justified (e.g., JB-PQVM-04 single-round fixed-subset control).",
+      "erratum_ref": null
+    },
+    {
+      "theorem": "twoRoundBinohashBreaksSymmetry",
+      "ledger_category": "arithmetic-only",
+      "audit_class": "conditional-theorem",
+      "axioms": ["propext"],
+      "explicit_premises": ["0 < M", "0 < c", "2 * F * F * c < M", "stipulated work expressions 2M/c vs M^2/(Fc)^2"],
+      "transfers_to_concrete_consensus": "Arithmetic consequence of stipulated idealized trial-work formulas; concrete transfer requires deriving independent ECDSA-size distributions, non-exhaustion of C(n,t), and a sound inline verifier.",
+      "erratum_ref": "Erratum 5"
+    },
+    {
+      "theorem": "sighashLeakErasesToyAsymmetry",
+      "ledger_category": "arithmetic-only",
+      "audit_class": "conditional-theorem",
+      "axioms": ["propext"],
+      "explicit_premises": ["M <= 2 * F * F * c", "stipulated work expressions"],
+      "transfers_to_concrete_consensus": "Arithmetic complement; consistent with empirical JB-FAD05 CE2 (F=240 at W=8), not a derivation of concrete ECDSA trial laws.",
+      "erratum_ref": "Erratum 5"
+    },
+    {
+      "theorem": "legacyOpsOverflowObstruction",
+      "ledger_category": "resource-accounting",
+      "audit_class": "verified-concrete-consensus",
+      "axioms": [],
+      "explicit_premises": ["201 < extractorOps + verifierOps", "SigVersion::BASE or WITNESS_V0"],
+      "transfers_to_concrete_consensus": "Directly matches Bitcoin Core v30.0 MAX_OPS_PER_SCRIPT = 201 (src/script/script.h:31, interpreter.cpp:449-454, 1118-1120) for any supplied concrete sum.",
+      "erratum_ref": "Erratum 5"
+    },
+    {
+      "theorem": "legacyBytesOverflowObstruction",
+      "ledger_category": "resource-accounting",
+      "audit_class": "verified-concrete-consensus",
+      "axioms": [],
+      "explicit_premises": ["10000 < extractorBytes + verifierBytes", "SigVersion::BASE or WITNESS_V0"],
+      "transfers_to_concrete_consensus": "Directly matches Bitcoin Core v30.0 MAX_SCRIPT_SIZE = 10000 (src/script/script.h:40, interpreter.cpp:427-429) for any supplied concrete sum.",
+      "erratum_ref": "Erratum 5"
+    },
+    {
+      "theorem": "concreteLegacyCeilingCorollaries",
+      "ledger_category": "resource-accounting",
+      "audit_class": "empirical-observation",
+      "axioms": [],
+      "explicit_premises": ["fixed-key 120C8x2 = 18558 B (JB-FAD05 layout)", "9B-dummy 120C8x2 = 192 ops (176 base)"],
+      "transfers_to_concrete_consensus": "Verified for the specific concrete layouts measured in scripts/jb_fad05_params.py and finite_models.py; does NOT establish a universal lower bound over all encodings or unknown verifiers.",
+      "erratum_ref": "Erratum 5"
+    },
+    {
+      "theorem": "stateLinkedInductionSafety",
+      "ledger_category": "conditional-chain",
+      "audit_class": "conditional-theorem",
+      "axioms": ["propext"],
+      "explicit_premises": ["ValidChain stepRel fee s0 a0 sEnd aEnd steps"],
+      "transfers_to_concrete_consensus": "Conditional structural induction; concrete transfer depends on consensus actually enforcing old-state authentication (sha_scriptpubkeys), successor binding (sha_outputs), and sound per-stage verification (as in Spiral's patched Core Circle-STARK harness).",
+      "erratum_ref": null
+    },
+    {
+      "theorem": "unboundOldStateAdmitsInvalidJump",
+      "ledger_category": "abstract-separation",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["stepRel sFake sBad", "¬ stepRel sActual sBad"],
+      "transfers_to_concrete_consensus": "Transfers directly to any verifier that accepts a witness-supplied old state without scriptPubKey authentication (corroborated by Spiral's 6 isolated binding controls).",
+      "erratum_ref": null
+    },
+    {
+      "theorem": "boundPayoutRejectsShave",
+      "ledger_category": "abstract-separation",
+      "audit_class": "definition",
+      "axioms": [],
+      "explicit_premises": ["outValue oClaimed = requiredPayout", "outValue oShaved < requiredPayout"],
+      "transfers_to_concrete_consensus": "Elementary inequality; on-chain enforcement requires actual output-value binding.",
+      "erratum_ref": null
+    },
+    {
+      "theorem": "optInMinerIncludesStockValidNonstd",
+      "ledger_category": "policy-model",
+      "audit_class": "definition",
+      "axioms": [],
+      "explicit_premises": ["stockValid = true", "0 < optInHashrate"],
+      "transfers_to_concrete_consensus": "Defines model includability; corroborated empirically by Core generateblock and MARA Pool mainnet precedent, without modeling confirmation latency or fee economics.",
+      "erratum_ref": "Erratum 7"
+    },
+    {
+      "theorem": "strictExtensionRequiresSoftFork",
+      "ledger_category": "policy-model",
+      "audit_class": "conditional-theorem",
+      "axioms": [],
+      "explicit_premises": ["stockValid = true", "extValid = false", "optInHashrate <= stockHashrate", "stipulated canEnforceChainRejection"],
+      "transfers_to_concrete_consensus": "Stock-vs-extension verdict separation is concrete (corroborated by Signet C1 and JB-PQBIND01); the 50% threshold followed from the stipulated definition rather than a full economic-node + PoW activation model (refined in JBKLVM02.stockValidityVsUpgradedEnforcement).",
+      "erratum_ref": "Erratum 7"
+    }
+  ],
+  "klvm02_new_theorems": [
+    {"theorem": "concreteForwardOutputBlindTransfer", "axioms": [], "role": "Concrete 3-valued MiniScript fixed-witness forward correspondence with txWideValid"},
+    {"theorem": "concreteTapscriptAbortNotCatchable", "axioms": [], "role": "Concrete 3-valued Tapscript abort divergence from 2-valued SODTs"},
+    {"theorem": "concreteSharedSlotBreaksRealizability", "axioms": [], "role": "Concrete shared-slot MiniScript witness-realizability counterexample"},
+    {"theorem": "concreteByteConstraintBlocksNaiveResign", "axioms": [], "role": "Concrete OP_SIZE byte-constrained slot retargeting counterexample"},
+    {"theorem": "compileSSI_sound", "axioms": [], "role": "Verified compiler soundness from SSITree (incl. OP_CODESEPARATOR) to concrete MiniOp bytecode"},
+    {"theorem": "ssiWitnessRealizability", "axioms": ["propext"], "role": "Concrete single-witness realizability under DistinctSlots (SSI)"},
+    {"theorem": "concreteEndToEndSSIRealizability", "axioms": ["propext"], "role": "End-to-end concrete MiniScript SSI retargeting with txWideValid"},
+    {"theorem": "computationalBindingWithProvenance", "axioms": [], "role": "Repaired WP3 soundness: proof provenance + computational collision resistance + linked commitment"},
+    {"theorem": "computationalUnforgeabilityBreaksPublicCompleteness", "axioms": [], "role": "Repaired WP3 completeness obstruction under bounded public provers (preserving mathematical sig existence)"},
+    {"theorem": "finiteMenuMissesUnboundedTarget", "axioms": ["propext"], "role": "Separates static pre-committed finite menus from unbounded post-funding output selection"},
+    {"theorem": "multiInputValueAccounting", "axioms": [], "role": "Multi-input / multi-output exact fee conservation implies non-inflation"},
+    {"theorem": "appendedOutputBreaksSingleRowFence", "axioms": [], "role": "Appended output breaks single-row output fence"},
+    {"theorem": "fixedPointExistsYetUnreachableByBoundedQueries", "axioms": ["propext"], "role": "Separates fixed-point existence from bounded-query computational search"},
+    {"theorem": "conditionalInlineVerifierObstruction", "axioms": [], "role": "Conditional bare-legacy obstruction under explicit class lower-bound premises"},
+    {"theorem": "stockValidityVsUpgradedEnforcement", "axioms": [], "role": "Separates stock-validity invariance under local filtering from upgraded full-node rejection and chain split"}
+  ]
+}

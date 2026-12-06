@@ -1,0 +1,73 @@
+name: JB-KLVM-02 independent mathematical audit and concrete correspondence
+on:
+  push:
+    branches: [research/jb-klvm-02]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve and replay JB-KLVM-01 baseline
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-01
+          python -m unittest test_jb_klvm01 -v
+          python finite_models.py --output /tmp/klvm01-baseline.json
+          diff -u finite-model-receipt.json /tmp/klvm01-baseline.json
+      - name: Run preserved JB-KLVM-02 review preflight
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-02
+          python -m unittest test_review_preflight -v
+          python review_preflight.py | tee /tmp/klvm02-review-preflight.json
+      - name: Run JB-KLVM-02 audit models, unit tests, and deterministic receipt diff
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-02
+          python -m unittest test_klvm02_audit -v
+          python klvm02_audit_models.py --output /tmp/klvm02-audit-receipt.json
+          diff -u klvm02-audit-receipt.json /tmp/klvm02-audit-receipt.json
+          python -c "import json; d=json.load(open('audited-theorem-verdicts.json')); assert len(d['klvm01_baseline_verdicts'])==21 and len(d['klvm02_new_theorems'])==15"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm02-finite-models
+          path: |
+            /tmp/klvm02-review-preflight.json
+            /tmp/klvm02-audit-receipt.json
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check all 40 theorems across JB-KLVM-01, ReviewScope, and AuditCorrespondence
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/jb-klvm-01/KeylessAuthSpec.lean | tee /tmp/klvm01-lean.txt
+          lean research/jb-klvm-02/ReviewScope.lean | tee /tmp/klvm02-review-lean.txt
+          lean research/jb-klvm-02/AuditCorrespondence.lean | tee /tmp/klvm02-audit-lean.txt
+          ! grep -q 'sorryAx\|Classical.choice\|Quot.sound' /tmp/klvm01-lean.txt /tmp/klvm02-review-lean.txt /tmp/klvm02-audit-lean.txt
+          test "$(wc -l < /tmp/klvm01-lean.txt)" -eq 21
+          test "$(wc -l < /tmp/klvm02-review-lean.txt)" -eq 4
+          test "$(wc -l < /tmp/klvm02-audit-lean.txt)" -eq 15
+          echo "::notice title=JB-KLVM-02 Lean::40/40 theorems verified (21 baseline + 4 preflight + 15 audit: 11 zero-axiom, 4 propext-only, 0 sorryAx, 0 Classical.choice)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm02-lean
+          path: |
+            /tmp/klvm01-lean.txt
+            /tmp/klvm02-review-lean.txt
+            /tmp/klvm02-audit-lean.txt
