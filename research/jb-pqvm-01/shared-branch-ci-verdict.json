@@ -1,0 +1,99 @@
+{
+  "schema": "jb-pqvm-shared-branch-ci-verdict-v1",
+  "tested_commit": "3169daa344f5ef585c561aea02021cacd8d5f03d",
+  "run_id": 47615244359,
+  "job_id": 145973783126,
+  "source": "GitHub Actions native notice and completed job status, reported file digest (artifact not independently rehashed)",
+  "reported_sha256": "6c0c9465cb0a71074fc4e4d5bc8481282452261681aa6a68357a4b747ed393df",
+  "checks_passed": 18,
+  "result": {
+    "schema": "jb-pqvm-shared-branch-v1",
+    "scope": "isolated regtest, upstream test limits, synthetic static hash gate only",
+    "checks": {
+      "exact_201_counted_ops": true,
+      "standard_p2wsh_script_size": true,
+      "both_pools_independent_commitments": true,
+      "regtest": true,
+      "dispute_standard_witness_shape": true,
+      "release_standard_witness_shape": true,
+      "dispute_standard_relay": true,
+      "early_release_policy_reject": true,
+      "early_release_consensus_reject": true,
+      "wrong_hash_gate_relay_reject": true,
+      "wrong_hash_gate_consensus_reject": true,
+      "dispute_consensus_accept": true,
+      "release_conflict_reject": true,
+      "reorg_restores_contested_outpoint": true,
+      "selector_switch_preserves_txid": true,
+      "cross_pool_switch_consensus_reject": true,
+      "mature_release_consensus_accept": true,
+      "late_dispute_conflict_reject": true
+    },
+    "transactions": {
+      "dispute": {
+        "txid": "3a5e88772e31704c49beb069537d736d6ea84e93f48bcf7f2b054d8e4e0e53ce",
+        "vsize": 1346,
+        "weight": 5383,
+        "witness_items": 52,
+        "max_item_bytes": 72,
+        "block": "1674e5bbb4b2e621c5feebfde5949c4455a2917a0ef3680a04d4f4f222720067"
+      },
+      "release": {
+        "txid": "fb87014b5c332a6fe43b75f46fd23b1a8fda880f9194ce0386b18b6b8baa73e9",
+        "vsize": 1337,
+        "weight": 5348,
+        "witness_items": 51,
+        "max_item_bytes": 71,
+        "block": "2f79319645bc83306d87207b0e4c5aa9af751b9518f6baad602f82a8f27e312f"
+      }
+    },
+    "layout": {
+      "commitments_per_pool": 65,
+      "positions": 9,
+      "pins": 4,
+      "opcount": 201,
+      "script_bytes": 3090,
+      "gate": "SHA256 preimage",
+      "csv_blocks": 12,
+      "shared_separators": 9
+    },
+    "core": "/Satoshi:30.2.0/",
+    "policy": "explicit -acceptnonstdtxn=0",
+    "funding": {
+      "txid": "a419091c437bac48b2efee84456b6d32b473aa181cad551c20f700c3a3b1b0fc",
+      "vout": 0,
+      "block": "475f18b494598028efba6b13630f0c90884cda9245f95370c11267fc1e0cd2f0"
+    },
+    "trials": {
+      "dispute": 311,
+      "release": 833
+    },
+    "dispute_policy": {
+      "txid": "3a5e88772e31704c49beb069537d736d6ea84e93f48bcf7f2b054d8e4e0e53ce",
+      "wtxid": "d695625bc4f61d8134a37a4cf7b07a32ae97dbdcf38dc6749799835f19390293",
+      "allowed": true,
+      "vsize": 1346,
+      "fees": {
+        "base": 0.00005,
+        "effective-feerate": 0.00003714,
+        "effective-includes": [
+          "d695625bc4f61d8134a37a4cf7b07a32ae97dbdcf38dc6749799835f19390293"
+        ]
+      }
+    },
+    "early_release_policy": {
+      "txid": "fb87014b5c332a6fe43b75f46fd23b1a8fda880f9194ce0386b18b6b8baa73e9",
+      "wtxid": "75b95dcaed4a9dc542cf92904c47acf46e4e37196e6fbce94dacba26350f02b7",
+      "allowed": false,
+      "reject-reason": "non-BIP68-final",
+      "reject-details": "non-BIP68-final"
+    }
+  },
+  "limitations": [
+    "all-59 reduced test profile",
+    "static hash gate, not a fraud verifier",
+    "ordinary ECDSA retained; no general PQ security proof",
+    "mature release mined directly, mature relay not separately tested",
+    "setup holder retains ability to authorize arbitrary eligible transactions"
+  ]
+}
