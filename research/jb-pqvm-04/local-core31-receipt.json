@@ -1,0 +1,516 @@
+{
+  "schema": "jb-pqvm-04-master-receipt-v1",
+  "pinned_upstream_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+  "stock_consensus_only": true,
+  "soft_fork_opcodes_used": [],
+  "elapsed_seconds": 194.22,
+  "node": {
+    "chain": "regtest",
+    "subversion": "/Satoshi:31.1.0/",
+    "version": 310100,
+    "protocolversion": 70016,
+    "acceptnonstdtxn": 0,
+    "mempoolminfee": 1e-06,
+    "minrelaytxfee": 1e-06,
+    "blocks": 110,
+    "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
+  },
+  "standardness_probe": {
+    "nonstd_probe_rejected": true,
+    "relay_result": {
+      "txid": "a8d859048d6873545df7d40ee090cf2694ea5c39123a0e84653ce89fde86b123",
+      "wtxid": "50dd063fdade88fb8958f941373291dc8e8b0cfd7c7eb5c7327a3a9b79873b1d",
+      "allowed": false,
+      "reject-reason": "scriptpubkey",
+      "reject-details": "scriptpubkey"
+    }
+  },
+  "summary": {
+    "total_checks": 77,
+    "passed_checks": 77,
+    "keyless_symmetry_checks": 8,
+    "legacy_pqsb_checks": 27,
+    "hybrid_option_b_checks": 41
+  },
+  "suites": {
+    "keyless_binohash_symmetry": {
+      "schema": "jb-pqvm-04-keyless-binohash-symmetry-v1",
+      "checks": {
+        "keyless_bino_script_compact": true,
+        "keyless_bino_honest_rejected_by_std_mempool": true,
+        "keyless_bino_theft_rejected_by_std_mempool": true,
+        "keyless_bino_wrong_oracle_consensus_reject": true,
+        "keyless_bino_oversized_sig_consensus_reject": true,
+        "keyless_bino_honest_carol_consensus_accept": true,
+        "keyless_bino_theft_mallory_consensus_accept": true,
+        "keyless_bino_empirical_symmetry_holds": true
+      },
+      "d58_live_core31": {
+        "d_limit": 58,
+        "theoretical_expected_tries": 65536,
+        "script_bytes": 105,
+        "opcount": 16,
+        "honest_carol_tries": 186833,
+        "honest_carol_sig_bytes": 58,
+        "honest_carol_seconds": 8.915,
+        "honest_carol_txid": "683bfc976cc96ed7f83dc3b491b6e6011c7fff666dc431ae87ef85ccefdc0e84",
+        "honest_carol_block": "13af7909a8b8a340bc2c1c083db59c291b2d491eecd408101e49387072fba6fd",
+        "honest_mempool_reason": "bad-txns-nonstandard-inputs",
+        "theft_mallory_tries": 24256,
+        "theft_mallory_sig_bytes": 58,
+        "theft_mallory_seconds": 0.984,
+        "theft_mallory_txid": "d09c2ca8431d5ef8879cbd8fa43bd25b91a47152a15bbcdb7926c04d399595a7",
+        "theft_mallory_block": "0212eac9fa943adf282586335a02d509eb853f3b79962e464adfdfd41258c4fa",
+        "theft_mempool_reason": "bad-txns-nonstandard-inputs"
+      },
+      "d59_symmetry_trials_16": {
+        "d_limit": 59,
+        "theoretical_expected_tries": 256,
+        "honest_trials": [
+          120,
+          483,
+          326,
+          87,
+          169,
+          379,
+          194,
+          57,
+          57,
+          327,
+          328,
+          62,
+          175,
+          1499,
+          776,
+          485
+        ],
+        "theft_trials": [
+          88,
+          35,
+          509,
+          465,
+          41,
+          333,
+          317,
+          8,
+          571,
+          32,
+          118,
+          222,
+          8,
+          76,
+          69,
+          138
+        ],
+        "mean_honest": 345.2,
+        "mean_theft": 189.4,
+        "attacker_to_honest_ratio": 0.549
+      },
+      "conclusion": "Without a secret trapdoor pool, connecting a Binohash FindAndDelete subset fingerprint to an oracle/proof state inside stock Script yields W_attacker == W_honest: Mallory reuses the exact same oracle preimage and Carol subset and steals funds on unmodified Core 31.1."
+    },
+    "legacy_pqsb_audit": {
+      "schema": "jb-pqvm-04-legacy-pqsb-audit-v1",
+      "checks": {
+        "legacy_level124_exact_9987B_199ops": true,
+        "legacy_level140_exact_9995B_198ops": true,
+        "mainnet_legacy124_txids_match_pinned": true,
+        "mainnet_legacy124_script_9987B_199ops": true,
+        "mainnet_legacy124_scriptsig_57_items": true,
+        "mainnet_legacy124_model_accepts_honest": true,
+        "mainnet_legacy124_model_rejects_minus_1_sat": true,
+        "live_legacy_exact_9987B_199ops": true,
+        "live_legacy_funding_rejected_by_std_mempool": true,
+        "live_legacy_funding_accepted_by_consensus": true,
+        "live_legacy_model_accepts": true,
+        "live_legacy_spend_rejected_by_std_mempool": true,
+        "live_legacy_dlp_mutate_recipient_consensus_reject": true,
+        "live_legacy_dlp_mutate_minus_1_sat_consensus_reject": true,
+        "live_legacy_dlp_mutate_locktime_consensus_reject": true,
+        "live_legacy_dlp_mutate_sequence_consensus_reject": true,
+        "ce4_op_nop_changes_txid": true,
+        "ce4_op_nop_rejected_by_std_mempool": true,
+        "ce4_op_nop_accepted_by_core31_consensus": true,
+        "ce4_presigned_child_broken_by_op_nop_malleation": true,
+        "ce4_op1_opdrop_changes_txid": true,
+        "ce4_op1_opdrop_accepted_by_core31_consensus": true,
+        "ce4_high_s_cosig_changes_txid": true,
+        "ce4_high_s_cosig_pushonly_accepted_by_core31_consensus": true,
+        "ce4_presigned_child_broken_by_high_s_malleation": true,
+        "live_legacy_honest_spend_accepted_by_consensus": true,
+        "live_legacy_presigned_child_succeeds_without_malleation": true
+      },
+      "level_table": {
+        "92": {
+          "D": [
+            57,
+            57,
+            57,
+            57
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "script_bytes": 9987,
+          "opcount": 199,
+          "classical_forgery_bits": 92.0,
+          "grover_search_bound_bits": 46.0,
+          "expected_signing_log2_tries": 19.8
+        },
+        "100": {
+          "D": [
+            56,
+            57,
+            57,
+            57
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "script_bytes": 9987,
+          "opcount": 199,
+          "classical_forgery_bits": 100.0,
+          "grover_search_bound_bits": 50.0,
+          "expected_signing_log2_tries": 26.11
+        },
+        "108": {
+          "D": [
+            56,
+            56,
+            57,
+            57
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "script_bytes": 9987,
+          "opcount": 199,
+          "classical_forgery_bits": 108.0,
+          "grover_search_bound_bits": 54.0,
+          "expected_signing_log2_tries": 27.25
+        },
+        "116": {
+          "D": [
+            56,
+            56,
+            56,
+            57
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "script_bytes": 9987,
+          "opcount": 199,
+          "classical_forgery_bits": 116.0,
+          "grover_search_bound_bits": 58.0,
+          "expected_signing_log2_tries": 28.05
+        },
+        "124": {
+          "D": [
+            56,
+            56,
+            56,
+            56
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "script_bytes": 9987,
+          "opcount": 199,
+          "classical_forgery_bits": 124.0,
+          "grover_search_bound_bits": 62.0,
+          "expected_signing_log2_tries": 28.71
+        },
+        "132": {
+          "D": [
+            55,
+            56,
+            56,
+            56
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 222,
+          "Ns": [
+            48,
+            26,
+            26,
+            27
+          ],
+          "script_bytes": 10000,
+          "opcount": 199,
+          "classical_forgery_bits": 132.0,
+          "grover_search_bound_bits": 66.0,
+          "expected_signing_log2_tries": 35.15
+        },
+        "140": {
+          "D": [
+            56,
+            56,
+            55,
+            55
+          ],
+          "t": [
+            3,
+            4,
+            5
+          ],
+          "K": 230,
+          "Ns": [
+            28,
+            29,
+            30,
+            28
+          ],
+          "script_bytes": 9995,
+          "opcount": 198,
+          "classical_forgery_bits": 140.0,
+          "grover_search_bound_bits": 70.0,
+          "expected_signing_log2_tries": 41.27
+        }
+      },
+      "mainnet_legacy_124_1": {
+        "funding_txid": "7a7d29122b77a77e42b7f3f2f371ceb9d34dfcf071fdf61e899c2568793c1f21",
+        "spend_txid": "ec6e77343c41b96a5bd141687aabf792ef4d2dd151bb6d439701372249b445f2",
+        "script_bytes": 9987,
+        "opcount": 199,
+        "spend_bytes": 1749,
+        "scriptsig_items": 57,
+        "model_accepts_honest": true,
+        "model_rejects_minus_1_sat": true
+      },
+      "live_core31_audit": {
+        "fixture_label": "REDUCED_D_FOR_CPU_CI (D=(59,59,59,59), exact level-124 9,987B / 199-op geometry)",
+        "script_bytes": 9987,
+        "opcount": 199,
+        "funding_txid": "486fb06311f96e870a1b8729dfd07894eae9fda9d7666cac348dc58b65337a0d",
+        "funding_bytes": 10189,
+        "funding_mempool_reason": "scriptpubkey",
+        "funding_block": "3ccef0724646df54eabb79f9f832278feed24edd7bdd88a897d40593213a0d7a",
+        "spend_txid": "ea068ee3322c5386b0aea3083423505027bebe47b76abdb2e0016f28279b095b",
+        "spend_bytes": 1764,
+        "spend_mempool_reason": "scriptsig-size",
+        "spend_search": {
+          "nonce_tries": 5,
+          "subset_tries": [
+            1,
+            2,
+            3
+          ],
+          "nonces": 1,
+          "seconds": 0.051
+        },
+        "honest_spend_block": "46be02b6935d3ba416cd299ddad133d130234a9308f52822925383db8c275c29",
+        "presigned_child_block": "79dd2352f4ea11670fcef683ee90756cb7fdbe99e2a0897c4b5f55c5394676cf",
+        "ce4_malleation_vectors": {
+          "op_nop_prefix_txid": "a28bf4b36dc9db444e991a963787cfe52597674aff2cd0ed98a71fcd07b72afd",
+          "op_nop_consensus_accepted": true,
+          "op_nop_breaks_presigned_child": true,
+          "op1_opdrop_prefix_txid": "1184a3f37a6f04601be8b45c718fba149cb20ecbd79fbae8d37a628ef4100f78",
+          "op1_opdrop_consensus_accepted": true,
+          "high_s_cosig_txid": "ba0fc43f90d375627c5b13588a3e5ff54276c5e4bad373bfa1fb4bc8a42f31f7",
+          "high_s_cosig_pushonly_consensus_accepted": true,
+          "high_s_cosig_breaks_presigned_child": true
+        }
+      },
+      "conclusion": "Bare Legacy PQSB (legacy_four.py) reaches 124-140 bit classical (~62-70 bit Grover) binding via single-miner opt-in under unmodified Core 31.1 consensus, completely independent of ECDSA DLP. However, THREE live Core 31.1 consensus malleation vectors (OP_NOP prefix, OP_1 OP_DROP prefix, and push-only high-S cosig) mutate txid without breaking script validity (including OP_DEPTH==57), breaking any presigned child tx (CE4). Therefore Legacy PQSB MUST be confined to terminal leaf / vault-at-rest outputs with zero presigned children."
+    },
+    "hybrid_option_b_dispute": {
+      "schema": "jb-pqvm-04-hybrid-option-b-dispute-v1",
+      "checks": {
+        "hybrid_terminal_vault_9987B_199ops": true,
+        "hybrid_safe_p2wsh_std_budget": true,
+        "hybrid_seven_p2wsh_pools_pairwise_disjoint": true,
+        "hybrid_lamport_domains_disjoint": true,
+        "hybrid_distinct_successor_programs": true,
+        "hybrid_root_std_budget": true,
+        "hybrid_distinct_assert_txids": true,
+        "hybrid_same_reserve_outpoint": true,
+        "direct_to_legacy_disprove_rejected_by_std_mempool": true,
+        "direct_to_legacy_disprove_accepted_by_consensus": true,
+        "stage1_invalid_assert_A_std_relay_accept": true,
+        "stage1_valid_assert_B_std_relay_accept_pre_conflict": true,
+        "stage1_invalid_assert_A_mined": true,
+        "stage1_competing_assert_B_consensus_reject": true,
+        "stage1_challenger_extracts_invalid_A_from_block": true,
+        "stage1_dlp_frontrun_disprove_A_relay_and_block_reject": true,
+        "stage1_disprove_A_to_safe_p2wsh_p2a_package_std_accept": true,
+        "stage1_disprove_A_and_cpfp_mined_before_csv": true,
+        "stage1_invalid_take_A_permanently_excluded": true,
+        "stage2_sweep_to_legacy_vault_rejected_by_std_mempool": true,
+        "stage2_sweep_to_legacy_vault_accepted_by_consensus": true,
+        "stage2_vault_spend_model_accepts": true,
+        "stage2_vault_spend_rejected_by_std_mempool": true,
+        "stage2_vault_dlp_redirect_consensus_reject": true,
+        "stage2_terminal_vault_op_nop_changes_txid": true,
+        "stage2_terminal_vault_malleated_spend_still_pays_exact_dest": true,
+        "stage2_terminal_vault_dest_and_amount_intact": true,
+        "stage3_reorg_restores_u_reserve": true,
+        "stage3_assert_B_mined_after_reorg": true,
+        "stage3_old_u_assert_A_absent": true,
+        "stage3_anti_framing_b_own_0_reject": true,
+        "stage3_anti_framing_b_own_1_reject": true,
+        "stage3_anti_framing_orphaned_a_0_reject": true,
+        "stage3_anti_framing_orphaned_a_1_reject": true,
+        "stage3_anti_framing_mixed_ax_by_0_reject": true,
+        "stage3_anti_framing_mixed_ax_by_1_reject": true,
+        "stage3_anti_framing_mixed_bx_ay_0_reject": true,
+        "stage3_anti_framing_mixed_bx_ay_1_reject": true,
+        "stage3_premature_take_B_reject": true,
+        "stage3_mature_take_B_std_relay_accept": true,
+        "stage3_mature_take_B_mined": true
+      },
+      "parameters": {
+        "non_terminal_p2wsh_limits": [
+          58,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "non_terminal_p2wsh_forgery_bits": 63.0,
+        "non_terminal_pools_count": 7,
+        "delta_blocks": 6,
+        "terminal_vault_fixture_label": "REDUCED_D_FOR_CPU_CI (D=(59,59,59,59), exact level-124 9,987 B / 199-op geometry)",
+        "terminal_vault_real_level124_classical_bits": 124.0,
+        "terminal_vault_real_level124_grover_bits": 62.0
+      },
+      "script_budgets": {
+        "u_reserve_bytes": 2758,
+        "u_reserve_ops": 197,
+        "u_assert_A_bytes": 2763,
+        "u_assert_A_ops": 201,
+        "u_safe_p2wsh_bytes": 1660,
+        "u_safe_p2wsh_ops": 189,
+        "u_vault_legacy_bytes": 9987,
+        "u_vault_legacy_ops": 199
+      },
+      "direct_to_legacy_negative_control": {
+        "disprove_mempool_reason": "scriptpubkey",
+        "disprove_consensus_block": "52473b9017ccde8d99fc083f7006d8d30f366ce4d1cddafaac0d24025efcd612",
+        "finding": "Direct bare legacy output on DisproveTx fails -acceptnonstdtxn=0 (scriptpubkey), coupling challenge liveness to miner-direct submission."
+      },
+      "two_stage_hybrid_trace": {
+        "funding_txid": "e23f3a97325d4ee05183a7792a1b05f952aa1a5affbf1a626b13fd28c6e4d7a5",
+        "funding_block": "1e6962506161cdc90effe932bcf0a84a2c8748fb2f4d7219c26f3692ecf0e58e",
+        "assert_A_txid": "953fa9fd2555076751c5e63b87da0037a647a6ab76d14dd8630d1cf46b50d81d",
+        "assert_A_block": "3a9a9f15ec6fcf57884c584289e8712e631faee79185972caed91c3d0a18cb08",
+        "disprove_A_txid": "5a44fe1217dad81c4e45d55048748e30753c9fda80631ce5adda825dda9f5133",
+        "disprove_A_vsize": 1266,
+        "disprove_A_p2a_package_msg": "success",
+        "disprove_A_block": "6b0e436fd59b46286bb4ece9bdfa4f2907bddc55fa9021f545bf52d6acf5897c",
+        "sweep_to_vault_txid": "9ba6478cf7082cbad8900d468daca8ef5671c3a349bc22a7a2e4a5a9a013d7e4",
+        "sweep_to_vault_mempool_reason": "scriptpubkey",
+        "sweep_to_vault_block": "583de11520f160b6e4841d9f83b6e5c05e71ef81e956c69de0d6fd233084ee05",
+        "sweep_search": {
+          "tries": 14570,
+          "seconds": 0.396,
+          "arrangements": 2
+        },
+        "vault_spend_honest_txid": "4c13bf1c6e860fb050c28c76139c4a56341319098cbcafea33e51ba02c5a8a4d",
+        "vault_spend_malleated_txid": "12799dfd17250981393cb00faef2907996bc45c7fc002ce6ede50249fdc610b5",
+        "vault_spend_block": "6a31f3c3f9676f9b17efd0fb5f87ddc447d9be7a756d3817b1f66c50cc61ce5d",
+        "vault_spend_search": {
+          "nonce_tries": 5,
+          "subset_tries": [
+            3,
+            8,
+            2
+          ],
+          "nonces": 1,
+          "seconds": 0.05
+        },
+        "reorg_assert_B_txid": "82ae9f46b9b8036985cab27c5d37a09c6f1afa83fedd57eb8214bf9f4fd0ea8d",
+        "reorg_assert_B_block": "7ec5c93651b822e8f8f69ba246911ef5845ce916088349f5a545295b09216882",
+        "reorg_take_B_txid": "d962c3f144031c658667b6590c442ee15985bd6738fb1924c496858b4e4033ab",
+        "reorg_take_B_block": "137c98b6956ac7235b5bce071206f78f1b277fdf494c79e18c2ef92970971cd0",
+        "dispute_search_stats": {
+          "A_invalid": {
+            "assert": {
+              "tries": 419879,
+              "seconds": 13.755,
+              "arrangements": 2
+            },
+            "take": {
+              "tries": 837951,
+              "seconds": 26.725,
+              "arrangements": 2
+            },
+            "disprove": {
+              "tries": 1954838,
+              "seconds": 63.334,
+              "arrangements": 2
+            }
+          },
+          "B_valid": {
+            "assert": {
+              "tries": 474723,
+              "seconds": 13.193,
+              "arrangements": 2
+            },
+            "take": {
+              "tries": 732153,
+              "seconds": 20.929,
+              "arrangements": 2
+            },
+            "disprove": {
+              "tries": 529334,
+              "seconds": 14.185,
+              "arrangements": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+'JBPQVM04.keylessGrindingSymmetry' does not depend on any axioms
+'JBPQVM04.trapdoorRequiredForAsymmetry' does not depend on any axioms
+'JBPQVM04.singleMinerSufficesForNonstandardVault' does not depend on any axioms
+'JBPQVM04.softForkRequiredToBlockStockAcceptedTheft' does not depend on any axioms
+'JBPQVM04.ce4BreaksPresignedLegacyChild' does not depend on any axioms
+'JBPQVM04.optionBClaimIsolation' does not depend on any axioms
+'JBPQVM04.otherDomainDisclosurePreservesIsolation' does not depend on any axioms
+'JBPQVM04.urgentDisputeAllStandard' does not depend on any axioms
+'JBPQVM04.hybridTerminalImmunityToCE4' does not depend on any axioms
