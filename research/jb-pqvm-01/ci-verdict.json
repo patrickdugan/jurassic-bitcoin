@@ -1,0 +1,70 @@
+{
+  "schema": "jb-pqvm-01-ci-verdict-v1",
+  "source_commit": "da9ae146919271db59df6f1b84481d78785c0c8f",
+  "run_id": 47601361522,
+  "run_url": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47601361522",
+  "source": "Retrieved GitHub Actions job statuses, native notice, Lean axiom lines and manifest log; raw artifact ZIP bytes not independently downloaded or rehashed.",
+  "jobs": {
+    "native": {
+      "id": 145930085949,
+      "conclusion": "success",
+      "artifact_id": 15967103179,
+      "reported_native_json_sha256": "794dd550820a34f1931bb43b530cafc6f9d1dc6e12159f04fdf6df2fa90e4161",
+      "core": "/Satoshi:30.2.0/",
+      "checks": {
+        "upstream_layout_201_ops": true,
+        "digest_contexts_match_0014f3b4c18d7429412b54ec1aa1670ca9ed6b46b287": true,
+        "digest_contexts_match_001454cec33d13e53b9f9a226a331cd6226c92298d25": true,
+        "honest_output_policy": true,
+        "fresh_owner_policy_invalid": true,
+        "honest_upstream_model_accept": true,
+        "honest_relay_accept": true,
+        "fresh_invalid_upstream_model_accept": true,
+        "fresh_invalid_relay_accept": true,
+        "fixed_witness_recipient_relay_reject": true,
+        "fixed_witness_recipient_block_reject": true,
+        "fixed_witness_one_sat_relay_reject": true,
+        "fixed_witness_one_sat_block_reject": true,
+        "fixed_witness_locktime_relay_reject": true,
+        "fixed_witness_locktime_block_reject": true,
+        "fixed_witness_sequence_relay_reject": true,
+        "fixed_witness_sequence_block_reject": true,
+        "statement_changes_for_false_output": true,
+        "statement_changes_for_state": true,
+        "honest_block_accept": true,
+        "historical_inclusion": true,
+        "historical_output": true,
+        "historical_corrupt_proof_reject": true,
+        "reorg_restores_funding": true,
+        "historical_stale_anchor_reject": true,
+        "fresh_invalid_block_accept": true,
+        "wrong_hash_opening_rejected": true,
+        "premature_release_rejected": true,
+        "same_opening_two_destinations_relay": true,
+        "challenge_block_accept": true,
+        "competing_spend_excluded": true,
+        "redirected_challenge_block_accept_after_rollback": true,
+        "mature_release_block_accept": true,
+        "contest_excludes_late_challenge": true
+      }
+    },
+    "lean": {
+      "id": 145930085728,
+      "conclusion": "success",
+      "artifact_id": 15967630226,
+      "version": "4.19.0",
+      "axiom_free": [
+        "PQVM.unrestrictedOwnerCannotEnforce",
+        "PQVM.exactBinding",
+        "PQVM.exactBindingStillPermitsBad"
+      ]
+    }
+  },
+  "limitations": [
+    "Reduced all-59 puzzle lengths; no PQ security level established.",
+    "Core 30.2 regtest with upstream Node defaults; mainnet-equivalent standard policy was not explicitly forced.",
+    "Full unchanged witness includes ordinary ECDSA, so mutation rejection does not establish post-DLP binding.",
+    "Historical proof depends on trusted active chain.",
+    "The hashlock contest demonstrates exclusive consumption and CSV, not a BitVM proof or output covenant."
+  ]
+}
