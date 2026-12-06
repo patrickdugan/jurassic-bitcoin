@@ -1,0 +1,21 @@
+{
+  "schema": "jb-pqvm-01-idealized-countermodel-v1",
+  "scope": "Deterministic finite abstraction only; no cryptographic, Script, Core, or quantum implementation tested.",
+  "transactions": 64,
+  "invalid_statements": 60,
+  "invalid_accepted_with_owner_fresh_openings": 60,
+  "fixed_disclosure_accepted": 4,
+  "fixed_disclosure_invalid": 3,
+  "marginal_accepted": [
+    16,
+    16
+  ],
+  "ideal_policy_gate_accepted": 4,
+  "checks": {
+    "honest_accepted": true,
+    "fresh_openings_accept_all_invalid_statements": true,
+    "fixed_openings_bind_more_than_marginals": true,
+    "fixed_openings_do_not_create_policy_authorization": true,
+    "independent_policy_gate_rejects_every_invalid_statement": true
+  }
+}
