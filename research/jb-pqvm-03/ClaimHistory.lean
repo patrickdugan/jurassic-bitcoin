@@ -39,7 +39,7 @@ def goodB : Claim := (true,false)
 
 theorem twoLocallyValidClaimsCanMix :
     Valid goodA ∧ Valid goodB ∧ FraudWitness [goodA,goodB] := by
-  refine ⟨by decide, by decide, ?_⟩
+  refine ⟨by change false ≠ true; decide, by change true ≠ false; decide, ?_⟩
   exact ⟨false,
     ⟨goodA, by simp, rfl⟩,
     ⟨goodB, by simp, rfl⟩⟩
