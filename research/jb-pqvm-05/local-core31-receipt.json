@@ -1,0 +1,426 @@
+{
+  "schema": "jb-pqvm-05-master-receipt-v1",
+  "pinned_upstream_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+  "stock_consensus_only": true,
+  "zk_layer_used": false,
+  "elapsed_seconds": 19.19,
+  "node": {
+    "chain": "regtest",
+    "subversion": "/Satoshi:31.1.0/",
+    "version": 310100,
+    "protocolversion": 70016,
+    "acceptnonstdtxn": 0,
+    "mempoolminfee": 1e-06,
+    "minrelaytxfee": 1e-06,
+    "blocks": 110,
+    "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
+  },
+  "standardness_probe": {
+    "nonstd_probe_rejected": true,
+    "relay_result": {
+      "txid": "cb7781133ba0b534c53ccc7ab5187f111c6e15b41ca0600c68841bfce0bb9681",
+      "wtxid": "c7cf829390c5aa5c78de4a0de3d2d24fe40b56a5ffc58423d976f375e49dea01",
+      "allowed": false,
+      "reject-reason": "scriptpubkey",
+      "reject-details": "scriptpubkey"
+    }
+  },
+  "summary": {
+    "total_checks": 72,
+    "passed_checks": 72,
+    "real_level_and_gpu_replay_checks": 54,
+    "partitioned_1ofn_checks": 17
+  },
+  "suites": {
+    "real_levels_and_gpu_replay": {
+      "schema": "jb-pqvm-05-real-levels-cpu-ci-v1",
+      "mode": "cpu-ci",
+      "solver_binary_name": "search_shani_cpu",
+      "checks": {
+        "p2wsh_L64_budget_201_ops_std_size": true,
+        "p2wsh_L64_model_accepts_honest": true,
+        "p2wsh_L64_std_mempool_relay_accept": true,
+        "p2wsh_L64_dlp_redirect_relay_and_block_reject": true,
+        "p2wsh_L64_dlp_all_ecdsa_stopped_by_op_size_reject": true,
+        "p2wsh_L64_consensus_block_accept": true,
+        "legacy_L92_budget_10kB_201ops": true,
+        "legacy_L92_funding_rejected_std_mempool": true,
+        "legacy_L92_funding_consensus_accept": true,
+        "legacy_L92_scriptsig_57_items": true,
+        "legacy_L92_model_accepts_honest": true,
+        "legacy_L92_spend_rejected_std_mempool": true,
+        "legacy_L92_dlp_mutate_recipient_consensus_reject": true,
+        "legacy_L92_dlp_mutate_minus_1_sat_consensus_reject": true,
+        "legacy_L92_dlp_mutate_locktime_consensus_reject": true,
+        "legacy_L92_dlp_mutate_sequence_consensus_reject": true,
+        "legacy_L92_ce4_op_nop_consensus_accept": true,
+        "legacy_L92_ce4_high_s_pushonly_consensus_accept": true,
+        "legacy_L92_honest_spend_consensus_accept": true,
+        "legacy_L100_budget_10kB_201ops": true,
+        "legacy_L100_funding_rejected_std_mempool": true,
+        "legacy_L100_funding_consensus_accept": true,
+        "legacy_L100_scriptsig_57_items": true,
+        "legacy_L100_model_accepts_honest": true,
+        "legacy_L100_spend_rejected_std_mempool": true,
+        "legacy_L100_dlp_mutate_recipient_consensus_reject": true,
+        "legacy_L100_dlp_mutate_minus_1_sat_consensus_reject": true,
+        "legacy_L100_dlp_mutate_locktime_consensus_reject": true,
+        "legacy_L100_dlp_mutate_sequence_consensus_reject": true,
+        "legacy_L100_honest_spend_consensus_accept": true,
+        "replay_p2wsh_L80_txids_match": true,
+        "replay_p2wsh_L80_prevout_matches": true,
+        "replay_p2wsh_L80_p2wsh_hash_matches": true,
+        "replay_p2wsh_L80_script_budget": true,
+        "replay_p2wsh_L80_model_accepts_honest": true,
+        "replay_p2wsh_L80_model_rejects_minus_1_sat": true,
+        "replay_p2wsh_L87_txids_match": true,
+        "replay_p2wsh_L87_prevout_matches": true,
+        "replay_p2wsh_L87_p2wsh_hash_matches": true,
+        "replay_p2wsh_L87_script_budget": true,
+        "replay_p2wsh_L87_model_accepts_honest": true,
+        "replay_p2wsh_L87_model_rejects_minus_1_sat": true,
+        "replay_legacy_L124_txids_match": true,
+        "replay_legacy_L124_prevout_matches": true,
+        "replay_legacy_L124_script_budget": true,
+        "replay_legacy_L124_scriptsig_items": true,
+        "replay_legacy_L124_model_accepts_honest": true,
+        "replay_legacy_L124_model_rejects_minus_1_sat": true,
+        "replay_legacy_L132_txids_match": true,
+        "replay_legacy_L132_prevout_matches": true,
+        "replay_legacy_L132_script_budget": true,
+        "replay_legacy_L132_scriptsig_items": true,
+        "replay_legacy_L132_model_accepts_honest": true,
+        "replay_legacy_L132_model_rejects_minus_1_sat": true
+      },
+      "real_levels": {
+        "p2wsh_L64": {
+          "kind": "p2wsh-pins",
+          "level_bits": 64,
+          "limits": [
+            58,
+            59,
+            59,
+            59,
+            59,
+            59,
+            59,
+            59,
+            59
+          ],
+          "n": 79,
+          "h": 9,
+          "k": 4,
+          "classical_forgery_bits": 64.09,
+          "grover_search_bound_bits": 32.05,
+          "script_bytes": 1985,
+          "opcount": 201,
+          "amount_sats": 200000,
+          "payout_sats": 195000,
+          "spend_vsize": 1061,
+          "spend_weight": 4242,
+          "witness_items_excl_script": 50,
+          "tries": 98304,
+          "solver_seconds": 0.0,
+          "wall_seconds": 0.03,
+          "rate_tries_per_sec": 98304000000,
+          "funding_txid": "d93cac112285f139e40645cb565b4f125902baaf48412d68a28e7ade48647e9e",
+          "funding_vout": 1,
+          "spend_txid": "bfcb016c4e57ce7f1f738397ac5734cc4fa6b9906a01ec2852f95e7dee15b5ab",
+          "spend_block": "195a6391610463bb26c36d13ec159dca2d0cbcee6386086abccc94e1e15b1015"
+        },
+        "legacy_L92": {
+          "kind": "legacy-four",
+          "level_bits": 92,
+          "D": [
+            57,
+            57,
+            57,
+            57
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "classical_forgery_bits": 92.0,
+          "grover_search_bound_bits": 46.0,
+          "script_bytes": 9987,
+          "opcount": 199,
+          "funding_bytes": 10189,
+          "spend_bytes": 1754,
+          "scriptsig_items": 57,
+          "nonce_tries": 587690,
+          "subset_tries": [
+            618,
+            437764,
+            159494
+          ],
+          "total_tries": 1185566,
+          "log2_total_tries": 20.18,
+          "nonces_tried": 1,
+          "solver_seconds_per_comp": [
+            0.02,
+            0.01,
+            0.04,
+            0.02
+          ],
+          "wall_seconds": 0.13,
+          "funding_txid": "7fb98bb40aa6acf9b8a6020a532a4502cfe6515990501ef6c20b409d1064df19",
+          "funding_vout": 0,
+          "spend_txid": "9a52502accecd9d6e60ba357abaf9d61e10151177241468c4bc777042b3ed1d4",
+          "spend_block": "0883573086f10c57ec45a0b7ddc6d54908a8e3dc10d8e3cbabc26bd77be486b1",
+          "ce4_malleation": {
+            "op_nop_txid": "47b7f514f2298952c54a45927e1c26701148330af91ad4f81b64f40d0d210636",
+            "high_s_cosig_txid": "092ff7f250741f5e68d29c2b5485abf790a710865f739080b8d89af8838de199"
+          }
+        },
+        "legacy_L100": {
+          "kind": "legacy-four",
+          "level_bits": 100,
+          "D": [
+            56,
+            57,
+            57,
+            57
+          ],
+          "t": [
+            4,
+            4,
+            4
+          ],
+          "K": 206,
+          "Ns": [
+            30,
+            37,
+            40,
+            43
+          ],
+          "classical_forgery_bits": 100.0,
+          "grover_search_bound_bits": 50.0,
+          "script_bytes": 9987,
+          "opcount": 199,
+          "funding_bytes": 10189,
+          "spend_bytes": 1751,
+          "scriptsig_items": 57,
+          "nonce_tries": 45220901,
+          "subset_tries": [
+            57176,
+            210497,
+            92261
+          ],
+          "total_tries": 45580835,
+          "log2_total_tries": 25.44,
+          "nonces_tried": 1,
+          "solver_seconds_per_comp": [
+            1.49,
+            0.01,
+            0.03,
+            0.01
+          ],
+          "wall_seconds": 1.59,
+          "funding_txid": "f3ee75603539abad0521cde4cf1c4ad7dee25b5142eb4981b87362ec6ecac741",
+          "funding_vout": 0,
+          "spend_txid": "d046206a9ed7e11476ab1a22ebf8cc4b22ca4369d270f2185269f293b74ed6e4",
+          "spend_block": "0357bfc431ef5efad4ab4224446249ab6a0f224492989e8bd647b0aad9485e58",
+          "ce4_malleation": {}
+        }
+      },
+      "archived_gpu_replay": {
+        "verified_vectors": [
+          "p2wsh_L80",
+          "p2wsh_L87",
+          "legacy_L124",
+          "legacy_L132"
+        ],
+        "checks": {
+          "replay_p2wsh_L80_txids_match": true,
+          "replay_p2wsh_L80_prevout_matches": true,
+          "replay_p2wsh_L80_p2wsh_hash_matches": true,
+          "replay_p2wsh_L80_script_budget": true,
+          "replay_p2wsh_L80_model_accepts_honest": true,
+          "replay_p2wsh_L80_model_rejects_minus_1_sat": true,
+          "replay_p2wsh_L87_txids_match": true,
+          "replay_p2wsh_L87_prevout_matches": true,
+          "replay_p2wsh_L87_p2wsh_hash_matches": true,
+          "replay_p2wsh_L87_script_budget": true,
+          "replay_p2wsh_L87_model_accepts_honest": true,
+          "replay_p2wsh_L87_model_rejects_minus_1_sat": true,
+          "replay_legacy_L124_txids_match": true,
+          "replay_legacy_L124_prevout_matches": true,
+          "replay_legacy_L124_script_budget": true,
+          "replay_legacy_L124_scriptsig_items": true,
+          "replay_legacy_L124_model_accepts_honest": true,
+          "replay_legacy_L124_model_rejects_minus_1_sat": true,
+          "replay_legacy_L132_txids_match": true,
+          "replay_legacy_L132_prevout_matches": true,
+          "replay_legacy_L132_script_budget": true,
+          "replay_legacy_L132_scriptsig_items": true,
+          "replay_legacy_L132_model_accepts_honest": true,
+          "replay_legacy_L132_model_rejects_minus_1_sat": true
+        }
+      }
+    },
+    "partitioned_1ofn_pqsb": {
+      "schema": "jb-pqvm-05-partitioned-1ofn-pqsb-v1",
+      "checks": {
+        "scaling_1of2_fits_201_ops_std_p2wsh": true,
+        "scaling_1of3_fits_201_ops_std_p2wsh": true,
+        "part1of2_script_within_std_p2wsh": true,
+        "part1of2_disjoint_pools": true,
+        "part1of2_honest_std_relay_accept": true,
+        "part1of2_corrupt_alice_plus_dlp_redirect_relay_reject": true,
+        "part1of2_corrupt_alice_plus_dlp_redirect_block_reject": true,
+        "part1of2_corrupt_alice_all_34_ecdsa_stopped_by_bob_pqsb_reject": true,
+        "part1of2_cross_partition_idx_A_clamped_reject": true,
+        "part1of2_cross_partition_idx_B_clamped_reject": true,
+        "part1of2_honest_block_accept": true,
+        "neg_ctrl_sequential_hop_broken_by_corrupt_upstream_accept": true,
+        "reduced_game_round_0_forged_accepted_core31": true,
+        "reduced_game_round_1_forged_accepted_core31": true,
+        "reduced_game_round_2_forged_accepted_core31": true,
+        "reduced_game_round_3_forged_accepted_core31": true,
+        "reduced_game_residual_work_nontrivial_near_2_14": true
+      },
+      "scaling_table": {
+        "1-of-2_cpu_ci_28x4x3": {
+          "parties": 2,
+          "per_party_n_h_k": [
+            28,
+            4,
+            3
+          ],
+          "per_party_D": [
+            59,
+            59,
+            59,
+            59
+          ],
+          "script_bytes": 1565,
+          "counted_ops": 201,
+          "witness_items_excl_script": 48,
+          "std_p2wsh_compliant": true,
+          "single_honest_residual_bits": 28.0,
+          "all_honest_combined_bits": 56.0
+        },
+        "1-of-2_real_gpu_28x4x3_60b_residual": {
+          "parties": 2,
+          "per_party_n_h_k": [
+            28,
+            4,
+            3
+          ],
+          "per_party_D": [
+            55,
+            58,
+            59,
+            59
+          ],
+          "script_bytes": 1565,
+          "counted_ops": 201,
+          "witness_items_excl_script": 48,
+          "std_p2wsh_compliant": true,
+          "single_honest_residual_bits": 68.0,
+          "all_honest_combined_bits": 136.0
+        },
+        "1-of-2_real_gpu_28x4x3_68b_residual": {
+          "parties": 2,
+          "per_party_n_h_k": [
+            28,
+            4,
+            3
+          ],
+          "per_party_D": [
+            55,
+            57,
+            58,
+            59
+          ],
+          "script_bytes": 1565,
+          "counted_ops": 201,
+          "witness_items_excl_script": 48,
+          "std_p2wsh_compliant": true,
+          "single_honest_residual_bits": 84.0,
+          "all_honest_combined_bits": 168.0
+        },
+        "1-of-3_3party_16x3x1": {
+          "parties": 3,
+          "per_party_n_h_k": [
+            16,
+            3,
+            1
+          ],
+          "per_party_D": [
+            56,
+            58,
+            59
+          ],
+          "script_bytes": 1394,
+          "counted_ops": 194,
+          "witness_items_excl_script": 51,
+          "std_p2wsh_compliant": true,
+          "single_honest_residual_bits": 52.0,
+          "all_honest_combined_bits": 156.0
+        }
+      },
+      "live_1of2_partitioned_core31": {
+        "per_party_params": {
+          "n": 28,
+          "h": 4,
+          "k": 3,
+          "D": [
+            59,
+            59,
+            59,
+            59
+          ]
+        },
+        "single_honest_residual_bits": 28.0,
+        "all_honest_combined_bits": 56.0,
+        "script_bytes": 1565,
+        "counted_ops": 201,
+        "witness_items_excl_script": 48,
+        "tx_vsize": 943,
+        "tx_weight": 3771,
+        "funding_txid": "e5a265ddc76b2faacd79dd3142290198a79583b3a1cef7cdc07ac3ce2d075d38",
+        "honest_txid": "d5142fcf0ef0ef1e4cbb3adc27b78e0380611d053a828bc6b3238363ea690c4c",
+        "honest_block": "0d4eda8eac712aeac2ce29b5f806f92fe32737ad610748cace382d5f51175b41",
+        "cooperative_search": {
+          "tries": 302287,
+          "party_a_hits_forwarded_to_b": 333,
+          "seconds": 4.398
+        }
+      },
+      "bounded_corrupt_setup_residual_game": {
+        "fixture_label": "INSECURE_REDUCED_FIXTURE (n=14, h=2, k=1, D=(59,59) per party)",
+        "theoretical_bob_residual_tries": 16384,
+        "rounds": 4,
+        "first_bob_hit_tries_per_round": [
+          13106,
+          10014,
+          12999,
+          11749
+        ],
+        "mean_first_bob_hit_tries": 11967,
+        "total_joint_forged_tries_per_round": [
+          58951,
+          10707,
+          36938,
+          62845
+        ],
+        "forged_blocks": [
+          "5b74b33b0cda8ea0f5dda6527b5235d5ae510b6c404ecd237467a3a366b52685",
+          "64728f7493567a120699a2f14860c1ee385a8d7e1deb576e33a891c9545b24ad",
+          "14c12eb0bb865da4432c9a81bdd550f9f59fceaf6dd54e1c0c3fe554d49fdeb1",
+          "73e39d47917e5a9ec881752153e295e97d5437e3d14eca9ebfc92eb650503e5d"
+        ]
+      }
+    }
+  }
+}

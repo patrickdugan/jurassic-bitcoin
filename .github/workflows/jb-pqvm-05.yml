@@ -1,0 +1,95 @@
+name: JB-PQVM-05 post-quantum signature model (real levels + 1-of-N partitioned pools)
+on:
+  push:
+    branches: [research/jb-pqvm-05-pq-sig-model]
+    paths:
+      - "research/jb-pqvm-05/**"
+      - ".github/workflows/jb-pqvm-05.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-and-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax-check JB-PQVM-05 Python modules
+        run: |
+          python -m py_compile \
+            research/jb-pqvm-05/partitioned_1ofn_pqsb.py \
+            research/jb-pqvm-05/real_level_solver_suite.py \
+            research/jb-pqvm-05/run_all.py
+      - name: Install pinned Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check PQSigModel.lean (zero sorryAx, zero Classical.choice)
+        run: |
+          set -o pipefail
+          lean --version
+          lean research/jb-pqvm-05/PQSigModel.lean | tee /tmp/lean-pqvm05.txt
+          if grep -q 'sorryAx\|Classical.choice' /tmp/lean-pqvm05.txt; then exit 1; fi
+          echo "::notice title=JB-PQVM-05 Lean::$(wc -l < /tmp/lean-pqvm05.txt) theorems verified (zero sorryAx, zero Classical.choice)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm05-lean
+          path: /tmp/lean-pqvm05.txt
+
+  core-31-1-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch SHA256-verified Bitcoin Core 31.1 release
+        run: |
+          curl -fsSL --retry 3 -o /tmp/bitcoin-core-31.1.tar.gz \
+            https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  /tmp/bitcoin-core-31.1.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/btc31
+          tar -xzf /tmp/bitcoin-core-31.1.tar.gz -C /tmp/btc31
+          BTC_BIN="$(dirname "$(find /tmp/btc31 -name bitcoind -type f | head -n1)")"
+          echo "BITCOIN_BIN=$BTC_BIN" >> "$GITHUB_ENV"
+          "$BTC_BIN/bitcoind" --version | head -n 2
+      - name: Fetch pinned Espresso PQSB and compile native C++/SHA-NI solver
+        run: |
+          git init -q /tmp/pqsb
+          git -C /tmp/pqsb remote add origin https://github.com/EspressoSystems/PQSB.git
+          git -C /tmp/pqsb fetch --depth 1 origin 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          git -C /tmp/pqsb checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/pqsb rev-parse HEAD)" = 944bc932151ea61bfd4774b6855a36a2b96b62bb
+          sh /tmp/pqsb/pqai-btc-everything/implementation-app/solver/build.sh
+          if [ -x /tmp/pqsb/pqai-btc-everything/implementation-app/solver/search_shani_cpu ]; then
+            echo "PQSB_SOLVER=/tmp/pqsb/pqai-btc-everything/implementation-app/solver/search_shani_cpu" >> "$GITHUB_ENV"
+          else
+            echo "PQSB_SOLVER=/tmp/pqsb/pqai-btc-everything/implementation-app/solver/search_cpu" >> "$GITHUB_ENV"
+          fi
+      - name: Run full JB-PQVM-05 PQ sig model suite on Core 31.1 (-acceptnonstdtxn=0)
+        run: |
+          mkdir -p /tmp/pqvm05
+          python research/jb-pqvm-05/run_all.py \
+            /tmp/pqsb/pqai-btc-everything/implementation-app \
+            "$PQSB_SOLVER" \
+            /tmp/pqvm05/native-core31.json
+      - name: Hash CI receipts
+        if: always()
+        run: |
+          if [ -f /tmp/pqvm05/native-core31.json ]; then
+            cd /tmp/pqvm05
+            sha256sum native-core31.json > SHA256SUMS
+            cat SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqvm05-core31-native
+          path: /tmp/pqvm05/
+          if-no-files-found: warn

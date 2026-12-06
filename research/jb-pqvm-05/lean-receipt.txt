@@ -1,0 +1,10 @@
+'JBPQVM05.clampedIndexNeverEscapesPool' depends on axioms: [propext]
+'JBPQVM05.popAtShrinksLength' does not depend on any axioms
+'JBPQVM05.popAtEliminatesReuse' depends on axioms: [propext]
+'JBPQVM05.legacyFourForwardHashIsolation' does not depend on any axioms
+'JBPQVM05.disjointScalarVectorsZeroCrossAssignment' does not depend on any axioms
+'JBPQVM05.exactProductForgeryBound' does not depend on any axioms
+'JBPQVM05.dlpIndependenceOfCompositeLock' does not depend on any axioms
+'JBPQVM05.partitionedOneOfNResidualSecurity' does not depend on any axioms
+'JBPQVM05.partitionedResidualWorkLowerBound' does not depend on any axioms
+'JBPQVM05.corruptUpstreamBreaksSequentialHops' does not depend on any axioms
