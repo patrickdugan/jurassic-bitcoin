@@ -1,0 +1,94 @@
+{
+  "schema": "jb-klvm13-external-premise-v1",
+  "baseline": "9f54aae24cdec802925576b40ac027a022b25fd3",
+  "review_date": "2026-12-07",
+  "praxis": {
+    "repo": "psivesely/praxis-lean",
+    "commit": "3089dae206d6c94251046508ecd6b31f0268e4cb",
+    "files": [
+      {
+        "path": "README.md",
+        "sha": "c8ea852144f55e5d97558bc22d57bf70c07c7bc9",
+        "anchors": [
+          "## Assumptions",
+          "## Gaps",
+          "neither Groth16's knowledge soundness nor the encoding of its verifier as such a system is checked here",
+          "no lemma ties to"
+        ]
+      },
+      {
+        "path": "Praxis/Main.lean",
+        "sha": "3e8c1e086bb1a96530e2dcf50c32fd2f9a1f7739",
+        "anchors": [
+          "def Correctness : Prop :=",
+          "def Extraction : Prop :=",
+          "theorem correctness (ch : AdmissibleChoice Params.main)",
+          "theorem extraction (ch : AdmissibleChoice Params.main)",
+          "sch.succ S m0 A + sch.succ S m1 A"
+        ]
+      },
+      {
+        "path": "Praxis/Proofs/Coupling/Stopped.lean",
+        "sha": "f77a8b1fbe1a790df9be2db4a56980a5284e9bae",
+        "anchors": [
+          "theorem couple_stopped",
+          "¬ TargetQueried (ppOf ch S) w",
+          "worldRun (ppOf ch S) m0 A",
+          "worldRun (ppOf ch S) m1 A"
+        ]
+      },
+      {
+        "path": "lean-toolchain",
+        "sha": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+        "anchors": [
+          "leanprover/lean4:v4.33.1"
+        ]
+      }
+    ],
+    "independent_kernel_replay": false
+  },
+  "references": [
+    {
+      "id": "binohash",
+      "url": "https://robinlinus.com/binohash.pdf",
+      "scope": "Published two-round transaction attestation; paper reports four-byte proof-of-concept transactions; full proof-conditioned reserve authorization not established by our fixtures."
+    },
+    {
+      "id": "colliderscript",
+      "url": "https://eprint.iacr.org/2024/1802",
+      "scope": "Conditional theoretical equivalence bridge; Tapscript only in this construction, very high estimated costs; stock Taproot key path excludes full DLP-break security."
+    },
+    {
+      "id": "collidervm",
+      "url": "https://eprint.iacr.org/2025/591",
+      "scope": "Stateful computation with signer/operator assumptions and presigned flows."
+    },
+    {
+      "id": "pipes2",
+      "url": "https://eprint.iacr.org/2026/186",
+      "scope": "Binary NP authorization by proof-conditioned key release; paper explicitly distinguishes this from persistent transaction binding."
+    },
+    {
+      "id": "praxis",
+      "url": "https://arxiv.org/abs/2611.28552",
+      "scope": "November 21 2026 preprint; BN254 honest Groth16 setup, bilinear generic group and random oracle models plus Module-SIS; author estimates, not independently measured."
+    },
+    {
+      "id": "hair_sahai",
+      "url": "https://arxiv.org/abs/2609.18275v3",
+      "scope": "Classical generic-group feasibility result."
+    },
+    {
+      "id": "jutla",
+      "url": "https://eprint.iacr.org/2026/2995",
+      "scope": "November 23 2026 classical generic-group improvement."
+    }
+  ],
+  "decision": {
+    "stock_keyless_pq": "OPEN",
+    "binohash_full_reduction": "OPEN",
+    "praxis_pq_instantiation": "NOT_ESTABLISHED",
+    "proof_release_implies_output_binding": false,
+    "external_theorems_replayed": false
+  }
+}
