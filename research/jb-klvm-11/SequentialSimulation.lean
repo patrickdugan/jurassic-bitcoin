@@ -92,7 +92,7 @@ def weightedOverlap {P X : Type} : List (Expansion P X) → Nat
 theorem expansionWeightedOverlap {P X : Type} (es : List (Expansion P X)) :
     weightedOverlap es ≤ overlap (children es) := by
   induction es with
-  | nil => rfl
+  | nil => exact Nat.zero_le 0
   | cons e rest ih =>
     simp only [weightedOverlap,children,overlapAppend]
     exact Nat.add_le_add (scaleOverlap _ _ _ _) ih
