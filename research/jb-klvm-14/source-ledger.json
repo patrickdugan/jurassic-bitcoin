@@ -1,0 +1,45 @@
+{
+  "schema": "jb-klvm14-correspondence-review-v1",
+  "parent": "91d4799027e809bca7b2bd37ff5dce3ea4213629",
+  "review_date": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://robinlinus.com/binohash.pdf",
+      "sections": [
+        "1.2–1.3",
+        "5.3–5.4",
+        "6.4",
+        "7",
+        "8.2",
+        "9"
+      ],
+      "kind": "public PDF inspected; no content digest"
+    },
+    {
+      "url": "https://eprint.iacr.org/2024/1802",
+      "version": "2024-11-15",
+      "sections": [
+        "1",
+        "8"
+      ],
+      "kind": "public paper"
+    },
+    {
+      "url": "https://github.com/patrickdugan/jurassic-bitcoin/blob/1444bd4a73cf028c6d88f6a8a6dd58443e26ee68/docs/JB-FAD05.md#enforcement-classification",
+      "kind": "commit-pinned repo source"
+    },
+    {
+      "url": "https://github.com/patrickdugan/jurassic-bitcoin/tree/98512c9e4be524899cb411d1c1eebd88fe265389/research/jb-klvm-02",
+      "kind": "commit-pinned earlier audit"
+    }
+  ],
+  "gates": {
+    "proof_statement_and_context": "OPEN_FOR_TARGET",
+    "policy_relative_binding": "CONDITIONAL_SPECIFICATION_ONLY",
+    "mandatory_consensus_refinement": "OPEN_FOR_TARGET",
+    "post_quantum_reduction": "OPEN",
+    "liveness_and_public_constructibility": "OPEN"
+  },
+  "decision": "NO_NEW_ENFORCEABLE_BINDING_PREMISE",
+  "production_ready": false
+}

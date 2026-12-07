@@ -1,0 +1,3 @@
+# Decision gate
+
+Use the policy-relative refinement statement to review any independently supplied new binding construction. The missing premise is a faithful implication from relevant stock-consensus acceptance to verified proof, authenticated current context and bound policy-relevant successor. The source audit has not established that premise. Reopen only when a concrete candidate or new independently supported theorem is available. Review security, resource, and liveness assumptions separately. Preserve historical receipts and keep production disabled. No new abstract-only successor is planned.
