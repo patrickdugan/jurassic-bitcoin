@@ -1,0 +1,80 @@
+{
+  "schema": "jb-klvm09-core-source-ledger-v1",
+  "commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+  "source": "bitcoin/bitcoin",
+  "scope": "source anchors establish interpreter ceilings; no formal C++ correspondence",
+  "files": [
+    {
+      "path": "src/script/script.h",
+      "git_blob_sha1": "b556aae6060d61065638b22c7c9d403667e78f61",
+      "anchors": [
+        {
+          "line": 28,
+          "contains": "MAX_SCRIPT_ELEMENT_SIZE = 520"
+        },
+        {
+          "line": 31,
+          "contains": "MAX_OPS_PER_SCRIPT = 201"
+        },
+        {
+          "line": 40,
+          "contains": "MAX_SCRIPT_SIZE = 10000"
+        },
+        {
+          "line": 43,
+          "contains": "MAX_STACK_SIZE = 1000"
+        }
+      ]
+    },
+    {
+      "path": "src/script/interpreter.cpp",
+      "git_blob_sha1": "07fda48c493f8973e67513aeb09af16df8f25ba7",
+      "anchors": [
+        {
+          "line": 338,
+          "contains": "checker.CheckECDSASignature("
+        },
+        {
+          "line": 427,
+          "contains": "script.size() > MAX_SCRIPT_SIZE"
+        },
+        {
+          "line": 430,
+          "contains": "int nOpCount = 0"
+        },
+        {
+          "line": 451,
+          "contains": "++nOpCount > MAX_OPS_PER_SCRIPT"
+        },
+        {
+          "line": 1118,
+          "contains": "nOpCount += nKeysCount"
+        },
+        {
+          "line": 1166,
+          "contains": "checker.CheckECDSASignature("
+        },
+        {
+          "line": 1173,
+          "contains": "nKeysCount--"
+        },
+        {
+          "line": 1221,
+          "contains": "stack.size() + altstack.size() > MAX_STACK_SIZE"
+        },
+        {
+          "line": 1687,
+          "contains": "CheckECDSASignature("
+        },
+        {
+          "line": 2014,
+          "contains": "EvalScript(stack, scriptSig"
+        },
+        {
+          "line": 2019,
+          "contains": "EvalScript(stack, scriptPubKey"
+        }
+      ]
+    }
+  ]
+}
