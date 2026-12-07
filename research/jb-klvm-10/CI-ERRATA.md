@@ -1,0 +1,3 @@
+# CI errata
+
+Initial [run 47735180195](https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47735180195): finite-model and pinned-source job passed; 1,225 distribution pairs, 19,600 test checks, 19,600 projection checks, 1,225 couplings and 330 history distributions passed with zero mismatches. Lean rejected five goals in the false-Boolean branches of boundedTestGap, maximizingTestAttainsGap, and couplingTestGap because the simplifier lists did not reduce `false = true` before arithmetic normalization. Added Bool.false_eq_true to those lists. The theorem statements, probability models, and finite fixtures are unchanged. SurvivalProduct and cumulativeFirstEvent passed in the first run.

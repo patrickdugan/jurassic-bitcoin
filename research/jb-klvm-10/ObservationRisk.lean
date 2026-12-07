@@ -34,7 +34,7 @@ theorem boundedTestGap {X : Type} (test : X → Bool) (rs : List (MassRow X)) :
     have h := ih.1
     have h' := ih.2
     cases ht : test r.label <;>
-      simp only [goodMass,badMass,positiveGap,negativeGap,ht,if_true,if_false] <;>
+      simp only [goodMass,badMass,positiveGap,negativeGap,ht,Bool.false_eq_true,if_true,if_false] <;>
       constructor <;> omega
 
 theorem massBalance {X : Type} (rs : List (MassRow X)) :
@@ -70,7 +70,7 @@ theorem maximizingTestAttainsGap {X : Type} (test : X → Bool)
         have e := hr.mpr hn
         rw [hb] at e
         exact Bool.noConfusion e
-      simp only [goodMass,badMass,positiveGap,hb,if_false]
+      simp only [goodMass,badMass,positiveGap,hb,Bool.false_eq_true,if_false]
       omega
     | true =>
       have h : r.bad < r.good := hr.mp hb
@@ -114,10 +114,10 @@ theorem couplingTestGap {X : Type} [DecidableEq X]
     have h' := ih.2
     by_cases eq : r.left = r.right
     · cases ht : test r.right <;>
-        simp only [leftMass,rightMass,mismatchMass,eq,ht,if_true,if_false] <;>
+        simp only [leftMass,rightMass,mismatchMass,eq,ht,Bool.false_eq_true,if_true,if_false] <;>
         constructor <;> omega
     · cases hl : test r.left <;> cases hr : test r.right <;>
-        simp only [leftMass,rightMass,mismatchMass,eq,hl,hr,if_true,if_false] <;>
+        simp only [leftMass,rightMass,mismatchMass,eq,hl,hr,Bool.false_eq_true,if_true,if_false] <;>
         constructor <;> omega
 
 -- Conditional survival: on every surviving history, or equivalently
