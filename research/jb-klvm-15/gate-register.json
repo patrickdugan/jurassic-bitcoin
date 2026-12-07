@@ -1,0 +1,143 @@
+{
+  "schema": "jb-klvm15-neon-preflight-v1",
+  "parent": "0a8d4e9b21e045ac56a1a254cbbf52157584336d",
+  "branch": "research/jb-klvm-15",
+  "baseline_ci": {
+    "run": "https://github.com/patrickdugan/jurassic-bitcoin/actions/runs/47745805243",
+    "jobs": [
+      {
+        "name": "finite",
+        "conclusion": "success"
+      },
+      {
+        "name": "lean",
+        "conclusion": "success"
+      }
+    ],
+    "verification": "GitHub job metadata independently inspected; no new local execution"
+  },
+  "refs": [
+    {
+      "id": "KLVM02",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/tree/98512c9e4be524899cb411d1c1eebd88fe265389/research/jb-klvm-02",
+      "scope": "Independent audit, errata, SSI boundary and concrete correspondence obligations"
+    },
+    {
+      "id": "KLVM09",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/tree/6bd5da9ad786258fc6305b8e4434e2a771d06070/research/jb-klvm-09",
+      "scope": "Pinned Core source accounting; coarse envelope is nondecisive"
+    },
+    {
+      "id": "KLVM11",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/tree/23b236204a30614e8f6d6f5ee4b12789e9c15ced/research/jb-klvm-11",
+      "scope": "Conditional sequential simulation theorem"
+    },
+    {
+      "id": "KLVM12",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/tree/9f54aae24cdec802925576b40ac027a022b25fd3/research/jb-klvm-12",
+      "scope": "Original-source evidence and decision gate"
+    },
+    {
+      "id": "KLVM13",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/tree/91d4799027e809bca7b2bd37ff5dce3ea4213629/research/jb-klvm-13",
+      "scope": "External theorem scope and witness-encryption comparison"
+    },
+    {
+      "id": "KLVM14",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/tree/0a8d4e9b21e045ac56a1a254cbbf52157584336d/research/jb-klvm-14",
+      "scope": "Policy-relative binding and mandatory acceptance refinement"
+    },
+    {
+      "id": "FAD05",
+      "uri": "https://github.com/patrickdugan/jurassic-bitcoin/blob/1444bd4a73cf028c6d88f6a8a6dd58443e26ee68/docs/JB-FAD05.md",
+      "scope": "Original stock-consensus fixture and enforcement classification"
+    },
+    {
+      "id": "Binohash",
+      "uri": "https://robinlinus.com/binohash.pdf",
+      "scope": "Primary paper; capture exact version and digest on review"
+    },
+    {
+      "id": "ColliderScript",
+      "uri": "https://eprint.iacr.org/2024/1802",
+      "scope": "Conditional Tapscript comparison; do not assume legacy or PQ transfer"
+    },
+    {
+      "id": "Praxis",
+      "uri": "https://github.com/psivesely/praxis-lean/tree/3089dae206d6c94251046508ecd6b31f0268e4cb",
+      "scope": "Published classical WE formalization; model/encoding/reduction gaps"
+    },
+    {
+      "id": "Spiral",
+      "uri": "https://github.com/patrickdugan/Spiral/tree/c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861/BIPSpace/Keyless-CHECKSIG",
+      "scope": "Patched consensus reference only"
+    }
+  ],
+  "gates": [
+    {
+      "id": "relation",
+      "question": "Define the application relation, eligible domain and exact authenticated current context.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "provenance",
+      "question": "Establish proof provenance and soundness for that application relation.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "binding",
+      "question": "Establish the actual successor's policy-relevant binding and the policy invariance premise.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "mandatory",
+      "question": "Show that every relevant accepted transition entails the stated checks under the declared validation rules.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "public_completeness",
+      "question": "Account for honest public constructibility and any setup, keys, discretionary authority or external participants.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "computational_model",
+      "question": "State the security game, adversary/resource class, classical versus quantum assumptions, and complete observation law or reduction.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "resource",
+      "question": "Justify resource bounds from the exact version and scope; distinguish measurements from estimates.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "liveness",
+      "question": "Separate inclusion policy, confirmation/recovery and challenger availability from authorization safety.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    },
+    {
+      "id": "deployment_scope",
+      "question": "Identify actual versus proposed validation rules; keep production disabled.",
+      "status": "UNASSESSED",
+      "evidence": [],
+      "assumptions": []
+    }
+  ],
+  "verdict": "PREP_ONLY",
+  "production_enabled": false
+}
