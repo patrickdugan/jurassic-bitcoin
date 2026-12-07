@@ -1,0 +1,32 @@
+{
+  "scenarioTests": 22,
+  "cases": {
+    "provisional_never_authorizes": "PASS",
+    "ordered_same_pool_race": "PASS",
+    "reverse_order": "PASS",
+    "atomic_overlap_registration": "PASS",
+    "duplicate_scope": "PASS",
+    "unknown_pool": "PASS",
+    "exact_replay": "PASS",
+    "reorg_no_unlock": "PASS",
+    "withheld_data_fails_closed": "PASS",
+    "offline_even_after_permit": "PASS",
+    "rollback_local_catchup": "PASS",
+    "global_quarantine_on_fresh_read": "PASS",
+    "unreserved_observation": "PASS",
+    "matching_observation": "PASS",
+    "unissued_finality": "PASS",
+    "gap_frozen": "PASS",
+    "bad_finalized_post_state": "PASS",
+    "bad_finalized_receipt": "PASS",
+    "wrong_epoch_token": "PASS",
+    "independent_registry_negative_control": "PASS",
+    "invalid_registration_atomic": "PASS",
+    "deterministic_batch_partition": "PASS"
+  },
+  "permutations": 5040,
+  "transitions": 35280,
+  "releaseViolations": 0,
+  "overlapViolations": 0,
+  "determinismFailures": 0
+}
