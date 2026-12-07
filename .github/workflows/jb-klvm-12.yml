@@ -1,0 +1,93 @@
+name: JB-KLVM-12 original-source decision audit
+on:
+  push:
+    branches: [research/jb-klvm-12]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay prior finite suites
+        run: |
+          set -euo pipefail
+          (cd research/jb-klvm-01 && python -m unittest test_jb_klvm01 -v && python finite_models.py --output /tmp/klvm01.json && diff -u finite-model-receipt.json /tmp/klvm01.json)
+          (cd research/jb-klvm-02 && python -m unittest test_review_preflight test_klvm02_audit -v && python klvm02_audit_models.py --output /tmp/klvm02.json && diff -u klvm02-audit-receipt.json /tmp/klvm02.json)
+          (cd research/jb-klvm-03 && python -m unittest test_rectangle_audit -v)
+          (cd research/jb-klvm-04 && python -m unittest test_partial_capacity -v)
+          (cd research/jb-klvm-05 && python -m unittest test_separator_profiles -v)
+          (cd research/jb-klvm-06 && python -m unittest test_dependency_separator -v)
+          (cd research/jb-klvm-07 && python -m unittest test_operational_lowering -v)
+          (cd research/jb-klvm-08 && python -m unittest test_bounded_transcript -v)
+          (cd research/jb-klvm-09 && python -m unittest test_resource_audit -v)
+          (cd research/jb-klvm-10 && python -m unittest test_observation_risk -v)
+          (cd research/jb-klvm-11 && python -m unittest test_sequential_simulation -v)
+      - name: Original-source decision audit
+        run: |
+          set -euo pipefail
+          cd research/jb-klvm-12
+          python -m unittest test_decision_audit -v
+          python decision_audit.py --verify-sources | tee /tmp/klvm12.json
+          sha256sum /tmp/klvm12.json
+      - name: Verify pinned public Core source blobs and anchors
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/core-source"
+          mkdir -p "$root/src/script"
+          for file in script.h interpreter.cpp; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/bitcoin/bitcoin/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/script/$file" -o "$root/src/script/$file"
+          done
+          python research/jb-klvm-09/resource_audit.py --verify-core-source "$root" | tee /tmp/klvm09-source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm12-evidence
+          path: |
+            /tmp/klvm12.json
+            /tmp/klvm09-source.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check all preserved mathematical declarations
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/jb-klvm-01/KeylessAuthSpec.lean | tee /tmp/klvm01.txt
+          lean research/jb-klvm-02/ReviewScope.lean | tee /tmp/klvm02-review.txt
+          lean research/jb-klvm-02/AuditCorrespondence.lean | tee /tmp/klvm02-audit.txt
+          lean research/jb-klvm-03/RectangleInformation.lean | tee /tmp/klvm03.txt
+          lean research/jb-klvm-04/PartialCapacity.lean | tee /tmp/klvm04.txt
+          lean research/jb-klvm-05/SeparatorProfiles.lean | tee /tmp/klvm05.txt
+          lean research/jb-klvm-06/DependencySeparator.lean | tee /tmp/klvm06-lean.txt
+          mkdir -p "$RUNNER_TEMP/klvm07-olean"
+          (cd research/jb-klvm-06 && lean -o "$RUNNER_TEMP/klvm07-olean/DependencySeparator.olean" DependencySeparator.lean)
+          LEAN_PATH="$RUNNER_TEMP/klvm07-olean" lean research/jb-klvm-07/OperationalLowering.lean | tee /tmp/klvm07-lean.txt
+          lean research/jb-klvm-08/BoundedTranscript.lean | tee /tmp/klvm08-lean.txt
+          lean research/jb-klvm-09/LegacyCapacity.lean | tee /tmp/klvm09-lean.txt
+          lean research/jb-klvm-10/ObservationRisk.lean | tee /tmp/klvm10-lean.txt
+          mkdir -p "$RUNNER_TEMP/klvm11-olean"
+          (cd research/jb-klvm-10 && lean -o "$RUNNER_TEMP/klvm11-olean/ObservationRisk.olean" ObservationRisk.lean)
+          LEAN_PATH="$RUNNER_TEMP/klvm11-olean" lean research/jb-klvm-11/SequentialSimulation.lean | tee /tmp/klvm11-lean.txt
+          ! grep -q 'sorryAx\|Classical.choice' /tmp/klvm01.txt /tmp/klvm02-review.txt /tmp/klvm02-audit.txt /tmp/klvm03.txt /tmp/klvm04.txt /tmp/klvm05.txt /tmp/klvm06-lean.txt /tmp/klvm07-lean.txt /tmp/klvm08-lean.txt /tmp/klvm09-lean.txt /tmp/klvm10-lean.txt /tmp/klvm11-lean.txt
+          test "$(wc -l < /tmp/klvm06-lean.txt)" -eq 7
+          test "$(wc -l < /tmp/klvm07-lean.txt)" -eq 6
+          test "$(wc -l < /tmp/klvm08-lean.txt)" -eq 9
+          test "$(wc -l < /tmp/klvm09-lean.txt)" -eq 6
+          test "$(wc -l < /tmp/klvm10-lean.txt)" -eq 8
+          test "$(wc -l < /tmp/klvm11-lean.txt)" -eq 9
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klvm12-baseline-lean
+          path: /tmp/klvm11-lean.txt

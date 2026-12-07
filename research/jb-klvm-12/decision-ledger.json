@@ -1,0 +1,275 @@
+{
+  "schema": "jb-klvm12-source-decision-v1",
+  "baseline_commit": "23b236204a30614e8f6d6f5ee4b12789e9c15ced",
+  "sources": [
+    {
+      "id": "fad",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "ref": "1444bd4a73cf028c6d88f6a8a6dd58443e26ee68",
+      "path": "docs/JB-FAD05.md",
+      "blob": "a4ca88b76c665c7ab531708d1975be353d6fbd00",
+      "anchors": [
+        "## Enforcement classification",
+        "Nothing in this construction.",
+        "HORS key holder's honesty",
+        "Every FAD05 transaction needs miner-direct inclusion."
+      ]
+    },
+    {
+      "id": "motifs",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "ref": "1444bd4a73cf028c6d88f6a8a6dd58443e26ee68",
+      "path": "docs/grants/four_ossification_proposals.md",
+      "blob": "ec48676f756e34ed9affcfdcfba54b54e2fe0b0a",
+      "anchors": [
+        "## 1. Transcript Multiplicity",
+        "## 2. Identifier Bifurcation",
+        "## 3. Carrier Camouflage",
+        "## 4. Policy-Envelope Mapping"
+      ]
+    },
+    {
+      "id": "limits",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "ref": "1444bd4a73cf028c6d88f6a8a6dd58443e26ee68",
+      "path": "docs/grants/covenant_limits.md",
+      "blob": "e06fc39c9139410ac718db3a41850e4b330bfc09",
+      "anchors": [
+        "## FACT 1: SINGLE|ACP fence gap",
+        "## FACT 3: whole-tx core / own-prevout fixed point (R2)"
+      ]
+    },
+    {
+      "id": "draft",
+      "repo": "patrickdugan/Spiral",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/bip-keyless-checksig.md",
+      "blob": "883416ec28399ab7327793be9d438383e7c737d3",
+      "anchors": [
+        "unsubmitted consensus research proposal",
+        "The new rule alone provides no authorization.",
+        "No application should fund this construction",
+        "The proof verifier's accepted public digest must be the same digest consumed"
+      ]
+    },
+    {
+      "id": "signet",
+      "repo": "patrickdugan/Spiral",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "Private Signet/RESULTS.md",
+      "blob": "b11749336a959ffa2f0b81678009c046fd98021e",
+      "anchors": [
+        "## K4 / C1: Keyless-CHECKSIG on a patched custom Signet",
+        "## Phase 5: does keyless reduce the trusted computing base?",
+        "## Unresolved",
+        "Relay policy is untouched"
+      ]
+    },
+    {
+      "id": "chain",
+      "repo": "patrickdugan/Spiral",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/state-linked-verifier.md",
+      "blob": "5aeb1b1124491d2deacad6cd59518485c2613c09",
+      "anchors": [
+        "It has 72 verifier stages.",
+        "No production security level is claimed",
+        "This argument is conditional.",
+        "The current fixed-fee fixture contains no recovery branch.",
+        "The current Circle-STARK circuit is the Fibonacci example."
+      ]
+    },
+    {
+      "id": "nova",
+      "repo": "patrickdugan/Spiral",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/results/native-core-nova-2026-11-12.json",
+      "blob": "f53f71960dba8ec6efe387c2b167844fc6b2b49a",
+      "anchors": [
+        "Native compressed proof verification.",
+        "\"complete_l1_validity_spend_implemented\": false"
+      ]
+    },
+    {
+      "id": "errata",
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "ref": "98512c9e4be524899cb411d1c1eebd88fe265389",
+      "path": "research/jb-klvm-02/ERRATA-JB-KLVM-01.md",
+      "blob": "45e43317648f571b25923616399daa5e2c4733e2",
+      "anchors": [
+        "## Erratum 1: Unverified SODT Coverage Claim & Missing Witness-Slot Realizability",
+        "## Erratum 5: Stipulated Two-Round Work Expressions & Non-Universal Legacy Resource Bounds",
+        "## Erratum 7: Stipulated 50% Enforcement Threshold vs. Full-Node & Activation Dynamics"
+      ]
+    }
+  ],
+  "prior_ci": [
+    {
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "run_id": 47740448814,
+      "scope": "KLVM-11 repaired mathematical baseline",
+      "jobs": [
+        "finite-models",
+        "lean"
+      ],
+      "conclusion": "success",
+      "verification": "hosted job status independently inspected; no native rerun"
+    },
+    {
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "run_id": 45012434031,
+      "scope": "FAD05 offline and isolated native fixtures",
+      "jobs": [
+        "offline",
+        "native-regtest"
+      ],
+      "conclusion": "success",
+      "verification": "hosted job status independently inspected; no native rerun"
+    },
+    {
+      "repo": "patrickdugan/Spiral",
+      "run_id": 45187341988,
+      "scope": "custom Signet and patched-consensus comparison",
+      "jobs": [
+        "static",
+        "signet",
+        "keyless-ab"
+      ],
+      "conclusion": "success",
+      "verification": "hosted job status independently inspected; no native rerun"
+    },
+    {
+      "repo": "patrickdugan/Spiral",
+      "run_id": 43141261683,
+      "scope": "isolated opt-in Core interpreter vectors",
+      "jobs": [
+        "core-research-flags"
+      ],
+      "conclusion": "success",
+      "verification": "hosted job status independently inspected; no native rerun"
+    },
+    {
+      "repo": "patrickdugan/Spiral",
+      "run_id": 43139772701,
+      "scope": "separate native compressed Nova verification",
+      "jobs": [
+        "real-compressed-nova"
+      ],
+      "conclusion": "success",
+      "verification": "hosted job status independently inspected; no native rerun"
+    }
+  ],
+  "gate_ids": [
+    "precise_application_relation",
+    "proof_provenance",
+    "actual_output_binding",
+    "no_discretionary_reserve_key",
+    "public_constructibility",
+    "complete_observation_correspondence",
+    "justified_history_kernels_or_simulator",
+    "resource_and_liveness_analysis",
+    "deployment_rules_active"
+  ],
+  "lanes": [
+    {
+      "id": "stock_fad05",
+      "description": "Documented legacy subset-attestation fixture",
+      "rules": "stock_consensus",
+      "evidence": [
+        "fad",
+        "limits",
+        "motifs",
+        "errata"
+      ],
+      "verdict": "primitive_only",
+      "gates": {
+        "precise_application_relation": "fixture_only",
+        "proof_provenance": "external_only",
+        "actual_output_binding": "refuted_for_fixture",
+        "no_discretionary_reserve_key": "refuted_for_fixture",
+        "public_constructibility": "fixture_only",
+        "complete_observation_correspondence": "open",
+        "justified_history_kernels_or_simulator": "open",
+        "resource_and_liveness_analysis": "fixture_only",
+        "deployment_rules_active": "supported_for_scope"
+      }
+    },
+    {
+      "id": "spiral_signet",
+      "description": "Patched custom Signet finite-policy reference",
+      "rules": "research_extension",
+      "evidence": [
+        "draft",
+        "signet"
+      ],
+      "verdict": "functional_reference",
+      "gates": {
+        "precise_application_relation": "fixture_only",
+        "proof_provenance": "fixture_only",
+        "actual_output_binding": "fixture_only",
+        "no_discretionary_reserve_key": "fixture_only",
+        "public_constructibility": "fixture_only",
+        "complete_observation_correspondence": "open",
+        "justified_history_kernels_or_simulator": "open",
+        "resource_and_liveness_analysis": "fixture_only",
+        "deployment_rules_active": "research_only"
+      }
+    },
+    {
+      "id": "spiral_circle_chain",
+      "description": "State-linked finite transparent verifier in patched interpreter",
+      "rules": "research_extension",
+      "evidence": [
+        "chain",
+        "draft",
+        "nova"
+      ],
+      "verdict": "conditional_reference",
+      "gates": {
+        "precise_application_relation": "fixture_only",
+        "proof_provenance": "fixture_only",
+        "actual_output_binding": "conditional",
+        "no_discretionary_reserve_key": "fixture_only",
+        "public_constructibility": "fixture_only",
+        "complete_observation_correspondence": "open",
+        "justified_history_kernels_or_simulator": "open",
+        "resource_and_liveness_analysis": "open",
+        "deployment_rules_active": "research_only"
+      }
+    },
+    {
+      "id": "native_nova",
+      "description": "Separate compressed proof verification for header-chain statement",
+      "rules": "offchain",
+      "evidence": [
+        "nova",
+        "chain"
+      ],
+      "verdict": "component_only",
+      "gates": {
+        "precise_application_relation": "fixture_only",
+        "proof_provenance": "fixture_only",
+        "actual_output_binding": "outside_scope",
+        "no_discretionary_reserve_key": "outside_scope",
+        "public_constructibility": "open",
+        "complete_observation_correspondence": "open",
+        "justified_history_kernels_or_simulator": "open",
+        "resource_and_liveness_analysis": "fixture_only",
+        "deployment_rules_active": "outside_scope"
+      }
+    }
+  ],
+  "decision": {
+    "stock_keyless": "OPEN_NO_VALIDATED_CANDIDATE",
+    "stock_universal_impossibility": "UNPROVED",
+    "simulation_application": "BLOCKED_ON_CONCRETE_PREMISES",
+    "abstract_track": "PARK",
+    "spiral_reference": "CONDITIONAL_RESEARCH_REFERENCE",
+    "production": "DISABLED"
+  },
+  "limitations": [
+    "Source audit and CI metadata verification; no native reruns of original fixtures.",
+    "No cryptographic reduction, full consensus formalization, or new authorization implementation.",
+    "No current deployment/activation inference beyond pinned source scope."
+  ]
+}
