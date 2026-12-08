@@ -1,0 +1,32 @@
+name: PQ-MIGRATE-02 reference benchmark
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'research/pq-migrate-02/**'
+      - '.github/workflows/pq-migrate-02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify archived weight and policy receipt
+        run: |
+          node research/pq-migrate-02/weight.cjs > /tmp/replay.json
+          diff -u research/pq-migrate-02/weight-receipt.json /tmp/replay.json
+          python3 -m py_compile research/pq-migrate-02/bench_shrincs.py
+      - name: Pinned SHRINCS executable specification
+        run: |
+          git init /tmp/shrincs-pinned
+          git -C /tmp/shrincs-pinned fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git f6ec72bce4835a4b881a759c464c34c1aeb6d7a8
+          git -C /tmp/shrincs-pinned checkout --detach FETCH_HEAD
+          python3 research/pq-migrate-02/bench_shrincs.py --upstream /tmp/shrincs-pinned --out /tmp/shrincs-receipt.json --keys 1
+      - name: Archive benchmark receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pq-migrate-02-reference
+          path: /tmp/shrincs-receipt.json
