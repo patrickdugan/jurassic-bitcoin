@@ -1,0 +1,134 @@
+{
+  "source": {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "25a1a03653c556de95c2f6fd0678b7997768a18d",
+    "path": "research/pqsb_02/receipts/regtest-wsl.json",
+    "blob": "6cc7af10c8d946ae52ecd1637613d5698355afcd",
+    "upstream_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb"
+  },
+  "observed": {
+    "node": "/Satoshi:31.1.0/",
+    "chain": "regtest",
+    "parameters": {
+      "arrangement_cutoff": 120,
+      "commitments": 79,
+      "level": 64,
+      "pins": 4,
+      "positions": 9
+    },
+    "funding_sats": 100000,
+    "fee_sats": 2500,
+    "weight": 4586,
+    "vsize": 1147,
+    "search_seconds": 0.018793278000003966,
+    "assemble_seconds": 0.006202268999999205,
+    "adapter_seconds": 0.3169233270000049,
+    "search_trials": 4213,
+    "consensus_library_accepted": true,
+    "mutations_rejected": 7,
+    "parent_rbf_rejected": true,
+    "reorg_replayed_identical_bytes": true,
+    "signer_calls": 1
+  },
+  "decoded": {
+    "total": 4082,
+    "base": 168,
+    "weight": 4586,
+    "ins": [
+      0
+    ],
+    "outs": [
+      {
+        "sats": 10000,
+        "len": 22,
+        "prefix": "0014"
+      },
+      {
+        "sats": 87500,
+        "len": 34,
+        "prefix": "0020"
+      },
+      {
+        "sats": 0,
+        "len": 34,
+        "prefix": "6a20"
+      }
+    ],
+    "witness_item_lengths": [
+      [
+        72,
+        59,
+        33,
+        60,
+        33,
+        1,
+        59,
+        33,
+        60,
+        33,
+        1,
+        59,
+        33,
+        60,
+        33,
+        1,
+        59,
+        33,
+        60,
+        33,
+        1,
+        59,
+        33,
+        60,
+        33,
+        1,
+        32,
+        59,
+        33,
+        60,
+        33,
+        1,
+        32,
+        59,
+        33,
+        60,
+        33,
+        1,
+        32,
+        59,
+        33,
+        60,
+        33,
+        1,
+        32,
+        58,
+        33,
+        60,
+        33,
+        1,
+        1985
+      ]
+    ]
+  },
+  "unsigned": {
+    "total": 125,
+    "base": 125,
+    "weight": 500,
+    "ins": [
+      0
+    ],
+    "outs": [
+      {
+        "sats": 10000,
+        "len": 22,
+        "prefix": "0014"
+      },
+      {
+        "sats": 87500,
+        "len": 34,
+        "prefix": "0020"
+      }
+    ],
+    "witness_item_lengths": []
+  }
+}
