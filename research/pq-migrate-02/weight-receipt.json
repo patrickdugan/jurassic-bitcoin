@@ -1,0 +1,282 @@
+{
+  "schema": "PQ-MIGRATE-02/weight-v1",
+  "status": "PASS",
+  "source": {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "25a1a03653c556de95c2f6fd0678b7997768a18d",
+    "path": "research/pqsb_02/receipts/regtest-wsl.json",
+    "blob": "6cc7af10c8d946ae52ecd1637613d5698355afcd",
+    "upstream_commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb"
+  },
+  "archived_espresso": {
+    "level": 64,
+    "weight": 4586,
+    "vsize": 1147,
+    "base": 168,
+    "total": 4082,
+    "witness_items": 51,
+    "fee": 2500
+  },
+  "native_estimates": [
+    {
+      "id": "p521_only",
+      "depth": 1,
+      "signature_bytes": [
+        132
+      ],
+      "leaf_script_bytes": 69,
+      "control_bytes": 33,
+      "witness_serialized_bytes": 238,
+      "base_bytes": 125,
+      "weight": 740,
+      "vsize": 185,
+      "fee_sats_at_2_sat_vb": 370
+    },
+    {
+      "id": "p521_only",
+      "depth": 3,
+      "signature_bytes": [
+        132
+      ],
+      "leaf_script_bytes": 69,
+      "control_bytes": 97,
+      "witness_serialized_bytes": 302,
+      "base_bytes": 125,
+      "weight": 804,
+      "vsize": 201,
+      "fee_sats_at_2_sat_vb": 402
+    },
+    {
+      "id": "p521_only",
+      "depth": 8,
+      "signature_bytes": [
+        132
+      ],
+      "leaf_script_bytes": 69,
+      "control_bytes": 257,
+      "witness_serialized_bytes": 464,
+      "base_bytes": 125,
+      "weight": 966,
+      "vsize": 242,
+      "fee_sats_at_2_sat_vb": 484
+    },
+    {
+      "id": "shrincs_stateful_min",
+      "depth": 1,
+      "signature_bytes": [
+        548
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 33,
+      "witness_serialized_bytes": 637,
+      "base_bytes": 125,
+      "weight": 1139,
+      "vsize": 285,
+      "fee_sats_at_2_sat_vb": 570
+    },
+    {
+      "id": "shrincs_stateful_min",
+      "depth": 3,
+      "signature_bytes": [
+        548
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 97,
+      "witness_serialized_bytes": 701,
+      "base_bytes": 125,
+      "weight": 1203,
+      "vsize": 301,
+      "fee_sats_at_2_sat_vb": 602
+    },
+    {
+      "id": "shrincs_stateful_min",
+      "depth": 8,
+      "signature_bytes": [
+        548
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 257,
+      "witness_serialized_bytes": 863,
+      "base_bytes": 125,
+      "weight": 1365,
+      "vsize": 342,
+      "fee_sats_at_2_sat_vb": 684
+    },
+    {
+      "id": "shrincs_stateful_depth_8",
+      "depth": 1,
+      "signature_bytes": [
+        660
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 33,
+      "witness_serialized_bytes": 749,
+      "base_bytes": 125,
+      "weight": 1251,
+      "vsize": 313,
+      "fee_sats_at_2_sat_vb": 626
+    },
+    {
+      "id": "shrincs_stateful_depth_8",
+      "depth": 3,
+      "signature_bytes": [
+        660
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 97,
+      "witness_serialized_bytes": 813,
+      "base_bytes": 125,
+      "weight": 1315,
+      "vsize": 329,
+      "fee_sats_at_2_sat_vb": 658
+    },
+    {
+      "id": "shrincs_stateful_depth_8",
+      "depth": 8,
+      "signature_bytes": [
+        660
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 257,
+      "witness_serialized_bytes": 975,
+      "base_bytes": 125,
+      "weight": 1477,
+      "vsize": 370,
+      "fee_sats_at_2_sat_vb": 740
+    },
+    {
+      "id": "shrincs_stateless",
+      "depth": 1,
+      "signature_bytes": [
+        5777
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 33,
+      "witness_serialized_bytes": 5866,
+      "base_bytes": 125,
+      "weight": 6368,
+      "vsize": 1592,
+      "fee_sats_at_2_sat_vb": 3184
+    },
+    {
+      "id": "shrincs_stateless",
+      "depth": 3,
+      "signature_bytes": [
+        5777
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 97,
+      "witness_serialized_bytes": 5930,
+      "base_bytes": 125,
+      "weight": 6432,
+      "vsize": 1608,
+      "fee_sats_at_2_sat_vb": 3216
+    },
+    {
+      "id": "shrincs_stateless",
+      "depth": 8,
+      "signature_bytes": [
+        5777
+      ],
+      "leaf_script_bytes": 50,
+      "control_bytes": 257,
+      "witness_serialized_bytes": 6092,
+      "base_bytes": 125,
+      "weight": 6594,
+      "vsize": 1649,
+      "fee_sats_at_2_sat_vb": 3298
+    },
+    {
+      "id": "hybrid_stateful_min",
+      "depth": 1,
+      "signature_bytes": [
+        548,
+        132
+      ],
+      "leaf_script_bytes": 119,
+      "control_bytes": 33,
+      "witness_serialized_bytes": 839,
+      "base_bytes": 125,
+      "weight": 1341,
+      "vsize": 336,
+      "fee_sats_at_2_sat_vb": 672
+    },
+    {
+      "id": "hybrid_stateful_min",
+      "depth": 3,
+      "signature_bytes": [
+        548,
+        132
+      ],
+      "leaf_script_bytes": 119,
+      "control_bytes": 97,
+      "witness_serialized_bytes": 903,
+      "base_bytes": 125,
+      "weight": 1405,
+      "vsize": 352,
+      "fee_sats_at_2_sat_vb": 704
+    },
+    {
+      "id": "hybrid_stateful_min",
+      "depth": 8,
+      "signature_bytes": [
+        548,
+        132
+      ],
+      "leaf_script_bytes": 119,
+      "control_bytes": 257,
+      "witness_serialized_bytes": 1065,
+      "base_bytes": 125,
+      "weight": 1567,
+      "vsize": 392,
+      "fee_sats_at_2_sat_vb": 784
+    },
+    {
+      "id": "hybrid_stateless",
+      "depth": 1,
+      "signature_bytes": [
+        5777,
+        132
+      ],
+      "leaf_script_bytes": 119,
+      "control_bytes": 33,
+      "witness_serialized_bytes": 6068,
+      "base_bytes": 125,
+      "weight": 6570,
+      "vsize": 1643,
+      "fee_sats_at_2_sat_vb": 3286
+    },
+    {
+      "id": "hybrid_stateless",
+      "depth": 3,
+      "signature_bytes": [
+        5777,
+        132
+      ],
+      "leaf_script_bytes": 119,
+      "control_bytes": 97,
+      "witness_serialized_bytes": 6132,
+      "base_bytes": 125,
+      "weight": 6634,
+      "vsize": 1659,
+      "fee_sats_at_2_sat_vb": 3318
+    },
+    {
+      "id": "hybrid_stateless",
+      "depth": 8,
+      "signature_bytes": [
+        5777,
+        132
+      ],
+      "leaf_script_bytes": 119,
+      "control_bytes": 257,
+      "witness_serialized_bytes": 6294,
+      "base_bytes": 125,
+      "weight": 6796,
+      "vsize": 1699,
+      "fee_sats_at_2_sat_vb": 3398
+    }
+  ],
+  "policy_checks": 12,
+  "limits": "serialization shape only; no actual native script, signature, sighash, consensus validation, or matched security target; CPFP requires actual independent spendable output and policy testing"
+}

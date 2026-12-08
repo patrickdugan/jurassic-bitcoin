@@ -1,0 +1,310 @@
+{
+  "schema": "PQ-MIGRATE-01/v1",
+  "tests": "PASS",
+  "scope": "finite abstract lifecycle; fixed correct oracle outcome or matured timeout; no cryptographic implementation",
+  "arms": [
+    {
+      "id": "A_espresso_abstract",
+      "states": 642,
+      "transitions": 3533,
+      "unspent_after_disable": 209,
+      "unspent_before_disable": 209,
+      "unrecoverable_after_disable_by_party": [
+        26,
+        26
+      ],
+      "unrecoverable_before_disable_by_party": [
+        26,
+        26
+      ],
+      "shortest_counterexample_by_party": [
+        {
+          "state": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "trace": [
+            {
+              "event": "disable_ecc_leaf",
+              "actor": -1
+            },
+            {
+              "event": "restore_lost_state_and_cache",
+              "actor": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "trace": [
+            {
+              "event": "disable_ecc_leaf",
+              "actor": -1
+            },
+            {
+              "event": "restore_lost_state_and_cache",
+              "actor": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B_shrincs_preferred_stateful",
+      "states": 2304,
+      "transitions": 16136,
+      "unspent_after_disable": 712,
+      "unspent_before_disable": 712,
+      "unrecoverable_after_disable_by_party": [
+        0,
+        0
+      ],
+      "unrecoverable_before_disable_by_party": [
+        0,
+        0
+      ],
+      "shortest_counterexample_by_party": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "C_shrincs_stateless",
+      "states": 616,
+      "transitions": 2716,
+      "unspent_after_disable": 188,
+      "unspent_before_disable": 188,
+      "unrecoverable_after_disable_by_party": [
+        0,
+        0
+      ],
+      "unrecoverable_before_disable_by_party": [
+        0,
+        0
+      ],
+      "shortest_counterexample_by_party": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "D_p521_with_independent_shrincs",
+      "states": 57504,
+      "transitions": 429760,
+      "unspent_after_disable": 11152,
+      "unspent_before_disable": 18192,
+      "unrecoverable_after_disable_by_party": [
+        0,
+        0
+      ],
+      "unrecoverable_before_disable_by_party": [
+        0,
+        0
+      ],
+      "shortest_counterexample_by_party": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "control_ecc_only",
+      "states": 496,
+      "transitions": 1816,
+      "unspent_after_disable": 68,
+      "unspent_before_disable": 188,
+      "unrecoverable_after_disable_by_party": [
+        68,
+        68
+      ],
+      "unrecoverable_before_disable_by_party": [
+        0,
+        0
+      ],
+      "shortest_counterexample_by_party": [
+        {
+          "state": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trace": [
+            {
+              "event": "disable_ecc_leaf",
+              "actor": -1
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trace": [
+            {
+              "event": "disable_ecc_leaf",
+              "actor": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control_stateful_without_fallback",
+      "states": 642,
+      "transitions": 3533,
+      "unspent_after_disable": 209,
+      "unspent_before_disable": 209,
+      "unrecoverable_after_disable_by_party": [
+        26,
+        26
+      ],
+      "unrecoverable_before_disable_by_party": [
+        26,
+        26
+      ],
+      "shortest_counterexample_by_party": [
+        {
+          "state": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "trace": [
+            {
+              "event": "disable_ecc_leaf",
+              "actor": -1
+            },
+            {
+              "event": "restore_lost_state_and_cache",
+              "actor": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "trace": [
+            {
+              "event": "disable_ecc_leaf",
+              "actor": -1
+            },
+            {
+              "event": "restore_lost_state_and_cache",
+              "actor": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "template_checks": {
+    "accepted": 6,
+    "rejected": 48
+  },
+  "reservation": {
+    "safe": {
+      "states": 62,
+      "transitions": 161,
+      "violation": null
+    },
+    "unsafe": {
+      "states": 368,
+      "transitions": 1504,
+      "violation": {
+        "state": [
+          1,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        "trace": [
+          "reserve_client_0_message_0",
+          "complete_client_0",
+          "unsafe_restore_stale_counter",
+          "reserve_client_0_message_1",
+          "complete_client_0"
+        ]
+      }
+    }
+  },
+  "payload_only": {
+    "shrincs_stateful_bytes": 548,
+    "shrincs_stateless_bytes": 5777,
+    "p521_fixed_width_illustrative_bytes": 132,
+    "shrincs_stateful_witness_weight": 548,
+    "shrincs_stateless_witness_weight": 5777
+  },
+  "unmeasured": [
+    "real transaction weight",
+    "signing latency",
+    "verification cost",
+    "durable storage bytes",
+    "Core relay/consensus",
+    "Lean compilation"
+  ]
+}
