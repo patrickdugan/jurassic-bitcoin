@@ -102,7 +102,7 @@ def solve_p2wsh(lock, script, tx, amount: int, sequence: int, pr, pins, ecc, sc)
     return wit, {"tries": tries, "seconds": round(dt, 3), "arrangements": arr}
 
 
-def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
+def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode, *, holding_adapter=None) -> dict:
     sys.path.insert(0, str(upstream_dir))
     from qsb2 import ecc, legacy as ls, legacy_four as lf, model, p2wsh_pins as pins, predicate as pr, script as sc
     from qsb2.tx import Input, Tx, p2wsh_address, parse_tx, varint
@@ -131,10 +131,18 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
     # 2. Build intermediate standard-relayable P2WSH holding output U_safe_p2wsh
     #    at REAL (58, 59*7) lengths (n=64, k=6)
     # -------------------------------------------------------------------------
-    safe_lock = pins.PinLock.generate(REAL_P2WSH_LIMITS, 64, POOL_K)
-    safe_script = build_standard_pqsb_p2wsh_script(sc, safe_lock)
-    safe_spk = b"\x00\x20" + sha256(safe_script)
-    ck("hybrid_safe_p2wsh_std_budget", sc.count_ops(safe_script) <= 201 and len(safe_script) <= 3600)
+    if holding_adapter is None:
+        safe_lock = pins.PinLock.generate(REAL_P2WSH_LIMITS, 64, POOL_K)
+        safe_script = build_standard_pqsb_p2wsh_script(sc, safe_lock)
+        holding_pairs = [(safe_lock, safe_script)] * 2
+    else:
+        holding_pairs = [holding_adapter.make(), holding_adapter.make()]
+        safe_lock, safe_script = holding_pairs[0]
+    holding_spks = [b"\x00\x20" + sha256(script) for _, script in holding_pairs]
+    ck("hybrid_safe_p2wsh_std_budget",
+       all(sc.count_ops(script) <= 201 and len(script) <= 3600 for _, script in holding_pairs))
+    if holding_adapter is not None:
+        ck("holding_domains_distinct", len(set(holding_spks)) == 2)
 
     # -------------------------------------------------------------------------
     # 3. Build JB-PQVM-03 Design B canonical two-choice dispute graph:
@@ -160,8 +168,11 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
         choices.append(c)
 
     a, b = choices
-    all_p2wsh_coms = [v for c in choices for f in ("root", "release", "recovery") for v in c[f].coms] + list(safe_lock.coms)
-    ck("hybrid_seven_p2wsh_pools_pairwise_disjoint", len(set(all_p2wsh_coms)) == len(all_p2wsh_coms))
+    graph_coms = [v for c in choices for f in ("root", "release", "recovery") for v in c[f].coms]
+    holding_locks = [safe_lock] if holding_adapter is None else [lock for lock, _ in holding_pairs]
+    all_p2wsh_coms = graph_coms + [v for lock in holding_locks for v in lock.coms]
+    ck("hybrid_seven_p2wsh_pools_pairwise_disjoint" if holding_adapter is None else
+       "hybrid_eight_p2wsh_pools_pairwise_disjoint", len(set(all_p2wsh_coms)) == len(all_p2wsh_coms))
     ck("hybrid_lamport_domains_disjoint", len(set(list(a["pk"].values()) + list(b["pk"].values()))) == 8)
     ck("hybrid_distinct_successor_programs", a["spk"] != b["spk"])
 
@@ -191,12 +202,14 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
 
         dis_tx = Tx(2, 0)
         dis_tx.inputs.append(Input(assert_tx.txid(), 0, 0xFFFFFFFD))
-        dis_tx.outputs = [(SAFE_SATS, safe_spk), (P2A_SATS, P2A_SPK)]
+        dis_tx.outputs = [(SAFE_SATS, holding_spks[i]), (P2A_SATS, P2A_SPK)]
         dw, ds = solve_p2wsh(c["recovery"], c["script"], dis_tx, ASSERT_SATS, 0xFFFFFFFD, pr, pins, ecc, sc)
         c["dis_tx_tpl"] = dis_tx
         c["dis_wit"] = dw
         search_stats[c["label"]] = {"assert": rs, "take": ts, "disprove": ds}
 
+    if holding_adapter is not None:
+        holding_adapter.register(choices, holding_pairs, SAFE_SATS, graph_coms)
     ck("hybrid_distinct_assert_txids", a["assert"].txid() != b["assert"].txid())
     ck("hybrid_same_reserve_outpoint", a["assert"].inputs[0].outpoint() == b["assert"].inputs[0].outpoint())
 
@@ -287,13 +300,19 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
     sweep_tx = Tx(2, 0)
     sweep_tx.inputs.append(Input(disprove_a.txid(), 0, 0xFFFFFFFD))
     sweep_tx.outputs = [(VAULT_SATS, vault_spk)]
-    sw_wit, sw_stats = solve_p2wsh(safe_lock, safe_script, sweep_tx, SAFE_SATS, 0xFFFFFFFD, pr, pins, ecc, sc)
-    sweep_tx.inputs[0].witness = sw_wit + [safe_script]
+    if holding_adapter is None:
+        sw_wit, sw_stats = solve_p2wsh(safe_lock, safe_script, sweep_tx, SAFE_SATS, 0xFFFFFFFD, pr, pins, ecc, sc)
+        sweep_tx.inputs[0].witness = sw_wit + [safe_script]
+    else:
+        sw_stats = holding_adapter.sign(node, sweep_tx, safe_lock, safe_script,
+                                        disprove_a.txid(), VAULT_SATS, vault_spk)
     r_sweep = node.relay(sweep_tx)
     ck("stage2_sweep_to_legacy_vault_rejected_by_std_mempool",
        (not r_sweep["allowed"]) and ("scriptpubkey" in r_sweep.get("reject-reason", "")))
     b_sweep = node.mine(sweep_tx)
     ck("stage2_sweep_to_legacy_vault_accepted_by_consensus", bool(b_sweep))
+    if holding_adapter is not None:
+        holding_adapter.confirmed(sweep_tx)
 
     # Now spend terminal U_vault_legacy via miner-direct VaultSpendTx!
     vault_outputs = [(FINAL_SATS, final_vault_dest_spk)]
@@ -331,6 +350,8 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
     #    prove exposed A openings & mixed openings CANNOT frame confirmed B!
     # -------------------------------------------------------------------------
     node.invalidate(b_aa)
+    if holding_adapter is not None:
+        holding_adapter.reorg()
     ck("stage3_reorg_restores_u_reserve", node.call("gettxout", ft_res, fi_res, False) is not None)
     # Note: Core 31.1 resurrects orphaned assert_A into mempool on invalidateblock, so
     # testmempoolaccept(assert_B) sees txn-mempool-conflict at equal fee; assert_B was
@@ -366,7 +387,8 @@ def run_hybrid_dispute_suite(upstream_dir: Path, node: CoreNode) -> dict:
         "parameters": {
             "non_terminal_p2wsh_limits": list(REAL_P2WSH_LIMITS),
             "non_terminal_p2wsh_forgery_bits": round(-math.log2(a["recovery"].forgery_bound()), 2),
-            "non_terminal_pools_count": 7,
+            **({"holding_profile": holding_adapter.profile} if holding_adapter is not None else {}),
+            "non_terminal_pools_count": 7 if holding_adapter is None else 8,
             "delta_blocks": DELTA,
             "terminal_vault_fixture_label": "REDUCED_D_FOR_CPU_CI (D=(59,59,59,59), exact level-124 9,987 B / 199-op geometry)",
             "terminal_vault_real_level124_classical_bits": 124.0,

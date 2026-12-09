@@ -1,0 +1,30 @@
+name: EspressoVM-03 resource frontier
+on:
+  push:
+    branches: ['research/espressovm-01-20261209']
+    paths:
+      - 'research/espressovm-03/**'
+      - '.github/workflows/espressovm-03.yml'
+  pull_request:
+    paths:
+      - 'research/espressovm-03/**'
+      - '.github/workflows/espressovm-03.yml'
+permissions:
+  contents: read
+jobs:
+  resource-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check resource accounting and replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/espressovm-01/budget.py)" = 053695b98277b196d59eee7168d6b57821d89298
+          test "$(git hash-object research/jb-pqvm-04/hybrid_option_b_dispute.py)" = 871b27ea94263ba7e5b2a7320d7df5e704d6da2a
+          test "$(git hash-object research/jb-pqvm-02/dispute_graph.py)" = 725e529720d477be27eae68892181dc0a85712af
+          python3 research/espressovm-03/frontier.py --test
+          python3 research/espressovm-03/frontier.py > "$RUNNER_TEMP/frontier.json"
+          cmp "$RUNNER_TEMP/frontier.json" research/espressovm-03/receipt.json

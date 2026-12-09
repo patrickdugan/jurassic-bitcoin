@@ -1,0 +1,40 @@
+name: EspressoVM-04 disclosure qualification
+on:
+  push:
+    branches: ['research/espressovm-01-20261209']
+    paths:
+      - 'research/espressovm-04/**'
+      - '.github/workflows/espressovm-04.yml'
+  pull_request:
+    paths:
+      - 'research/espressovm-04/**'
+      - '.github/workflows/espressovm-04.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay finite model
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/espressovm-03/receipt.json)" = ab47c6013b9f3461c214ce322ef0423d34c06603
+          node research/espressovm-04/qualification.mjs > "$RUNNER_TEMP/qualification.json"
+          cmp "$RUNNER_TEMP/qualification.json" research/espressovm-04/receipt.json
+      - name: Install pinned Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/espressovm-04/Disclosure.lean | tee "$RUNNER_TEMP/disclosure.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/disclosure.log"; then exit 1; fi

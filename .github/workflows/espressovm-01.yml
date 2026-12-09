@@ -1,0 +1,55 @@
+name: EspressoVM-01 research preflight
+on:
+  push:
+    branches: ['research/espressovm-01-20261209']
+    paths:
+      - 'research/espressovm-01/**'
+      - '.github/workflows/espressovm-01.yml'
+  pull_request:
+    paths:
+      - 'research/espressovm-01/**'
+      - '.github/workflows/espressovm-01.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: EspressoSystems/PQSB
+          ref: 3580b122962cca4089b92ae11cbd0ab1791682c5
+          path: .deps/pqsb-espressovm
+          persist-credentials: false
+      - name: Replay independent model
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/espressovm"
+          python3 research/espressovm-01/budget.py --test
+          python3 research/espressovm-01/budget.py > "$RUNNER_TEMP/espressovm/budget.json"
+          cmp "$RUNNER_TEMP/espressovm/budget.json" research/espressovm-01/receipt.json
+          python3 research/espressovm-01/verify_upstream.py .deps/pqsb-espressovm > "$RUNNER_TEMP/espressovm/builders.json"
+      - name: Fetch checksum-pinned Bitcoin Core 31.1
+        run: |
+          set -euo pipefail
+          archive=bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          curl --fail --location --retry 3 "https://bitcoincore.org/bin/bitcoin-core-31.1/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" bitcoin-31.1/bin/bitcoind
+          sha256sum "$RUNNER_TEMP/bitcoin-31.1/bin/bitcoind" > "$RUNNER_TEMP/espressovm/core.sha256"
+          echo "BITCOIN_BIN=$RUNNER_TEMP/bitcoin-31.1/bin" >> "$GITHUB_ENV"
+      - name: Isolated L64 honest-only smoke test
+        run: |
+          set -euo pipefail
+          timeout 240s python3 research/espressovm-01/regtest_smoke.py .deps/pqsb-espressovm > "$RUNNER_TEMP/espressovm/regtest.json"
+          cat "$RUNNER_TEMP/espressovm/regtest.json"
+      - name: Retain sanitized receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: espressovm-01-receipts
+          path: ${{ runner.temp }}/espressovm/

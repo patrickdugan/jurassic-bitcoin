@@ -1,0 +1,91 @@
+name: EspressoVM-07 provenance and Core boundaries
+on:
+  push:
+    branches: ['research/espressovm-01-20261209']
+    paths:
+      - 'research/espressovm-07/**'
+      - '.github/workflows/espressovm-07.yml'
+  pull_request:
+    paths:
+      - 'research/espressovm-07/**'
+      - '.github/workflows/espressovm-07.yml'
+permissions:
+  contents: read
+jobs:
+  certificate-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: EspressoSystems/PQSB
+          ref: 3580b122962cca4089b92ae11cbd0ab1791682c5
+          path: .deps/pqsb-espressovm
+          persist-credentials: false
+      - name: Replay static bytecode certificate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/espressovm07"
+          sha256sum -c research/espressovm-07/MANIFEST.sha256
+          python3 research/espressovm-07/certificate.py .deps/pqsb-espressovm --check research/espressovm-07/receipt.json > "$RUNNER_TEMP/espressovm07/certificate.json"
+      - name: Install pinned Lean 4.19.0 archive
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check conservation lemmas and axiom inventory
+        run: |
+          set -euo pipefail
+          lean --version | tee "$RUNNER_TEMP/espressovm07/lean-version.txt"
+          lean research/espressovm-07/Conservation.lean | tee "$RUNNER_TEMP/espressovm07/lean.log"
+          python3 - "$RUNNER_TEMP/espressovm07/lean.log" <<'PY'
+          import sys
+          from pathlib import Path
+          log = Path(sys.argv[1]).read_text()
+          targets = [line for line in log.splitlines() if line.startswith("'EspressoVM07.")]
+          assert len(targets) == 8, targets
+          assert 'sorryAx' not in log
+          for line in targets:
+              assert line.endswith('depends on axioms: [propext, Quot.sound]') or line.endswith('does not depend on any axioms'), line
+          PY
+      - name: Retain certificate and Lean evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: espressovm07-certificate-and-lean
+          path: ${{ runner.temp }}/espressovm07/
+  core-boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: EspressoSystems/PQSB
+          ref: 3580b122962cca4089b92ae11cbd0ab1791682c5
+          path: .deps/pqsb-espressovm
+          persist-credentials: false
+      - name: Install pinned Core 31.1 archive
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz -o "$RUNNER_TEMP/core.tar.gz"
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  $RUNNER_TEMP/core.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/core.tar.gz" -C "$RUNNER_TEMP"
+      - name: Replay isolated native semantic probes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/espressovm07"
+          BITCOIN_BIN="$RUNNER_TEMP/bitcoin-31.1/bin" python3 research/espressovm-07/core_probe.py .deps/pqsb-espressovm --check research/espressovm-07/native-receipt.json > "$RUNNER_TEMP/espressovm07/native.json"
+      - name: Retain native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: espressovm07-core-boundaries
+          path: ${{ runner.temp }}/espressovm07/
