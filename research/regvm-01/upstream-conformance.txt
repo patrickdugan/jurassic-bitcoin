@@ -1,0 +1,23 @@
+make: Entering directory 'REGSCRIPT_DIR/interpreter'
+mkdir -p "build"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c verify.c -o "build/verify.o"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c workspace.c -o "build/workspace.o"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c memory.c -o "build/memory.o"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c values.c -o "build/values.o"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c policy.c -o "build/policy.o"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c hash.c -o "build/hash.o"
+cc -O2  -shared -o "build/libregister.so" build/verify.o build/workspace.o build/memory.o build/values.o build/policy.o build/hash.o
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -fPIC -c hash_cells.c -o "build/hash_cells.o"
+rm -f "build/libregister_script.a.tmp"
+ar rcs "build/libregister_script.a.tmp" build/verify.o build/workspace.o build/memory.o build/values.o build/policy.o build/hash.o
+mv -f "build/libregister_script.a.tmp" "build/libregister_script.a"
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic  workspace_test.c "build/hash_cells.o" "build/libregister_script.a" -o "build/workspace_test"
+"build/workspace_test"
+python3 -B conformance.py "build/libregister.so"
+.......................................................................................................................................................................................................................................s....s.................................
+----------------------------------------------------------------------
+Ran 270 tests in 110.614s
+
+OK (skipped=2)
+C/reference executions: 688 accepted, 317 rejected.
+make: Leaving directory 'REGSCRIPT_DIR/interpreter'

@@ -1,0 +1,55 @@
+{
+  "bitcoin_core_execution": "not applicable to the unactivated candidate leaf; not executed",
+  "c_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "make -C REGSCRIPT_DIR/interpreter check",
+    "python3 -B research/regvm-01/test_strict_host.py REGSCRIPT_DIR",
+    "python3 -B research/regvm-01/replay.py REGSCRIPT_DIR --check",
+    "lean research/regvm-01/Binding.lean"
+  ],
+  "date": "2026-12-09",
+  "independent_host": {
+    "digest_matches": 240,
+    "paired_single_missing_output_rejections": 12,
+    "status": "PASS",
+    "test_methods": 10
+  },
+  "lean": {
+    "axiom_inventory": {
+      "none": 6,
+      "propext": 3,
+      "propext_and_Quot.sound": 1
+    },
+    "status": "PASS",
+    "target_declarations": 10,
+    "version": "4.19.0"
+  },
+  "node": "v24.22.3",
+  "python": "3.12.16",
+  "schema": "regvm-01-local-validation-v1",
+  "settlement_replay": {
+    "callback_failures_rejected": 3,
+    "categories": {
+      "recipient_hashlock": 2,
+      "unsafe_program_positive_control": 2,
+      "valid_settlement": 12,
+      "vm_rejection": 42
+    },
+    "host_sighash_comparisons": 808,
+    "status": "PASS",
+    "unexpected_results": 0,
+    "vm_accepts": 16,
+    "vm_cases": 58,
+    "vm_rejects": 42
+  },
+  "upstream_commit": "ed47cbc31d41388149563d86713e9a997f738e2d",
+  "upstream_conformance": {
+    "native_reference_accepts": 688,
+    "native_reference_rejects": 317,
+    "skip_reason": "Optional WCT tree builder unavailable",
+    "skipped": 2,
+    "status": "PASS",
+    "tests": 270
+  },
+  "upstream_universal_lean_build": "not executed in this tranche"
+}

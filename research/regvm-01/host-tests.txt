@@ -1,0 +1,15 @@
+test_all_sighash_modes_match_independent_reference (__main__.CanonicalHostTests.test_all_sighash_modes_match_independent_reference) ... ok
+test_annex_cannot_be_overridden (__main__.CanonicalHostTests.test_annex_cannot_be_overridden) ... ok
+test_authentication_at_path_depth_boundaries (__main__.CanonicalHostTests.test_authentication_at_path_depth_boundaries) ... ok
+test_compact_size_threshold_roundtrips (__main__.CanonicalHostTests.test_compact_size_threshold_roundtrips) ... ok
+test_duplicate_outpoints_and_money_ranges_rejected (__main__.CanonicalHostTests.test_duplicate_outpoints_and_money_ranges_rejected) ... ok
+test_every_truncated_prefix_and_trailing_bytes_rejected (__main__.CanonicalHostTests.test_every_truncated_prefix_and_trailing_bytes_rejected) ... ok
+test_input_index_and_p2mr_context_enforced (__main__.CanonicalHostTests.test_input_index_and_p2mr_context_enforced) ... ok
+test_nonminimal_counts_and_lengths_rejected (__main__.CanonicalHostTests.test_nonminimal_counts_and_lengths_rejected) ... ok
+test_oversized_and_advertised_huge_vectors_rejected (__main__.CanonicalHostTests.test_oversized_and_advertised_huge_vectors_rejected) ... ok
+test_sighash_field_scope_controls (__main__.CanonicalHostTests.test_sighash_field_scope_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.023s
+
+OK

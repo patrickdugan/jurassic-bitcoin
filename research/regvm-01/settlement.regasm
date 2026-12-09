@@ -1,0 +1,46 @@
+# REGVM-01: one reserve input, one payout, two oracle outcomes.
+# Read the real input opening: outpoint, amount, length-prefixed P2MR,
+# and the executing TapLeaf hash. Digest equality authenticates these bytes.
+READ r0 36
+READ r1 8
+READ r2 35
+READ r4 32
+# Accept selector 00 or 01 exactly. IF consumes the canonical EQUAL result.
+READ r9 1
+EQUAL r10 r9 b0
+EQUAL r11 r9 b1
+BOOLOR r12 r10 r11
+VERIFY r12
+READ r9 32
+HASH r9 32 r9
+IF r11
+  CONST r8 0x8d84e3915011957b7137213e52a0e56fc528cce6cc044dce564d8019e1ace850
+  CONST r10 0x171fd9e303ea77d8844ff84153a19d63004badbc5fb8df395eb133d3630154cc
+ELSE
+  CONST r8 0x6bec77ef7993586fe19f968cc52b936fb9c5c390834944d9ea3296e2427c3ebb
+  CONST r10 0xba9fdf4e00ca831f80697e8da36521b295bf6b4a9bbd84badde1315d3439e006
+END
+VERIFY_EQUAL r9 r10
+# Compute a positive payout from the authenticated funding value.
+CONST r7 0xe803
+LT r6 r7 r1
+VERIFY r6
+SUB r6 r1 r7
+JOIN r6 r6 z8
+SLICE r6 bytes r6 0 8 8
+# Output serialization: LE64(value) || 22 || OP_2 || PUSH32 || recipient root.
+CONST r9 0x225220
+HASH r5 32 r6 r9 r8
+# Reconstruct DEFAULT: v2, locktime0, one input at index0, no annex,
+# fixed sequence, key_version0, site ffffffff. All outputs are covered.
+HASH r0 32 r0
+HASH r1 32 r1
+HASH r2 32 r2
+CONST r3 0xfdffffff
+HASH r3 32 r3
+CONST r11 0xf40a48df4b2a70c8b4924bf2654661ed3d95fd66a313eb87237597c628e4a031
+CONST r12 0x00000200000000000000
+CONST r13 0xffffffff
+HASH r13 32 r11 r11 r12 r0 r1 r2 r3 r5 b2 z4 r4 b0 r13
+SIGHASH r14 DEFAULT
+VERIFY_EQUAL r14 r13

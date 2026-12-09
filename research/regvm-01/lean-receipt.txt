@@ -1,0 +1,10 @@
+'RegVM01.accepted_messages_equal' does not depend on any axioms
+'RegVM01.accepted_outputs_equal' does not depend on any axioms
+'RegVM01.accepted_amounts_equal' does not depend on any axioms
+'RegVM01.output_change_yields_hash_collision' does not depend on any axioms
+'RegVM01.accepted_single_input' depends on axioms: [propext]
+'RegVM01.decoded_selector_exact' depends on axioms: [propext]
+'RegVM01.accepted_settlement' depends on axioms: [propext, Quot.sound]
+'RegVM01.changed_outputs_rejected' does not depend on any axioms
+'RegVM01.multiple_inputs_rejected' depends on axioms: [propext]
+'RegVM01.same_opening_cannot_select_distinct_commitments' does not depend on any axioms

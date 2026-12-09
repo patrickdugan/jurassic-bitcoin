@@ -1,0 +1,91 @@
+name: REGVM-01 keyless settlement
+
+on:
+  push:
+    branches: ['research/regvm-01-20261209']
+    paths:
+      - 'research/regvm-01/**'
+      - '.github/workflows/regvm-01.yml'
+  pull_request:
+    paths:
+      - 'research/regvm-01/**'
+      - '.github/workflows/regvm-01.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JeremyRubin/regscript
+          ref: ed47cbc31d41388149563d86713e9a997f738e2d
+          path: .deps/regscript
+          persist-credentials: false
+      - name: Verify source and reproducibility bundle
+        run: |
+          set -euo pipefail
+          python3 -B research/regvm-01/package.py --check
+      - name: Replay upstream C conformance
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/regvm01"
+          python3 --version > "$RUNNER_TEMP/regvm01/python-version.txt"
+          node --version > "$RUNNER_TEMP/regvm01/node-version.txt"
+          cc --version > "$RUNNER_TEMP/regvm01/compiler-version.txt"
+          make -C .deps/regscript/interpreter check 2>&1 | tee "$RUNNER_TEMP/regvm01/upstream-conformance.log"
+      - name: Check transaction host and settlement receipts
+        run: |
+          set -euo pipefail
+          python3 -B research/regvm-01/test_strict_host.py .deps/regscript 2>&1 | tee "$RUNNER_TEMP/regvm01/host-tests.log"
+          python3 -B research/regvm-01/replay.py .deps/regscript --check | tee "$RUNNER_TEMP/regvm01/replay.json"
+      - name: Retain native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regvm01-native-replay
+          path: ${{ runner.temp }}/regvm01/
+
+  lean-binding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check digest-binding lemmas
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/regvm01"
+          python3 -B research/regvm-01/package.py --check
+          lean --version | tee "$RUNNER_TEMP/regvm01/lean-version.txt"
+          lean research/regvm-01/Binding.lean | tee "$RUNNER_TEMP/regvm01/lean.log"
+          python3 - "$RUNNER_TEMP/regvm01/lean.log" <<'PY'
+          import sys
+          from pathlib import Path
+          lines = Path(sys.argv[1]).read_text().splitlines()
+          targets = [line for line in lines if line.startswith("'RegVM01.")]
+          assert len(targets) == 10, targets
+          endings = ('does not depend on any axioms', 'depends on axioms: [propext]',
+                     'depends on axioms: [propext, Quot.sound]')
+          assert all(line.endswith(endings) for line in targets), targets
+          PY
+      - name: Retain Lean evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regvm01-lean-binding
+          path: ${{ runner.temp }}/regvm01/
