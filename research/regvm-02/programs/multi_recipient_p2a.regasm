@@ -1,0 +1,57 @@
+# REGVM-02 Program 1: Dynamic multi-recipient variable payout + bounded fee
+READ r0 36
+READ r1 8
+READ r2 35
+READ r4 32
+# Read dynamic transition opening: leaf_index (1B), destA (32B), destB (32B), amtA (8B), amtB (8B)
+READ r3 1
+READ r7 32
+READ r11 32
+READ r6 8
+READ r8 8
+# Authenticate transition leaf in committed policy Merkle tree via native PATH
+HASH r12 32 r7 r11 r6 r8
+CONST r13 0x524547564d30322f5452414e532f
+PATH r12 r13 r3 node:4 1:32 r12
+CONST r13 0xa907786e2734d12df2c7f667e18d9f06d64289ca427ad60968030f616636c31e
+VERIFY_EQUAL r12 r13
+# Enforce positive payouts: 0 < amtA, 0 < amtB
+LT r10 z0 r6
+VERIFY r10
+LT r10 z0 r8
+VERIFY r10
+# Enforce exact conservation & bounded fee: MIN_FEE <= input - (amtA + amtB + anchor) <= MAX_FEE
+ADD r12 r6 r8
+CONST r13 0x4a01
+ADD r12 r12 r13
+LT r10 r12 r1
+VERIFY r10
+SUB r13 r1 r12
+CONST r10 0xf301
+
+LT r10 r10 r13
+VERIFY r10
+CONST r10 0x1127
+
+LT r10 r13 r10
+VERIFY r10
+# Canonical LE64 amounts already read in r6 (8B) and r8 (8B); re-encode from validated ScriptNum
+JOIN r6 r6 z8
+SLICE r6 bytes r6 0 8 8
+JOIN r8 r8 z8
+SLICE r8 bytes r8 0 8 8
+
+CONST r9 0x225220
+CONST r10 0x4a010000000000000451024e73
+HASH r5 32 r6 r9 r7 r8 r9 r11 r10
+HASH r0 32 r0
+HASH r1 32 r1
+HASH r2 32 r2
+CONST r3 0xfdffffff
+HASH r3 32 r3
+CONST r11 0xf40a48df4b2a70c8b4924bf2654661ed3d95fd66a313eb87237597c628e4a031
+CONST r12 0x00000200000000000000
+CONST r13 0xffffffff
+HASH r13 32 r11 r11 r12 r0 r1 r2 r3 r5 b2 z4 r4 b0 r13
+SIGHASH r14 DEFAULT
+VERIFY_EQUAL r14 r13

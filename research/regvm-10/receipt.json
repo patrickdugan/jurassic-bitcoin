@@ -1,0 +1,225 @@
+{
+  "application_capability_matrix": [
+    {
+      "application": "PQ Cold Custody (Stateless SLH-DSA / SHRINCS)",
+      "key_gain": "Eliminates ECC key-path & HASH160 80b cap; 199 B programmable verifier",
+      "minimal_tier": "T5 (or T1 + dedicated PQ sig opcode)",
+      "t0_stock": "UNVERIFIED PQSB (1,061\u20131,180 vB, 1-time, <=80b HASH160)",
+      "t2_minimal": "Not compact without loops/CHAIN/PATH",
+      "t5_regscript": "2,117 vB (SLH-DSA stateless) / 326 vB (SHRINCS stateful) / 240 vB (WOTS 1-time)"
+    },
+    {
+      "application": "Generalized Keyless Vaults & Covenants (REGVM-01/02)",
+      "key_gain": "Zero ECC keys, zero presigned tx graphs, dynamic multi-recipient & rollover",
+      "minimal_tier": "T2 (P2MR + SIGHASH/TXHASH + OP_CAT + SHA256); T3 saves ~55% witness",
+      "t0_stock": "IMPOSSIBLE keylessly (JB-KLVM-02 OutputBlind / SSI)",
+      "t2_minimal": "219\u2013453 vB via SIGHASH DEFAULT reconstruction (371 vB recursive rollover)",
+      "t5_regscript": "Same 219\u2013453 vB natively today + PATH Merkle transition tables + bounded fees"
+    },
+    {
+      "application": "Keyless BitVM Optimistic Dispute Bridge (REGVM-05)",
+      "key_gain": "12.1x smaller than EspressoVM; permissionless & front-run-proof disprove",
+      "minimal_tier": "T2 for covenant hops + T5 (MUL + PATH) for compact native fraud proofs",
+      "t0_stock": "BitVM3 ECC (494 vB, CRQC-broken) or EspressoVM (4,287 vB, UNVERIFIED, linearizable server)",
+      "t2_minimal": "Covenant hops keyless, but fraud disprove needs large tapscript or BitVM3 garbled leaf",
+      "t5_regscript": "354 vB happy / 896 vB full 4-hop native-MUL dispute (ZERO setup keys, front-run-proof!)"
+    },
+    {
+      "application": "Native PQ ZK Proof Verification (WHIR/FRI/Ligerito, REGVM-04)",
+      "key_gain": ">1,800x smaller than Tapscript WHIR; zero garbled circuits, zero challenge period",
+      "minimal_tier": "T5 (RegScript MUL + REPEAT + PATH + SHA-256) \u2014 requires SHA-256 PCS (NOT Poseidon2!)",
+      "t0_stock": "Direct Tapscript WHIR = 735 MB / 3.215M vB; BitVM3 = 49.7M\u201320.19B garbled gates (0.76\u2013320 GB)",
+      "t2_minimal": "Infeasible without loops + 64x64 MUL",
+      "t5_regscript": "504 vB (20-rd Sumcheck), 1,761 vB (WHIR), 2,498 vB (Ligerito), 3,013 vB (FRI Q=32) \u2014 0 B annex!"
+    },
+    {
+      "application": "SatsHedgeZero PQ-DLCs & Portfolio Settlement (REGVM-06)",
+      "key_gain": "Eliminates 1.91M CETs per 100 contracts; unlocks trustless PQ refund & on-chain equivocation slash",
+      "minimal_tier": "T2+T5 (direct arithmetic zero-CET needs MUL; threshold quorum + equivocation slash uses PATH)",
+      "t0_stock": "ECC DLC: 19,105 CETs/contract (124 MB/100); PQ-DLC-02: 1,492 vB, trusted custody, no refund",
+      "t2_minimal": "CTV still needs 1,022+ pre-committed templates per contract",
+      "t5_regscript": "329 vB (direct zero-CET) / 462 vB (2-of-3 threshold) / 135.3 vB/contract batched + 286 vB equivocation slash"
+    },
+    {
+      "application": "Lightninger PQ Payment Channels & 1,024-Input Batching (REGVM-07)",
+      "key_gain": "Makes 1,024-input stateless PQ clearing & emergency migration fit in 1 standard tx!",
+      "minimal_tier": "T4 + T5 (Scoped Delegation mandatory for >64-input stateless PQ batching!)",
+      "t0_stock": "ECC channels broken under CRQC; 1,024 SLH-DSA inputs without delegation = 8.59M WU (>2.1x block limit!)",
+      "t2_minimal": "Symmetric state updates work, but unamortized PQ signatures hit block weight wall",
+      "t5_regscript": "319 vB symmetric update (O(1) watchtower), 52.34 vB/in at N=1,024 inputs (40.05x savings!)"
+    },
+    {
+      "application": "TradeLayer Atomic Spot DEX & State-Root Rollover (REGVM-08)",
+      "key_gain": "100% consensus-enforced dual-asset conservation & zero-residual solvency",
+      "minimal_tier": "T5 (MUL needed for exact cross-product `buy_offer*sell_offer >= sell_want*buy_want`)",
+      "t0_stock": "Off-chain indexer / unverified OP_RETURN checkpoints only",
+      "t2_minimal": "Cannot verify exact integer cross-product or ceiling maker price on chain without MUL",
+      "t5_regscript": "292 vB atomic spot exchange + 305 vB recursive state-root rollover + 271 B solvency fraud leaf"
+    }
+  ],
+  "consensus_tiers": [
+    {
+      "activation_status": "DEPLOYED_MAINNET",
+      "blocking_obstructions": [
+        "JB-KLVM-02 OutputBlind & SSI obstructions block keyless covenants",
+        "Zero P2TR quantum safety (key-path DLP bypass)",
+        "No trustless PQ-DLC refund or permissionless front-run-proof disprove"
+      ],
+      "dos_ceiling": "BIP 141/342: 4M WU/block, 201 ops/P2WSH, 3,600 B std witnessScript, <80k sigops",
+      "key_capabilities": [
+        "ECC Taproot/SegWit custody (broken under CRQC)",
+        "One-time Espresso PQSB (<=80b HASH160 Grover cap, 201/201 ops wall)",
+        "ECC-presigned BitVM2/BitVM3 & Adaptor DLCs (19,105 CETs)"
+      ],
+      "name": "Stock Bitcoin Core 31.1 (P2WSH + Espresso PQSB + BitVM2/3)",
+      "new_consensus_loc_est": 0,
+      "tier": "T0_Stock_Consensus"
+    },
+    {
+      "activation_status": "DRAFT_PROPOSAL_UNACTIVATED",
+      "blocking_obstructions": [
+        "Still lacks PQ signature primitives (only secp256k1 CHECKSIG + hashlocks)",
+        "Still lacks transaction digest access (no keyless covenants)"
+      ],
+      "dos_ceiling": "Same as Tapscript (4M WU/block, max 128 Merkle siblings)",
+      "key_capabilities": [
+        "Eliminates Taproot internal key-path quantum exposure",
+        "Compact 1-byte depth-0 control block (0xe9) & witness-segregated Merkle trees"
+      ],
+      "name": "BIP 360 P2MR (+ PR 2388 depth-0 execution)",
+      "new_consensus_loc_est": 250,
+      "tier": "T1_P2MR_Alone"
+    },
+    {
+      "activation_status": "DRAFT_PROPOSAL_UNACTIVATED",
+      "blocking_obstructions": [
+        "No loops or native MUL/CHAIN/PATH -> SLH-DSA / SHRINCS / native ZK verifiers blow script size",
+        "Vault trigger + withdraw heavier (~1,104 B witness vs 502 B w/ TXGET)",
+        "No cross-input PQ signature amortization (1,024 SLH-DSA inputs exceed 4M WU block!)"
+      ],
+      "dos_ceiling": "Inherits Tapscript/varops hashing & stack bounds (needs OP_CAT 520B bound)",
+      "key_capabilities": [
+        "Breaks JB-KLVM-02 OutputBlind & JB-PQVM-04 digestUniform: unlocks keyless covenants!",
+        "Supports REGVM-01/02 single/multi-recipient & recursive state-leaf rollover",
+        "Supports REGVM-05 Keyless BitVM state transitions & REGVM-06 trustless refund"
+      ],
+      "name": "P2MR + Direct Tx-Digest Access (SIGHASH/TXHASH + OP_CAT/SHA256, or CTV+CSFS)",
+      "new_consensus_loc_est": 450,
+      "tier": "T2_P2MR_Plus_Digest"
+    },
+    {
+      "activation_status": "DRAFT_PROPOSAL_UNACTIVATED",
+      "blocking_obstructions": [
+        "Still cannot express compact stateless PQ signatures (SLH-DSA/SHRINCS) without loops/CHAIN/PATH",
+        "Still cannot run native M31/KoalaBear Sumcheck/FRI/WHIR without MUL + REPEAT"
+      ],
+      "dos_ceiling": "Per-level TapBranch work pricing required (BIP 345 flat 60-sigop gap noted)",
+      "key_capabilities": [
+        "Cuts vault trigger+withdraw witness from 1,104 B -> 502 B (55% savings)",
+        "Eliminates 111 B input-opening witness boilerplate on every covenant spend",
+        "Clean multi-input conservation without manual sha_prevouts/sha_amounts reconstruction"
+      ],
+      "name": "T2 + Direct Field & Tree Introspection (TXGET, GETP2MRPATH, TAPBRANCH / OP_VAULT / CCV)",
+      "new_consensus_loc_est": 800,
+      "tier": "T3_P2MR_Plus_Introspection"
+    },
+    {
+      "activation_status": "DRAFT_PROPOSAL_UNACTIVATED",
+      "blocking_obstructions": [
+        "Requires a PQ signature leaf (or full RegScript) on input 0 to originate PQ authorization"
+      ],
+      "dos_ceiling": "O((N + M + D) log(D + 2)) backward scan; 37 B (depth 1) or 69 B (depth 2 blinded) per delegate",
+      "key_capabilities": [
+        "40.05x SLH-DSA witness amortization at N=1,024 inputs (52.34 vB/in vs 2,096.6 vB/in!)",
+        "40x faster emergency PQ migration (53 blocks vs 2,117 blocks per 1M UTXOs!)",
+        "Unlocks 100-contract SatsHedgeZero portfolio batching at 135.3 vB/contract"
+      ],
+      "name": "T2/T3 + Scoped Authorization Delegation (V_DELEGATION)",
+      "new_consensus_loc_est": 900,
+      "tier": "T4_P2MR_Plus_Delegation"
+    },
+    {
+      "activation_status": "DRAFT_PROPOSAL_UNACTIVATED",
+      "blocking_obstructions": [
+        "Poseidon2-based ZK verifiers remain INFEASIBLE (3,925x worse than SHA-256 -> >14M work)",
+        "REPEAT body length capped at 255 bytes (forces compact witness-quotient idioms or unrolling)",
+        "Full C-level MUL / explicit-curve timing calibration & Bitcoin Core full-block benchmark remain open"
+      ],
+      "dos_ceiling": "13,632,876 work units/block (571 + W per input); 531.9 KB max VM workspace (37.7 KB hash-backed); max 4 nested REPEAT (<=255 B body), max 32 IF",
+      "key_capabilities": [
+        "199 B stateless NIST FIPS 205 SLH-DSA-128s, 224 B SHRINCS, 93 B WOTS-26, 144 B Hybrid AND(ECC, WOTS)",
+        "Native M31/KoalaBear/Goldilocks MUL + SHA-256 PATH -> Sumcheck (504 vB), FRI (3,013 vB), WHIR (1,761 vB), Ligerito (2,498 vB) directly in 1 Bitcoin tx!",
+        "Keyless BitVM (354 vB happy / 896 vB full native-MUL dispute, ZERO setup keys)",
+        "SatsHedgeZero zero-CET PQ-DLC (329\u2013462 vB) + on-chain PQ oracle equivocation slash (286 vB)",
+        "Lightninger O(1)-watchtower symmetric PQ channels (319 vB) + 1,024-input delegated batching (52.34 vB/in)",
+        "TradeLayer atomic DEX (292 vB) + recursive state-root rollover (305 vB)"
+      ],
+      "name": "Full P2MR + RegScript (0xe8) + Scoped Delegation (0xea)",
+      "new_consensus_loc_est": 1332,
+      "tier": "T5_Full_P2MR_RegScript_Delegation"
+    }
+  ],
+  "implementation_complexity": {
+    "block_max_work_units": 13632876,
+    "delegation_reference_py_loc": 65,
+    "regscript_c11_files_loc": {
+      "interpreter/hash.c": 202,
+      "interpreter/memory.c": 193,
+      "interpreter/policy.c": 211,
+      "interpreter/register_script.h": 82,
+      "interpreter/values.c": 164,
+      "interpreter/verify.c": 337,
+      "interpreter/workspace.c": 78
+    },
+    "regscript_c11_total_loc": 1267,
+    "repeat_body_max_bytes_empirical": 255,
+    "vm_max_workspace_bytes_hashbacked": 37656,
+    "vm_max_workspace_bytes_inmem": 531880
+  },
+  "schema": "regvm-10-receipt-v1",
+  "suite_totals_snapshot": {
+    "regvm01_cases": 58,
+    "regvm02_cases": 27,
+    "regvm03_schemes": 13,
+    "regvm04_kernels": 28,
+    "regvm05_cases": 10,
+    "regvm06_cases": 11,
+    "regvm07_cases": 8,
+    "regvm07_delegation_sizes": 9,
+    "regvm08_cases": 14,
+    "regvm09_live_cases": 4,
+    "regvm09_matrix_cells": 70
+  },
+  "upstream_technical_contributions": [
+    {
+      "activation_assumption": "Draft BIP; unactivated.",
+      "priority": 1,
+      "summary": "Prerequisite foundation eliminating Taproot internal key-path quantum exposure.",
+      "target": "BIP 360 + PR 2388 (P2MR + Depth-0 Execution)"
+    },
+    {
+      "activation_assumption": "Draft proposal; pre-freeze technical feedback only.",
+      "priority": 2,
+      "summary": "REGVM-04 empirical finding: 1-byte REPEAT body length (max 255 B) is tight for Sumcheck/FRI inner loops (295 B naive -> 195 B after JOIN b0 optimization). Recommend benchmarking native C MUL (2 units) and evaluating CompactSize REPEAT body length before leaf 0xe8 freeze.",
+      "target": "RegScript (0xe8) \u2014 Core ISA Calibration & 2-Byte REPEAT Body Length Study"
+    },
+    {
+      "activation_assumption": "Draft proposal; unactivated.",
+      "priority": 3,
+      "summary": "REGVM-07/09 demonstrate 40.05x witness reduction at N=1,024 SLH-DSA inputs and 40x faster emergency PQ UTXO migration (53 vs 2,117 blocks per 1M UTXOs) with only 65 LOC reference logic and O((N+M+D) log(D+2)) scan complexity. Recommend co-shipping or prioritizing right after RegScript for PQ fee-market viability.",
+      "target": "Scoped Authorization Delegation (V_DELEGATION, 0xea)"
+    },
+    {
+      "activation_assumption": "Future optional soft-fork extension after base RegScript.",
+      "priority": 4,
+      "summary": "Eliminates the 111-byte input-opening witness overhead on every keyless covenant and cuts recursive rollover programs from ~640 B down to ~300 B without expanding trust boundaries.",
+      "target": "Direct Introspection Follow-On (TXGET / SIGHASH CTV / TAPBRANCH)"
+    },
+    {
+      "activation_assumption": "Zero consensus change required beyond RegScript; off-chain prover engineering.",
+      "priority": 5,
+      "summary": "REGVM-04 proves a 3,925x work cliff between Poseidon2 and native SHA-256 PATH inside RegScript. Ecosystem provers (SatsHedgeZero, zk-rusto-no-bitcoino, Stwo, Spartan-WHIR) should offer SHA-256 Merkle/Fiat-Shamir profiles alongside Poseidon2 to unlock single-transaction native L1 verification and avoid algebraic-hash risk.",
+      "target": "SHA-256-First PQ Proof Systems (STARK/WHIR/Ligerito Prover Ecosystem)"
+    }
+  ]
+}

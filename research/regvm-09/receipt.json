@@ -1,0 +1,1991 @@
+{
+  "architecture_summary": {
+    "env1_espressovm_pqsb_n74": {
+      "blocks_1M_utxo_migration_delegated": 1457,
+      "blocks_1M_utxo_migration_single": 1457,
+      "partial_risk_scenarios": 2,
+      "total_loss_scenarios": 10,
+      "zero_risk_scenarios": 2
+    },
+    "env1_vanilla_ecc_bitvm3_dlc": {
+      "blocks_1M_utxo_migration_delegated": 58,
+      "blocks_1M_utxo_migration_single": 58,
+      "partial_risk_scenarios": 1,
+      "total_loss_scenarios": 9,
+      "zero_risk_scenarios": 4
+    },
+    "env2_p2mr_minimal_ctv_wots": {
+      "blocks_1M_utxo_migration_delegated": 240,
+      "blocks_1M_utxo_migration_single": 240,
+      "partial_risk_scenarios": 3,
+      "total_loss_scenarios": 4,
+      "zero_risk_scenarios": 7
+    },
+    "env3_regscript_hybrid_and_sunset": {
+      "blocks_1M_utxo_migration_delegated": 53,
+      "blocks_1M_utxo_migration_single": 2174,
+      "partial_risk_scenarios": 2,
+      "total_loss_scenarios": 2,
+      "zero_risk_scenarios": 10
+    },
+    "env3_regscript_pure_hashpq_stateless": {
+      "blocks_1M_utxo_migration_delegated": 53,
+      "blocks_1M_utxo_migration_single": 2117,
+      "partial_risk_scenarios": 2,
+      "total_loss_scenarios": 2,
+      "zero_risk_scenarios": 10
+    }
+  },
+  "epistemic_ledger": [
+    {
+      "claim": "RegScript keyless covenants bind outputs with zero ECC keys",
+      "evidence": "REGVM-01..08 C11+Python differential runs + Lean 4.19.0 proofs",
+      "tier": "DEMONSTRATED"
+    },
+    {
+      "claim": "Scoped delegation cuts 1M-UTXO SLH-DSA migration from 2,117 blocks (~14.7 days) to 53 blocks (~8.8 hours)",
+      "evidence": "REGVM-07 delegation.py N=1024 validation (210 WU/UTXO vs 8,468 WU/UTXO)",
+      "tier": "DEMONSTRATED"
+    },
+    {
+      "claim": "SHA-256 WHIR/FRI/Ligerito avoids Poseidon2 algebraic cryptanalysis & fits RegScript",
+      "evidence": "REGVM-04 measured kernels; conditional on SHA-256 QROM & FRI/WHIR proximity gap",
+      "tier": "CONDITIONAL"
+    },
+    {
+      "claim": "SLH-DSA-SHA2-128s achieves 128-bit PQ NIST Level 1 unforgeability",
+      "evidence": "NIST FIPS 205 standard + ACVP tcId 256/258; conditional on SHA-256 preimage/2nd-preimage resistance",
+      "tier": "CONDITIONAL"
+    },
+    {
+      "claim": "Compact WCT / Grouped WCT stateless signatures achieve 128-bit EUF-CMA",
+      "evidence": "Open formal forgery reduction upstream (bottom-coverage bound only)",
+      "tier": "SPECULATIVE"
+    },
+    {
+      "claim": "Bitcoin consensus activation of BIP 360 + RegScript + Scoped Delegation",
+      "evidence": "Draft soft-fork proposals; no mainnet activation assumed",
+      "tier": "SPECULATIVE"
+    }
+  ],
+  "live_emergency_migration_cases": [
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": 972,
+      "budget_remaining": 852,
+      "budget_spent": 120,
+      "category": "migration_gym",
+      "control_bytes": 33,
+      "decoded_positions": 28,
+      "distinct_registers_used": 14,
+      "elapsed_ms": 0.734,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 7,
+      "hash_compression_blocks": 11,
+      "name": "emergency_freeze_trigger_valid",
+      "program_bytes": 221,
+      "serialized_witness_bytes": 401,
+      "stream_bytes": 143,
+      "tx_vbytes": 195,
+      "tx_weight_wu": 779
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 33,
+      "decoded_positions": null,
+      "distinct_registers_used": 14,
+      "elapsed_ms": 0.314,
+      "error": "register equality failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "emergency_freeze_reject_attacker_redirect",
+      "program_bytes": 221,
+      "serialized_witness_bytes": 401,
+      "stream_bytes": 143,
+      "tx_vbytes": 195,
+      "tx_weight_wu": 779
+    },
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": 905,
+      "budget_remaining": 798,
+      "budget_spent": 107,
+      "category": "migration_gym",
+      "control_bytes": 33,
+      "decoded_positions": 26,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.496,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 6,
+      "hash_compression_blocks": 10,
+      "name": "cold_pq_migration_sweep_after_144_valid",
+      "program_bytes": 186,
+      "serialized_witness_bytes": 334,
+      "stream_bytes": 111,
+      "tx_vbytes": 178,
+      "tx_weight_wu": 712
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 33,
+      "decoded_positions": null,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.197,
+      "error": "register timelock failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "cold_pq_migration_sweep_premature_reject",
+      "program_bytes": 186,
+      "serialized_witness_bytes": 334,
+      "stream_bytes": 111,
+      "tx_vbytes": 178,
+      "tx_weight_wu": 712
+    }
+  ],
+  "matrix": [
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S0_baseline",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ECC custody & presigned BitVM/DLC graphs (total theft via key-path/DLP)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Immediate sweep BEFORE CRQC; post-CRQC unspent P2TR/ECDSA funds unrecoverable",
+      "required_action": "EMERGENCY_SOFT_FORK_OR_LOSS",
+      "scenario_id": "S1_crqc_ecc",
+      "surviving_components": [
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S2_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S3_ot_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "Poseidon2-based WHIR/SPARK proof verification soundness broken"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Freeze & migrate verifier to SHA-256 WHIR/FRI/Ligerito",
+      "required_action": "DISPUTE_BRIDGE_EXPOSED",
+      "scenario_id": "S4_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 33.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "No covenant freeze path; relies on social intervention",
+      "required_action": "UNBOUNDED_BRIDGE_DRAIN",
+      "scenario_id": "S5_proof_bug",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "Single/unslashed oracle equivocation risks mis-settlement"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 50,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Continue normal operation",
+      "required_action": "FALLBACK_TO_REFUND",
+      "scenario_id": "S6a_oracle_minor",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "Oracle quorum corrupted (f >= t): malicious settlement price attested"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Equivocation slash catches split views; unanimous false price requires multi-oracle diversity",
+      "required_action": "SOCIAL_SLASH_AND_REFUND_IF_CAUGHT",
+      "scenario_id": "S6b_oracle_quorum",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S7_ai_speedup_1000x",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ECC custody & presigned BitVM/DLC graphs (total theft via key-path/DLP)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Immediate sweep BEFORE CRQC; post-CRQC unspent P2TR/ECDSA funds unrecoverable",
+      "required_action": "EMERGENCY_SOFT_FORK_OR_LOSS",
+      "scenario_id": "M1_ecc_plus_hash160",
+      "surviving_components": [
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ECC custody & presigned BitVM/DLC graphs (total theft via key-path/DLP)",
+        "Poseidon2-based WHIR/SPARK proof verification soundness broken"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Freeze & migrate verifier to SHA-256 WHIR/FRI/Ligerito",
+      "required_action": "DISPUTE_BRIDGE_EXPOSED",
+      "scenario_id": "M2_ecc_plus_poseidon2",
+      "surviving_components": [
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 33.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ECC custody & presigned BitVM/DLC graphs (total theft via key-path/DLP)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Immediate sweep BEFORE CRQC; post-CRQC unspent P2TR/ECDSA funds unrecoverable",
+      "required_action": "EMERGENCY_SOFT_FORK_OR_LOSS",
+      "scenario_id": "M3_ecc_plus_reuse",
+      "surviving_components": [
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ECC custody & presigned BitVM/DLC graphs (total theft via key-path/DLP)",
+        "ZK proof-system soundness compromised (false validity proof possible)",
+        "Single/unslashed oracle equivocation risks mis-settlement"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "No covenant freeze path; relies on social intervention",
+      "required_action": "FALLBACK_TO_REFUND",
+      "scenario_id": "M4_ecc_proof_oracle",
+      "surviving_components": [
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 9.7
+    },
+    {
+      "architecture_id": "env1_vanilla_ecc_bitvm3_dlc",
+      "blocks_for_1M_utxos_delegated": 58,
+      "blocks_for_1M_utxos_single": 58,
+      "broken_components": [
+        "ECC custody & presigned BitVM/DLC graphs (total theft via key-path/DLP)",
+        "SHA-256 collision resistance broken (TapLeaf/TapBranch/SIGHASH/SLH-DSA compromised)"
+      ],
+      "capital_lockup_blocks": 2160,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2900,
+      "migration_vB_per_utxo_delegated": 58,
+      "migration_vB_per_utxo_single": 58,
+      "recovery_option": "Activate new P2MR leaf version with SHA-3/BLAKE3 + emergency freeze window",
+      "required_action": "SOFT_FORK_NEW_HASH_LEAF_VERSION",
+      "scenario_id": "M5_ecc_plus_sha256_col",
+      "surviving_components": [
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 345.7
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S0_baseline",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S1_crqc_ecc",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "PQSB 20-byte HASH160 commitment pools (security drops below 80-bit Grover)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Sweep to SHA-256 P2MR/RegScript once soft fork activates",
+      "required_action": "SWEEP_TO_SHA256_PQ",
+      "scenario_id": "S2_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "One-time key / pool state reused (passive forgery on WOTS or -15..-19b PQSB collapse)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Race honest sweep or fall back to stateless P2MR sibling leaf if provisioned",
+      "required_action": "IMMEDIATE_KEY_ROTATION_SWEEP",
+      "scenario_id": "S3_ot_reuse",
+      "surviving_components": [
+        "Primary custody authentication"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "Poseidon2-based WHIR/SPARK proof verification soundness broken"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Freeze & migrate verifier to SHA-256 WHIR/FRI/Ligerito",
+      "required_action": "DISPUTE_BRIDGE_EXPOSED",
+      "scenario_id": "S4_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 266.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "No covenant freeze path; relies on social intervention",
+      "required_action": "UNBOUNDED_BRIDGE_DRAIN",
+      "scenario_id": "S5_proof_bug",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "Single/unslashed oracle equivocation risks mis-settlement"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 50,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Continue normal operation",
+      "required_action": "FALLBACK_TO_REFUND",
+      "scenario_id": "S6a_oracle_minor",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "Oracle quorum corrupted (f >= t): malicious settlement price attested"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Equivocation slash catches split views; unanimous false price requires multi-oracle diversity",
+      "required_action": "SOCIAL_SLASH_AND_REFUND_IF_CAUGHT",
+      "scenario_id": "S6b_oracle_quorum",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "1000x classical speedup reduces PQSB per-try security by ~10 bits (~70b classical)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 50,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Move to deterministic SHA-256 verification (RegScript)",
+      "required_action": "UPGRADE_POOL_OR_MIGRATE",
+      "scenario_id": "S7_ai_speedup_1000x",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "PQSB 20-byte HASH160 commitment pools (security drops below 80-bit Grover)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Sweep to SHA-256 P2MR/RegScript once soft fork activates",
+      "required_action": "SWEEP_TO_SHA256_PQ",
+      "scenario_id": "M1_ecc_plus_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "Poseidon2-based WHIR/SPARK proof verification soundness broken"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Freeze & migrate verifier to SHA-256 WHIR/FRI/Ligerito",
+      "required_action": "DISPUTE_BRIDGE_EXPOSED",
+      "scenario_id": "M2_ecc_plus_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 266.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "One-time key / pool state reused (passive forgery on WOTS or -15..-19b PQSB collapse)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Race honest sweep or fall back to stateless P2MR sibling leaf if provisioned",
+      "required_action": "IMMEDIATE_KEY_ROTATION_SWEEP",
+      "scenario_id": "M3_ecc_plus_reuse",
+      "surviving_components": [
+        "Primary custody authentication"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)",
+        "Single/unslashed oracle equivocation risks mis-settlement"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "No covenant freeze path; relies on social intervention",
+      "required_action": "FALLBACK_TO_REFUND",
+      "scenario_id": "M4_ecc_proof_oracle",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 242.8
+    },
+    {
+      "architecture_id": "env1_espressovm_pqsb_n74",
+      "blocks_for_1M_utxos_delegated": 1457,
+      "blocks_for_1M_utxos_single": 1457,
+      "broken_components": [
+        "SHA-256 collision resistance broken (TapLeaf/TapBranch/SIGHASH/SLH-DSA compromised)"
+      ],
+      "capital_lockup_blocks": 2160,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 72850,
+      "migration_vB_per_utxo_delegated": 1457,
+      "migration_vB_per_utxo_single": 1457,
+      "recovery_option": "Activate new P2MR leaf version with SHA-3/BLAKE3 + emergency freeze window",
+      "required_action": "SOFT_FORK_NEW_HASH_LEAF_VERSION",
+      "scenario_id": "M5_ecc_plus_sha256_col",
+      "surviving_components": [
+        "Primary custody authentication",
+        "Stateless signing immune to rollback/reuse"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 578.8
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S0_baseline",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S1_crqc_ecc",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S2_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "One-time key / pool state reused (passive forgery on WOTS or -15..-19b PQSB collapse)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Race honest sweep or fall back to stateless P2MR sibling leaf if provisioned",
+      "required_action": "IMMEDIATE_KEY_ROTATION_SWEEP",
+      "scenario_id": "S3_ot_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 40.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S4_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": false,
+      "funds_at_risk_pct": 25,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Trigger P2MR emergency freeze leaf + CSV delay -> trustless depositor refund",
+      "required_action": "EMERGENCY_FREEZE_TO_COLD_EXIT",
+      "scenario_id": "S5_proof_bug",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 64.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "Single/unslashed oracle equivocation risks mis-settlement"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 50,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "FALLBACK_TO_REFUND",
+      "scenario_id": "S6a_oracle_minor",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 40.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "Oracle quorum corrupted (f >= t): malicious settlement price attested"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Equivocation slash catches split views; unanimous false price requires multi-oracle diversity",
+      "required_action": "SOCIAL_SLASH_AND_REFUND_IF_CAUGHT",
+      "scenario_id": "S6b_oracle_quorum",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 40.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S7_ai_speedup_1000x",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M1_ecc_plus_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M2_ecc_plus_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "One-time key / pool state reused (passive forgery on WOTS or -15..-19b PQSB collapse)"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Race honest sweep or fall back to stateless P2MR sibling leaf if provisioned",
+      "required_action": "IMMEDIATE_KEY_ROTATION_SWEEP",
+      "scenario_id": "M3_ecc_plus_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 40.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)",
+        "Single/unslashed oracle equivocation risks mis-settlement"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": true,
+      "funds_at_risk_pct": 50,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Trigger P2MR emergency freeze leaf + CSV delay -> trustless depositor refund",
+      "required_action": "FALLBACK_TO_REFUND",
+      "scenario_id": "M4_ecc_proof_oracle",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 64.0
+    },
+    {
+      "architecture_id": "env2_p2mr_minimal_ctv_wots",
+      "blocks_for_1M_utxos_delegated": 240,
+      "blocks_for_1M_utxos_single": 240,
+      "broken_components": [
+        "SHA-256 collision resistance broken (TapLeaf/TapBranch/SIGHASH/SLH-DSA compromised)"
+      ],
+      "capital_lockup_blocks": 2160,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 12000,
+      "migration_vB_per_utxo_delegated": 240,
+      "migration_vB_per_utxo_single": 240,
+      "recovery_option": "Activate new P2MR leaf version with SHA-3/BLAKE3 + emergency freeze window",
+      "required_action": "SOFT_FORK_NEW_HASH_LEAF_VERSION",
+      "scenario_id": "M5_ecc_plus_sha256_col",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 376.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S0_baseline",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S1_crqc_ecc",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S2_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S3_ot_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S4_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": false,
+      "funds_at_risk_pct": 25,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Trigger P2MR emergency freeze leaf + CSV delay -> trustless depositor refund",
+      "required_action": "EMERGENCY_FREEZE_TO_COLD_EXIT",
+      "scenario_id": "S5_proof_bug",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 32.8
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S6a_oracle_minor",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "2-of-3 PQ oracle quorum safe & equivocating oracle bond slashed on chain",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [
+        "Oracle quorum corrupted (f >= t): malicious settlement price attested"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Equivocation slash catches split views; unanimous false price requires multi-oracle diversity",
+      "required_action": "SOCIAL_SLASH_AND_REFUND_IF_CAUGHT",
+      "scenario_id": "S6b_oracle_quorum",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 8.8
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S7_ai_speedup_1000x",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M1_ecc_plus_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M2_ecc_plus_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M3_ecc_plus_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": true,
+      "funds_at_risk_pct": 25,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Trigger P2MR emergency freeze leaf + CSV delay -> trustless depositor refund",
+      "required_action": "EMERGENCY_FREEZE_TO_COLD_EXIT",
+      "scenario_id": "M4_ecc_proof_oracle",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "2-of-3 PQ oracle quorum safe & equivocating oracle bond slashed on chain",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 32.8
+    },
+    {
+      "architecture_id": "env3_regscript_hybrid_and_sunset",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2174,
+      "broken_components": [
+        "SHA-256 collision resistance broken (TapLeaf/TapBranch/SIGHASH/SLH-DSA compromised)"
+      ],
+      "capital_lockup_blocks": 2160,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2174,
+      "recovery_option": "Activate new P2MR leaf version with SHA-3/BLAKE3 + emergency freeze window",
+      "required_action": "SOFT_FORK_NEW_HASH_LEAF_VERSION",
+      "scenario_id": "M5_ecc_plus_sha256_col",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 344.8
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S0_baseline",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S1_crqc_ecc",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S2_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S3_ot_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S4_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": false,
+      "funds_at_risk_pct": 25,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Trigger P2MR emergency freeze leaf + CSV delay -> trustless depositor refund",
+      "required_action": "EMERGENCY_FREEZE_TO_COLD_EXIT",
+      "scenario_id": "S5_proof_bug",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 32.8
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S6a_oracle_minor",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "2-of-3 PQ oracle quorum safe & equivocating oracle bond slashed on chain",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [
+        "Oracle quorum corrupted (f >= t): malicious settlement price attested"
+      ],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Equivocation slash catches split views; unanimous false price requires multi-oracle diversity",
+      "required_action": "SOCIAL_SLASH_AND_REFUND_IF_CAUGHT",
+      "scenario_id": "S6b_oracle_quorum",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 8.8
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": false,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "S7_ai_speedup_1000x",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M1_ecc_plus_hash160",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M2_ecc_plus_poseidon2",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [],
+      "capital_lockup_blocks": 144,
+      "compound": true,
+      "funds_at_risk_pct": 0,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Continue normal operation",
+      "required_action": "NO_ACTION",
+      "scenario_id": "M3_ecc_plus_reuse",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 0.0
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [
+        "ZK proof-system soundness compromised (false validity proof possible)"
+      ],
+      "capital_lockup_blocks": 288,
+      "compound": true,
+      "funds_at_risk_pct": 25,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Trigger P2MR emergency freeze leaf + CSV delay -> trustless depositor refund",
+      "required_action": "EMERGENCY_FREEZE_TO_COLD_EXIT",
+      "scenario_id": "M4_ecc_proof_oracle",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)",
+        "2-of-3 PQ oracle quorum safe & equivocating oracle bond slashed on chain",
+        "SHA-256 P2MR / SIGHASH DEFAULT covenant binding intact"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 32.8
+    },
+    {
+      "architecture_id": "env3_regscript_pure_hashpq_stateless",
+      "blocks_for_1M_utxos_delegated": 53,
+      "blocks_for_1M_utxos_single": 2117,
+      "broken_components": [
+        "SHA-256 collision resistance broken (TapLeaf/TapBranch/SIGHASH/SLH-DSA compromised)"
+      ],
+      "capital_lockup_blocks": 2160,
+      "compound": true,
+      "funds_at_risk_pct": 100,
+      "migration_fee_sats_per_utxo_50satvb_deleg": 2650,
+      "migration_vB_per_utxo_delegated": 53,
+      "migration_vB_per_utxo_single": 2117,
+      "recovery_option": "Activate new P2MR leaf version with SHA-3/BLAKE3 + emergency freeze window",
+      "required_action": "SOFT_FORK_NEW_HASH_LEAF_VERSION",
+      "scenario_id": "M5_ecc_plus_sha256_col",
+      "surviving_components": [
+        "Primary custody authentication",
+        "No HASH160 custody dependency",
+        "Stateless signing immune to rollback/reuse",
+        "Proof verifier uses SHA-256 (immune to Poseidon2 algebraic break)"
+      ],
+      "time_to_safe_state_hours_1M_deleg": 344.8
+    }
+  ],
+  "scenarios": [
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "Classical baseline (all primitives intact)",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S0_baseline",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": true,
+      "hash160_reduced": false,
+      "label": "CRQC elliptic-curve DLP compromise (Shor)",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S1_crqc_ecc",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": true,
+      "label": "HASH160 weakness (Grover <=80b / BHT 53b)",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S2_hash160",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "Operational one-time key/state reuse",
+      "one_time_key_reused": true,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S3_ot_reuse",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "Algebraic cryptanalysis of Poseidon2",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": true,
+      "proof_soundness_broken": false,
+      "scenario_id": "S4_poseidon2",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "Proof-system soundness failure (proximity gap / circuit bug)",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": true,
+      "scenario_id": "S5_proof_bug",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "Minority oracle equivocation (f=1 < t=2)",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": true,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S6a_oracle_minor",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "Oracle quorum corruption (f=2 >= t=2)",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": true,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S6b_oracle_quorum",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": true,
+      "compound": false,
+      "ecc_broken": false,
+      "hash160_reduced": false,
+      "label": "1,000x classical AI/ASIC computation speedup",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "S7_ai_speedup_1000x",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": true,
+      "ecc_broken": true,
+      "hash160_reduced": true,
+      "label": "Compound: ECC break + HASH160 weakness",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "M1_ecc_plus_hash160",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": true,
+      "ecc_broken": true,
+      "hash160_reduced": false,
+      "label": "Compound: ECC break + Poseidon2 break",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": true,
+      "proof_soundness_broken": false,
+      "scenario_id": "M2_ecc_plus_poseidon2",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": true,
+      "ecc_broken": true,
+      "hash160_reduced": false,
+      "label": "Compound: ECC break + one-time key reuse",
+      "one_time_key_reused": true,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "M3_ecc_plus_reuse",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": true,
+      "ecc_broken": true,
+      "hash160_reduced": false,
+      "label": "Compound: ECC + Proof soundness + Minority oracle equivocation",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": true,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": true,
+      "scenario_id": "M4_ecc_proof_oracle",
+      "sha256_collision_broken": false,
+      "sha256_weakened_16b": false
+    },
+    {
+      "classical_speedup_1000x": false,
+      "compound": true,
+      "ecc_broken": true,
+      "hash160_reduced": false,
+      "label": "Compound: ECC break + SHA-256 collision break",
+      "one_time_key_reused": false,
+      "oracle_minority_equivocation": false,
+      "oracle_quorum_corrupted": false,
+      "poseidon2_algebraic_break": false,
+      "proof_soundness_broken": false,
+      "scenario_id": "M5_ecc_plus_sha256_col",
+      "sha256_collision_broken": true,
+      "sha256_weakened_16b": false
+    }
+  ],
+  "schema": "regvm-09-receipt-v1"
+}

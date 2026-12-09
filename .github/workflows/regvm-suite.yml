@@ -1,0 +1,90 @@
+name: RegVM full research suite (REGVM-01..10)
+
+on:
+  push:
+    branches: ['research/regvm-suite-20261209']
+    paths:
+      - 'research/regvm-*/**'
+      - 'research/regvm_common/**'
+      - '.github/workflows/regvm-suite.yml'
+  pull_request:
+    paths:
+      - 'research/regvm-*/**'
+      - 'research/regvm_common/**'
+      - '.github/workflows/regvm-suite.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-differential-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JeremyRubin/regscript
+          ref: ed47cbc31d41388149563d86713e9a997f738e2d
+          path: .deps/regscript
+          persist-credentials: false
+      - name: Build pinned RegScript C11 interpreter
+        run: |
+          set -euo pipefail
+          make -B -C .deps/regscript/interpreter build/libregister.so
+      - name: Run REGVM-01 regression baseline and REGVM-02..10 native suites
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/regvm"
+          python3 -B research/regvm-report/run_all_regvm.py .deps/regscript --skip-lean | tee "$RUNNER_TEMP/regvm/suite.json"
+      - name: Upload native replay summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regvm-suite-native-replay
+          path: ${{ runner.temp }}/regvm/
+
+  lean-formal-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify all 10 RegVM Lean files (63 declarations, zero sorryAx)
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "research")
+          from regvm_common.lean_audit import audit_lean_file
+          files = [
+              ("research/regvm-01/Binding.lean", "RegVM01.", 10),
+              ("research/regvm-02/GeneralizedCovenant.lean", "RegVM02.", 7),
+              ("research/regvm-03/SigAgility.lean", "RegVM03.", 7),
+              ("research/regvm-04/VerifierFrontier.lean", "RegVM04.", 7),
+              ("research/regvm-05/KeylessBitVM.lean", "RegVM05.", 5),
+              ("research/regvm-06/PQDLC.lean", "RegVM06.", 6),
+              ("research/regvm-07/PQChannel.lean", "RegVM07.", 7),
+              ("research/regvm-08/AssetSolvency.lean", "RegVM08.", 4),
+              ("research/regvm-09/ThreatModel.lean", "RegVM09.", 5),
+              ("research/regvm-10/SoftForkFrontier.lean", "RegVM10.", 5),
+          ]
+          total = 0
+          for f, pref, mc in files:
+              res = audit_lean_file(Path(f), pref, mc)
+              print(f"{f}: {res['declarations_checked']} declarations ({res['zero_axiom_count']} zero-axiom)")
+              total += res["declarations_checked"]
+          assert total == 63, f"expected 63 declarations, got {total}"
+          print(f"ALL {total} LEAN 4.19.0 DECLARATIONS VERIFIED CLEANLY")
+          PY
