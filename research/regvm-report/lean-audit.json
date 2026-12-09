@@ -1,0 +1,250 @@
+{
+  "audits": [
+    {
+      "declarations": {
+        "RegVM01.accepted_amounts_equal": [],
+        "RegVM01.accepted_messages_equal": [],
+        "RegVM01.accepted_outputs_equal": [],
+        "RegVM01.accepted_settlement": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM01.accepted_single_input": [
+          "propext"
+        ],
+        "RegVM01.changed_outputs_rejected": [],
+        "RegVM01.decoded_selector_exact": [
+          "propext"
+        ],
+        "RegVM01.multiple_inputs_rejected": [
+          "propext"
+        ],
+        "RegVM01.output_change_yields_hash_collision": [],
+        "RegVM01.same_opening_cannot_select_distinct_commitments": []
+      },
+      "declarations_checked": 10,
+      "file": "Binding.lean",
+      "zero_axiom_count": 6
+    },
+    {
+      "declarations": {
+        "RegVM02.distinct_input_indices_prevent_alias": [],
+        "RegVM02.emitted_covenant_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM02.expiry_blocked_before_height": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM02.full_field_binding": [],
+        "RegVM02.merkle_change_yields_collision": [],
+        "RegVM02.multi_input_conservation": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM02.rollover_preserves_invariants": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "declarations_checked": 7,
+      "file": "GeneralizedCovenant.lean",
+      "zero_axiom_count": 3
+    },
+    {
+      "declarations": {
+        "RegVM03.hybrid_and_survives_ecc_break": [
+          "propext"
+        ],
+        "RegVM03.hybrid_and_survives_pq_break": [
+          "propext"
+        ],
+        "RegVM03.hybrid_or_broken_by_ecc_alone": [],
+        "RegVM03.iterHash_add": [],
+        "RegVM03.sunset_remains_pq_safe_at_all_heights": [
+          "propext"
+        ],
+        "RegVM03.wots_reuse_enables_dominated_forgery": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM03.wots_vector_reuse_forgery": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "declarations_checked": 7,
+      "file": "SigAgility.lean",
+      "zero_axiom_count": 2
+    },
+    {
+      "declarations": {
+        "RegVM04.annex_padding_funds_work": [],
+        "RegVM04.hybrid_verifier_soundness": [],
+        "RegVM04.mul_mod_hint_complete": [
+          "propext"
+        ],
+        "RegVM04.mul_mod_hint_sound": [
+          "propext"
+        ],
+        "RegVM04.single_input_block_infeasibility": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM04.sumcheck_chain_trans": [],
+        "RegVM04.sumcheck_round_binds_boolean_sum": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "declarations_checked": 7,
+      "file": "VerifierFrontier.lean",
+      "zero_axiom_count": 3
+    },
+    {
+      "declarations": {
+        "RegVM05.four_hop_dispute_exact_conservation": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM05.honest_claim_cannot_be_disproved": [],
+        "RegVM05.native_mul_fraud_proof_sound": [
+          "propext"
+        ],
+        "RegVM05.sighash_access_refutes_output_blind": [
+          "propext"
+        ],
+        "RegVM05.step_conserves_collateral": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "declarations_checked": 5,
+      "file": "KeylessBitVM.lean",
+      "zero_axiom_count": 1
+    },
+    {
+      "declarations": {
+        "RegVM06.clamped_payoff_exact_conservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RegVM06.dlc_collateral_conserved_and_bounded": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM06.dlc_rejects_outside_policy_recipient": [],
+        "RegVM06.general_quorum_intersection": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM06.honest_oracle_cannot_be_slashed": [],
+        "RegVM06.quorum_2of3_forces_equivocation": [
+          "propext"
+        ]
+      },
+      "declarations_checked": 6,
+      "file": "PQDLC.lean",
+      "zero_axiom_count": 2
+    },
+    {
+      "declarations": {
+        "RegVM07.channel_update_conserves_capacity": [],
+        "RegVM07.cleared_target_must_be_exported": [
+          "propext"
+        ],
+        "RegVM07.delegation_scan_implies_earlier_source": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM07.delegation_strictly_reduces_witness": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM07.no_self_delegation": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM07.stale_state_cannot_overwrite": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM07.watchtower_single_latest_supersedes_all_stale": []
+      },
+      "declarations_checked": 7,
+      "file": "PQChannel.lean",
+      "zero_axiom_count": 2
+    },
+    {
+      "declarations": {
+        "RegVM08.atomic_spot_exchange_conserves_both_assets": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM08.batch_rollover_preserves_supply_and_solvency": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM08.ceiling_maker_price_unique": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM08.solvent_snapshot_immune_to_fraud_slash": []
+      },
+      "declarations_checked": 4,
+      "file": "AssetSolvency.lean",
+      "zero_axiom_count": 1
+    },
+    {
+      "declarations": {
+        "RegVM09.compound_quad_failure_separates_regscript": [
+          "propext"
+        ],
+        "RegVM09.crqc_breaks_vanilla_not_regscript": [
+          "propext"
+        ],
+        "RegVM09.delegation_accelerates_migration": [],
+        "RegVM09.sha256_break_breaks_regscript_sha256": [],
+        "RegVM09.slh_migration_1M_blocks_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "declarations_checked": 5,
+      "file": "ThreatModel.lean",
+      "zero_axiom_count": 2
+    },
+    {
+      "declarations": {
+        "RegVM10.regscript_block_work_ceiling": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RegVM10.t1_vs_t2_keyless_covenant_separation": [
+          "propext"
+        ],
+        "RegVM10.t3_vs_t4_delegation_separation": [
+          "propext"
+        ],
+        "RegVM10.t4_vs_t5_native_zk_separation": [
+          "propext"
+        ],
+        "RegVM10.t5_subsumes_all_capabilities": [
+          "propext"
+        ]
+      },
+      "declarations_checked": 5,
+      "file": "SoftForkFrontier.lean",
+      "zero_axiom_count": 0
+    }
+  ],
+  "files_checked": 10,
+  "lean_version": "4.19.0",
+  "schema": "regvm-lean-audit-v1",
+  "sorry_axioms": 0,
+  "total_declarations": 63,
+  "zero_axiom_declarations": 22
+}

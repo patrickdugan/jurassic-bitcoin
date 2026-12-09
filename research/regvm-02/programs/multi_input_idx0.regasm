@@ -1,0 +1,54 @@
+# REGVM-02 Program 4: 2-input value conservation + full BIP-341 field binding (idx=0)
+READ r0 36
+READ r1 36
+HASH r0 32 r0 r1
+READ r6 8
+READ r7 8
+HASH r1 32 r6 r7
+READ r2 35
+READ r3 35
+HASH r2 32 r2 r3
+CONST r3 0xfdfffffffdffffff
+HASH r3 32 r3
+READ r4 32
+READ r8 8
+READ r10 8
+# Strictly positive inputs and outputs
+LT r11 z0 r6
+VERIFY r11
+LT r11 z0 r7
+VERIFY r11
+LT r11 z0 r8
+VERIFY r11
+LT r11 z0 r10
+VERIFY r11
+# Multi-input conservation: MIN_FEE <= (in0 + in1) - (outA + outB) <= MAX_FEE
+ADD r11 r6 r7
+ADD r12 r8 r10
+LT r13 r12 r11
+VERIFY r13
+SUB r13 r11 r12
+CONST r11 0xf301
+
+LT r11 r11 r13
+VERIFY r11
+CONST r11 0x1127
+
+LT r11 r13 r11
+VERIFY r11
+# Encode outputs and hash complete 2-output vector
+JOIN r8 r8 z8
+SLICE r8 bytes r8 0 8 8
+JOIN r10 r10 z8
+SLICE r10 bytes r10 0 8 8
+CONST r11 0x225220
+CONST r6 0xc76b1fda933ee1de3c22617c6cba0f3bfee323f47a7781bbcf4f8bdb961ce506
+CONST r7 0x3aa73adec21f9fcbebf4ad678761ee5b98845deac0a61ee4b4393f2d61d50166
+HASH r5 32 r8 r11 r6 r10 r11 r7
+CONST r9 0x00000000
+CONST r11 0xf40a48df4b2a70c8b4924bf2654661ed3d95fd66a313eb87237597c628e4a031
+CONST r12 0x00000200000000000000
+CONST r13 0xffffffff
+HASH r13 32 r11 r11 r12 r0 r1 r2 r3 r5 b2 r9 r4 b0 r13
+SIGHASH r14 DEFAULT
+VERIFY_EQUAL r14 r13

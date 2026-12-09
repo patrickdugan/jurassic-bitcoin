@@ -1,0 +1,17 @@
+{
+  "lean_summary": null,
+  "manifest_files": 45,
+  "regvm01_regression_passed": true,
+  "schema": "regvm-suite-summary-v1",
+  "tranches_executed": [
+    "regvm-02",
+    "regvm-03",
+    "regvm-04",
+    "regvm-05",
+    "regvm-06",
+    "regvm-07",
+    "regvm-08",
+    "regvm-09",
+    "regvm-10"
+  ]
+}

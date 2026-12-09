@@ -1,0 +1,482 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 137,
+      "budget_available": 1869,
+      "budget_remaining": 1612,
+      "budget_spent": 257,
+      "category": "dlc_settle",
+      "control_bytes": 97,
+      "decoded_positions": 73,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 1.191,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 21,
+      "hash_compression_blocks": 38,
+      "name": "dlc_threshold_2of3_settle_70k_valid",
+      "program_bytes": 610,
+      "serialized_witness_bytes": 1298,
+      "stream_bytes": 583,
+      "tx_vbytes": 462,
+      "tx_weight_wu": 1848
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 137,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 97,
+      "decoded_positions": null,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.745,
+      "error": "register policy verification failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "dlc_threshold_reject_1of3_insufficient_quorum",
+      "program_bytes": 610,
+      "serialized_witness_bytes": 1138,
+      "stream_bytes": 423,
+      "tx_vbytes": 422,
+      "tx_weight_wu": 1688
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 137,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 97,
+      "decoded_positions": null,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.52,
+      "error": "register equality failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "dlc_threshold_reject_outside_policy_recipient",
+      "program_bytes": 610,
+      "serialized_witness_bytes": 1298,
+      "stream_bytes": 583,
+      "tx_vbytes": 462,
+      "tx_weight_wu": 1848
+    },
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 137,
+      "budget_available": 1334,
+      "budget_remaining": 1160,
+      "budget_spent": 174,
+      "category": "dlc_direct_arith",
+      "control_bytes": 97,
+      "decoded_positions": 48,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.438,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 11,
+      "hash_compression_blocks": 20,
+      "name": "dlc_direct_arithmetic_zero_cet_valid",
+      "program_bytes": 382,
+      "serialized_witness_bytes": 763,
+      "stream_bytes": 276,
+      "tx_vbytes": 329,
+      "tx_weight_wu": 1313
+    },
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": 1272,
+      "budget_remaining": 1122,
+      "budget_spent": 150,
+      "category": "dlc_liquidation",
+      "control_bytes": 97,
+      "decoded_positions": 37,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.436,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 11,
+      "hash_compression_blocks": 19,
+      "name": "dlc_liquidation_long_rekt_35k_valid",
+      "program_bytes": 320,
+      "serialized_witness_bytes": 701,
+      "stream_bytes": 276,
+      "tx_vbytes": 270,
+      "tx_weight_wu": 1079
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 97,
+      "decoded_positions": null,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.5,
+      "error": "register policy verification failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "dlc_liquidation_reject_healthy_price_60k",
+      "program_bytes": 320,
+      "serialized_witness_bytes": 701,
+      "stream_bytes": 276,
+      "tx_vbytes": 270,
+      "tx_weight_wu": 1079
+    },
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": 1113,
+      "budget_remaining": 977,
+      "budget_spent": 136,
+      "category": "dlc_rollover",
+      "control_bytes": 97,
+      "decoded_positions": 32,
+      "distinct_registers_used": 14,
+      "elapsed_ms": 0.467,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 8,
+      "hash_compression_blocks": 12,
+      "name": "dlc_coop_rollover_epoch2_valid",
+      "program_bytes": 264,
+      "serialized_witness_bytes": 542,
+      "stream_bytes": 175,
+      "tx_vbytes": 230,
+      "tx_weight_wu": 920
+    },
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 137,
+      "budget_available": 969,
+      "budget_remaining": 844,
+      "budget_spent": 125,
+      "category": "dlc_refund",
+      "control_bytes": 33,
+      "decoded_positions": 32,
+      "distinct_registers_used": 14,
+      "elapsed_ms": 0.356,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 6,
+      "hash_compression_blocks": 11,
+      "name": "dlc_trustless_expiry_refund_valid",
+      "program_bytes": 250,
+      "serialized_witness_bytes": 398,
+      "stream_bytes": 111,
+      "tx_vbytes": 237,
+      "tx_weight_wu": 948
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 137,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 33,
+      "decoded_positions": null,
+      "distinct_registers_used": 14,
+      "elapsed_ms": 0.268,
+      "error": "register timelock failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "dlc_trustless_refund_reject_premature",
+      "program_bytes": 250,
+      "serialized_witness_bytes": 398,
+      "stream_bytes": 111,
+      "tx_vbytes": 237,
+      "tx_weight_wu": 948
+    },
+    {
+      "accepted": true,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": 1336,
+      "budget_remaining": 1161,
+      "budget_spent": 175,
+      "category": "oracle_slash",
+      "control_bytes": 33,
+      "decoded_positions": 42,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.457,
+      "error": null,
+      "expected_accept": true,
+      "hash_calls": 16,
+      "hash_compression_blocks": 28,
+      "name": "oracle_equivocation_slash_60k_vs_70k_valid",
+      "program_bytes": 283,
+      "serialized_witness_bytes": 765,
+      "stream_bytes": 441,
+      "tx_vbytes": 286,
+      "tx_weight_wu": 1143
+    },
+    {
+      "accepted": false,
+      "annex_bytes": 0,
+      "base_tx_bytes": 94,
+      "budget_available": null,
+      "budget_remaining": null,
+      "budget_spent": null,
+      "category": "negative_control",
+      "control_bytes": 33,
+      "decoded_positions": null,
+      "distinct_registers_used": 15,
+      "elapsed_ms": 0.362,
+      "error": "register policy verification failed",
+      "expected_accept": false,
+      "hash_calls": null,
+      "hash_compression_blocks": null,
+      "name": "oracle_equivocation_reject_honest_same_price",
+      "program_bytes": 283,
+      "serialized_witness_bytes": 765,
+      "stream_bytes": 441,
+      "tx_vbytes": 286,
+      "tx_weight_wu": 1143
+    }
+  ],
+  "contract_params": {
+    "entry_price_usd": 60000,
+    "margin_long_sats": 833333,
+    "margin_short_sats": 833333,
+    "notional_usd": 1000,
+    "oracle_threshold": "2-of-3 PQ Merkle commitments",
+    "p_liq_long_usd": 40000,
+    "p_liq_short_usd": 120000
+  },
+  "portfolio_simulation": [
+    {
+      "contracts_N": 1,
+      "env1_stock_ecc_dlc": {
+        "cets_presigned": 19105,
+        "offchain_sig_storage_mb": 1.24,
+        "pq_safe": false,
+        "total_settlement_vB": 247,
+        "trustless_refund": true
+      },
+      "env1_stock_pq_dlc_02_pqsb": {
+        "cets_presigned": 0,
+        "offchain_sig_storage_mb": 0.0,
+        "pq_safe": "UNVERIFIED (trusted single-custody, <=80b HASH160)",
+        "total_settlement_vB": 1492,
+        "trustless_refund": false
+      },
+      "env2_p2mr_minimal_ctv": {
+        "cets_presigned": 1022,
+        "offchain_sig_storage_mb": 0.03,
+        "pq_safe": "CONDITIONAL (needs PQ oracle leaf)",
+        "total_settlement_vB": 185,
+        "trustless_refund": true
+      },
+      "env3_regscript_plus_delegation_batch": {
+        "cets_presigned": 0,
+        "pq_safe": true,
+        "total_settlement_vB": 2150,
+        "trustless_refund": true,
+        "vB_per_contract": 2150.0
+      },
+      "env3_regscript_pq_dlc_individual": {
+        "cets_presigned": 0,
+        "direct_arith_vB": 329,
+        "offchain_sig_storage_mb": 0.0,
+        "onchain_equivocation_slash": true,
+        "pq_safe": true,
+        "total_settlement_vB": 462,
+        "trustless_refund": true
+      }
+    },
+    {
+      "contracts_N": 10,
+      "env1_stock_ecc_dlc": {
+        "cets_presigned": 191050,
+        "offchain_sig_storage_mb": 12.42,
+        "pq_safe": false,
+        "total_settlement_vB": 2470,
+        "trustless_refund": true
+      },
+      "env1_stock_pq_dlc_02_pqsb": {
+        "cets_presigned": 0,
+        "offchain_sig_storage_mb": 0.0,
+        "pq_safe": "UNVERIFIED (trusted single-custody, <=80b HASH160)",
+        "total_settlement_vB": 14920,
+        "trustless_refund": false
+      },
+      "env2_p2mr_minimal_ctv": {
+        "cets_presigned": 10220,
+        "offchain_sig_storage_mb": 0.33,
+        "pq_safe": "CONDITIONAL (needs PQ oracle leaf)",
+        "total_settlement_vB": 1850,
+        "trustless_refund": true
+      },
+      "env3_regscript_plus_delegation_batch": {
+        "cets_presigned": 0,
+        "pq_safe": true,
+        "total_settlement_vB": 3185,
+        "trustless_refund": true,
+        "vB_per_contract": 318.5
+      },
+      "env3_regscript_pq_dlc_individual": {
+        "cets_presigned": 0,
+        "direct_arith_vB": 3290,
+        "offchain_sig_storage_mb": 0.0,
+        "onchain_equivocation_slash": true,
+        "pq_safe": true,
+        "total_settlement_vB": 4620,
+        "trustless_refund": true
+      }
+    },
+    {
+      "contracts_N": 50,
+      "env1_stock_ecc_dlc": {
+        "cets_presigned": 955250,
+        "offchain_sig_storage_mb": 62.09,
+        "pq_safe": false,
+        "total_settlement_vB": 12350,
+        "trustless_refund": true
+      },
+      "env1_stock_pq_dlc_02_pqsb": {
+        "cets_presigned": 0,
+        "offchain_sig_storage_mb": 0.0,
+        "pq_safe": "UNVERIFIED (trusted single-custody, <=80b HASH160)",
+        "total_settlement_vB": 74600,
+        "trustless_refund": false
+      },
+      "env2_p2mr_minimal_ctv": {
+        "cets_presigned": 51100,
+        "offchain_sig_storage_mb": 1.64,
+        "pq_safe": "CONDITIONAL (needs PQ oracle leaf)",
+        "total_settlement_vB": 9250,
+        "trustless_refund": true
+      },
+      "env3_regscript_plus_delegation_batch": {
+        "cets_presigned": 0,
+        "pq_safe": true,
+        "total_settlement_vB": 7785,
+        "trustless_refund": true,
+        "vB_per_contract": 155.7
+      },
+      "env3_regscript_pq_dlc_individual": {
+        "cets_presigned": 0,
+        "direct_arith_vB": 16450,
+        "offchain_sig_storage_mb": 0.0,
+        "onchain_equivocation_slash": true,
+        "pq_safe": true,
+        "total_settlement_vB": 23100,
+        "trustless_refund": true
+      }
+    },
+    {
+      "contracts_N": 100,
+      "env1_stock_ecc_dlc": {
+        "cets_presigned": 1910500,
+        "offchain_sig_storage_mb": 124.18,
+        "pq_safe": false,
+        "total_settlement_vB": 24700,
+        "trustless_refund": true
+      },
+      "env1_stock_pq_dlc_02_pqsb": {
+        "cets_presigned": 0,
+        "offchain_sig_storage_mb": 0.0,
+        "pq_safe": "UNVERIFIED (trusted single-custody, <=80b HASH160)",
+        "total_settlement_vB": 149200,
+        "trustless_refund": false
+      },
+      "env2_p2mr_minimal_ctv": {
+        "cets_presigned": 102200,
+        "offchain_sig_storage_mb": 3.27,
+        "pq_safe": "CONDITIONAL (needs PQ oracle leaf)",
+        "total_settlement_vB": 18500,
+        "trustless_refund": true
+      },
+      "env3_regscript_plus_delegation_batch": {
+        "cets_presigned": 0,
+        "pq_safe": true,
+        "total_settlement_vB": 13535,
+        "trustless_refund": true,
+        "vB_per_contract": 135.3
+      },
+      "env3_regscript_pq_dlc_individual": {
+        "cets_presigned": 0,
+        "direct_arith_vB": 32900,
+        "offchain_sig_storage_mb": 0.0,
+        "onchain_equivocation_slash": true,
+        "pq_safe": true,
+        "total_settlement_vB": 46200,
+        "trustless_refund": true
+      }
+    },
+    {
+      "contracts_N": 500,
+      "env1_stock_ecc_dlc": {
+        "cets_presigned": 9552500,
+        "offchain_sig_storage_mb": 620.91,
+        "pq_safe": false,
+        "total_settlement_vB": 123500,
+        "trustless_refund": true
+      },
+      "env1_stock_pq_dlc_02_pqsb": {
+        "cets_presigned": 0,
+        "offchain_sig_storage_mb": 0.0,
+        "pq_safe": "UNVERIFIED (trusted single-custody, <=80b HASH160)",
+        "total_settlement_vB": 746000,
+        "trustless_refund": false
+      },
+      "env2_p2mr_minimal_ctv": {
+        "cets_presigned": 511000,
+        "offchain_sig_storage_mb": 16.35,
+        "pq_safe": "CONDITIONAL (needs PQ oracle leaf)",
+        "total_settlement_vB": 92500,
+        "trustless_refund": true
+      },
+      "env3_regscript_plus_delegation_batch": {
+        "cets_presigned": 0,
+        "pq_safe": true,
+        "total_settlement_vB": 59535,
+        "trustless_refund": true,
+        "vB_per_contract": 119.1
+      },
+      "env3_regscript_pq_dlc_individual": {
+        "cets_presigned": 0,
+        "direct_arith_vB": 164500,
+        "offchain_sig_storage_mb": 0.0,
+        "onchain_equivocation_slash": true,
+        "pq_safe": true,
+        "total_settlement_vB": 231000,
+        "trustless_refund": true
+      }
+    }
+  ],
+  "program_sizes": {
+    "coop_rollover": 264,
+    "direct_arithmetic_zero_cet": 382,
+    "liquidation": 320,
+    "oracle_equivocation_slash": 283,
+    "threshold_settle_2of3": 610,
+    "trustless_expiry_refund": 250
+  },
+  "schema": "regvm-06-receipt-v1",
+  "totals": {
+    "accepts": 6,
+    "cases": 11,
+    "rejects": 5
+  }
+}

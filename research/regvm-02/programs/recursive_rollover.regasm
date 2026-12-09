@@ -1,0 +1,142 @@
+# REGVM-02 Program 2: Recursive reserve rollover (MATT state-leaf + withdrawal)
+READ r0 36
+READ r1 8
+READ r4 32
+READ r3 1
+READ r14 32
+# 1. Reconstruct spent P2MR scriptPubKey from old state leaf (epoch=r3, hist=r14)
+CONST r11 0xaeea8fdc4208983105734b58081d1e2638d35f1cb54008d4d357ca03be78e9ee
+CONST r12 0xe827b01310b00021
+HASH r7 32 r11 r11 r12 r3 r14
+MOVE r8 r4
+MOVE r9 z0
+MOVE r10 z0
+REPEAT 8
+  IF r9
+  ELSE
+    SLICE r11 bytes[i] r7 0 4 5
+    SLICE r12 bytes[i] r8 0 4 5
+    EQUAL r13 r11 r12
+    IF r13
+    ELSE
+      BYTEREV r11 r11
+      BYTEREV r12 r12
+      LT r10 r11 r12
+      MOVE r9 b1
+    END
+  END
+END
+CONST r11 0x1941a1f2e56eb95fa2a9f194be5c01f7216f33ed82b091463490d05bf516a015
+IF r10
+  HASH r7 32 r11 r11 r7 r8
+ELSE
+  HASH r7 32 r11 r11 r8 r7
+END
+CONST r9 0x225220
+JOIN r2 r9 r7
+# 2. Park input opening on altstack (bottom->top: r0, r1, r2, r4)
+TOALT r0
+TOALT r1
+TOALT r2
+TOALT r4
+# 3. Read & authenticate withdrawal: idx(1B), recipient(32B), withdraw_amt(8B), fee(8B)
+READ r5 1
+READ r6 32
+READ r7 8
+READ r8 8
+HASH r9 32 r3 r6 r7
+CONST r10 0x524547564d30322f524f4c4c2f
+PATH r9 r10 r5 node:2 1:32 r9
+CONST r10 0x5e7cbfde9d7ac8c2fc57706cb0892050d839526f8c8feac60d85c9e06f366ae4
+VERIFY_EQUAL r9 r10
+# 4. Bounded fee & positive rollover conservation
+LT r10 z0 r7
+VERIFY r10
+CONST r10 0xf301
+
+LT r10 r10 r8
+VERIFY r10
+CONST r10 0x1127
+
+LT r10 r8 r10
+VERIFY r10
+# Pop r4, r2, r1 to check r7 + r8 < r1, then push r1, r2, r4 back
+FROMALT r4
+FROMALT r2
+FROMALT r1
+ADD r10 r7 r8
+LT r11 r10 r1
+VERIFY r11
+SUB r5 r1 r10
+JOIN r5 r5 z8
+SLICE r5 bytes r5 0 8 8
+JOIN r7 r7 z8
+SLICE r7 bytes r7 0 8 8
+# Push r1, r2, r4, recipient(r6), withdraw_le64(r7), rem_le64(r5) onto altstack
+TOALT r1
+TOALT r2
+TOALT r4
+TOALT r6
+TOALT r7
+TOALT r5
+# 5. Increment epoch and evolve history_hash
+JOIN r3 r3 b0
+CONST r12 0xfa00
+
+LT r13 r3 r12
+VERIFY r13
+ADD r3 r3 b1
+SLICE r3 bytes r3 0 1 1
+HASH r14 32 r14 r6 r7
+# 6. Compute new_root in r7 = TapBranch(r4, TapLeaf(new_state))
+CONST r11 0xaeea8fdc4208983105734b58081d1e2638d35f1cb54008d4d357ca03be78e9ee
+CONST r12 0xe827b01310b00021
+HASH r7 32 r11 r11 r12 r3 r14
+MOVE r8 r4
+MOVE r9 z0
+MOVE r10 z0
+REPEAT 8
+  IF r9
+  ELSE
+    SLICE r11 bytes[i] r7 0 4 5
+    SLICE r12 bytes[i] r8 0 4 5
+    EQUAL r13 r11 r12
+    IF r13
+    ELSE
+      BYTEREV r11 r11
+      BYTEREV r12 r12
+      LT r10 r11 r12
+      MOVE r9 b1
+    END
+  END
+END
+CONST r11 0x1941a1f2e56eb95fa2a9f194be5c01f7216f33ed82b091463490d05bf516a015
+IF r10
+  HASH r7 32 r11 r11 r7 r8
+ELSE
+  HASH r7 32 r11 r11 r8 r7
+END
+# Move new_root to r6_tmp via result stack, restore altstack cleanly
+MOVE stack r7
+FROMALT r5
+FROMALT r7
+FROMALT r6
+FROMALT r4
+FROMALT r2
+FROMALT r1
+FROMALT r0
+TAKE r8 z0
+# Now: r5=rem_le64, r8=new_root, r7=withdraw_le64, r6=recipient_root
+CONST r9 0x225220
+HASH r5 32 r5 r9 r8 r7 r9 r6
+HASH r0 32 r0
+HASH r1 32 r1
+HASH r2 32 r2
+CONST r3 0xfdffffff
+HASH r3 32 r3
+CONST r11 0xf40a48df4b2a70c8b4924bf2654661ed3d95fd66a313eb87237597c628e4a031
+CONST r12 0x00000200000000000000
+CONST r13 0xffffffff
+HASH r13 32 r11 r11 r12 r0 r1 r2 r3 r5 b2 z4 r4 b0 r13
+SIGHASH r14 DEFAULT
+VERIFY_EQUAL r14 r13
