@@ -1,0 +1,40 @@
+name: UTXO-HBS-02 reproducibility
+on:
+  pull_request:
+    paths:
+      - 'research/utxo-hbs-02/**'
+      - '.github/workflows/utxo-hbs-02.yml'
+  push:
+    branches: ['research/utxo-hbs-02-20261211']
+    paths:
+      - 'research/utxo-hbs-02/**'
+      - '.github/workflows/utxo-hbs-02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch pinned SHRINCS
+        run: |
+          git init /tmp/utxo-hbs-02-shrincs
+          git -C /tmp/utxo-hbs-02-shrincs fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git 4a01ad55578d83931ffa4b29f6a8931691725a12
+          git -C /tmp/utxo-hbs-02-shrincs checkout --detach FETCH_HEAD
+      - name: Wallet process faults, anchor and derivation domains
+        run: |
+          python3 research/utxo-hbs-02/run_suite.py --upstream /tmp/utxo-hbs-02-shrincs --out /tmp/utxo-hbs-02-results.json
+      - name: Real crypto samples and declared workload accounting
+        run: |
+          python3 research/utxo-hbs-02/compare_trees.py --upstream /tmp/utxo-hbs-02-shrincs --out /tmp/utxo-hbs-02-trees.json
+          python3 research/utxo-hbs-02/check_replay.py /tmp/utxo-hbs-02-results.json /tmp/utxo-hbs-02-trees.json
+          python3 research/utxo-hbs-02/bundle.py --check
+      - name: Archive replay receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: utxo-hbs-02-replay
+          path: |
+            /tmp/utxo-hbs-02-results.json
+            /tmp/utxo-hbs-02-trees.json
