@@ -1,0 +1,2382 @@
+{
+  "crypto_samples": 26,
+  "experiment": "UTXO-HBS-02 tree comparison",
+  "samples": [
+    {
+      "capacity": 4,
+      "changed_intent_rejected": true,
+      "counter": 0,
+      "keygen_work": {
+        "sha256_calls": 289798,
+        "uncached_compression_blocks": 584236
+      },
+      "profile": "balanced4",
+      "sign_work": {
+        "sha256_calls": 1880,
+        "uncached_compression_blocks": 3786
+      },
+      "signature_bytes": 564,
+      "signature_sha256": "6db72bf86f0aff49a5b37983bf619d7d88ee86e59156553e2ac363cc87a45337",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 246,
+        "uncached_compression_blocks": 501
+      }
+    },
+    {
+      "capacity": 4,
+      "changed_intent_rejected": true,
+      "counter": 1,
+      "keygen_work": {
+        "sha256_calls": 289798,
+        "uncached_compression_blocks": 584236
+      },
+      "profile": "balanced4",
+      "sign_work": {
+        "sha256_calls": 2097,
+        "uncached_compression_blocks": 4220
+      },
+      "signature_bytes": 564,
+      "signature_sha256": "165e93afa7617f0754e116e04a115adb707fba5b27f95039db663dfc802744d6",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 246,
+        "uncached_compression_blocks": 501
+      }
+    },
+    {
+      "capacity": 4,
+      "changed_intent_rejected": true,
+      "counter": 3,
+      "keygen_work": {
+        "sha256_calls": 289798,
+        "uncached_compression_blocks": 584236
+      },
+      "profile": "balanced4",
+      "sign_work": {
+        "sha256_calls": 1844,
+        "uncached_compression_blocks": 3714
+      },
+      "signature_bytes": 564,
+      "signature_sha256": "02a8d47ab26cc1dc34322349c6bef793e2885335cfc3ff510d671c968e3d8016",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 246,
+        "uncached_compression_blocks": 501
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 0,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "balanced16",
+      "sign_work": {
+        "sha256_calls": 8089,
+        "uncached_compression_blocks": 16300
+      },
+      "signature_bytes": 596,
+      "signature_sha256": "f1a10a358d1a2e51d202f9e655a4ce67b5d3e2dde7222023d8688d191cb79454",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 248,
+        "uncached_compression_blocks": 505
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 1,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "balanced16",
+      "sign_work": {
+        "sha256_calls": 8459,
+        "uncached_compression_blocks": 17040
+      },
+      "signature_bytes": 596,
+      "signature_sha256": "d0cc47f9a2b4e63716bc7611b41b566f7ef91ca9c36c0def4f2428eedabb9a0e",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 248,
+        "uncached_compression_blocks": 505
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 3,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "balanced16",
+      "sign_work": {
+        "sha256_calls": 8021,
+        "uncached_compression_blocks": 16164
+      },
+      "signature_bytes": 596,
+      "signature_sha256": "1a28a47b2495343cbce202b0b123ac7fe4416a3cab22b972f96ccecafa209b4d",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 248,
+        "uncached_compression_blocks": 505
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 5,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "balanced16",
+      "sign_work": {
+        "sha256_calls": 8020,
+        "uncached_compression_blocks": 16162
+      },
+      "signature_bytes": 596,
+      "signature_sha256": "4efdcab5803d85a4a61bf9d5287fe5cd53a5b8a48e3d5f0cb3bbd62adb76fd8e",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 248,
+        "uncached_compression_blocks": 505
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 0,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "balanced64",
+      "sign_work": {
+        "sha256_calls": 32723,
+        "uncached_compression_blocks": 65952
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "62d40de1ceebe1bcf34569614be4f61801b729b27218f869e6eab584dacb10fa",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 1,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "balanced64",
+      "sign_work": {
+        "sha256_calls": 32654,
+        "uncached_compression_blocks": 65814
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "883ebbf19abf634fea156c28deb7e67bc9d0c8e54094216a399101288612f821",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 3,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "balanced64",
+      "sign_work": {
+        "sha256_calls": 32669,
+        "uncached_compression_blocks": 65844
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "5942753c852b90c7e902423232db4590d6b820a94b4c910d104a01f16899a571",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 5,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "balanced64",
+      "sign_work": {
+        "sha256_calls": 33006,
+        "uncached_compression_blocks": 66518
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "f5ebf1ee0a7171e77e3d2fdec5b53c35f298cff946e08b880a0bd03290d0ad99",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 19,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "balanced64",
+      "sign_work": {
+        "sha256_calls": 32746,
+        "uncached_compression_blocks": 65998
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "2796427267f5a5ee9e0719b8bb16f63e22201f54e4d3a05693f2a7905559fe9a",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 256,
+      "changed_intent_rejected": true,
+      "counter": 0,
+      "keygen_work": {
+        "sha256_calls": 419326,
+        "uncached_compression_blocks": 845308
+      },
+      "profile": "balanced256",
+      "sign_work": {
+        "sha256_calls": 131534,
+        "uncached_compression_blocks": 265110
+      },
+      "signature_bytes": 660,
+      "signature_sha256": "754c2e77d6961ec868aeaa08a3410237dccceb6940b7053022a44320d8d0ed08",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 252,
+        "uncached_compression_blocks": 513
+      }
+    },
+    {
+      "capacity": 256,
+      "changed_intent_rejected": true,
+      "counter": 1,
+      "keygen_work": {
+        "sha256_calls": 419326,
+        "uncached_compression_blocks": 845308
+      },
+      "profile": "balanced256",
+      "sign_work": {
+        "sha256_calls": 131373,
+        "uncached_compression_blocks": 264788
+      },
+      "signature_bytes": 660,
+      "signature_sha256": "f4b8e3572ab6c10d99c0c5f8e83e4315200486d837e5b91277075d59e3e7e405",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 252,
+        "uncached_compression_blocks": 513
+      }
+    },
+    {
+      "capacity": 256,
+      "changed_intent_rejected": true,
+      "counter": 3,
+      "keygen_work": {
+        "sha256_calls": 419326,
+        "uncached_compression_blocks": 845308
+      },
+      "profile": "balanced256",
+      "sign_work": {
+        "sha256_calls": 131353,
+        "uncached_compression_blocks": 264748
+      },
+      "signature_bytes": 660,
+      "signature_sha256": "85e58b4d68a374534d8c0e470d5f78621c6954df9dd4ad22305d63d327116814",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 252,
+        "uncached_compression_blocks": 513
+      }
+    },
+    {
+      "capacity": 256,
+      "changed_intent_rejected": true,
+      "counter": 5,
+      "keygen_work": {
+        "sha256_calls": 419326,
+        "uncached_compression_blocks": 845308
+      },
+      "profile": "balanced256",
+      "sign_work": {
+        "sha256_calls": 131358,
+        "uncached_compression_blocks": 264758
+      },
+      "signature_bytes": 660,
+      "signature_sha256": "1a7492f3672a2cec718bec28e5e3a1d69fcaec23e367c0741633a4d22833a9ab",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 252,
+        "uncached_compression_blocks": 513
+      }
+    },
+    {
+      "capacity": 256,
+      "changed_intent_rejected": true,
+      "counter": 19,
+      "keygen_work": {
+        "sha256_calls": 419326,
+        "uncached_compression_blocks": 845308
+      },
+      "profile": "balanced256",
+      "sign_work": {
+        "sha256_calls": 131461,
+        "uncached_compression_blocks": 264964
+      },
+      "signature_bytes": 660,
+      "signature_sha256": "06802ba5d72637ff0bd0b090f60425edabe68b6f3849eb60e09470fa6aee613e",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 252,
+        "uncached_compression_blocks": 513
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 0,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "unbalanced16",
+      "sign_work": {
+        "sha256_calls": 8023,
+        "uncached_compression_blocks": 16168
+      },
+      "signature_bytes": 548,
+      "signature_sha256": "5cb5a6ec8edf18ab15a7137f7a8c8369a93b1e222dd2558e74ab253e778a5680",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 245,
+        "uncached_compression_blocks": 499
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 1,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "unbalanced16",
+      "sign_work": {
+        "sha256_calls": 7999,
+        "uncached_compression_blocks": 16120
+      },
+      "signature_bytes": 564,
+      "signature_sha256": "4b9ba426b171fdf59e977784e0b4e4578fb358d8cad23453ef0f2b1650317431",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 246,
+        "uncached_compression_blocks": 501
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 3,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "unbalanced16",
+      "sign_work": {
+        "sha256_calls": 8037,
+        "uncached_compression_blocks": 16196
+      },
+      "signature_bytes": 596,
+      "signature_sha256": "7c2386b812ea11835037eb4d3a67a0b64eb38d08ec680f4a791d6457ec6ecc1c",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 248,
+        "uncached_compression_blocks": 505
+      }
+    },
+    {
+      "capacity": 16,
+      "changed_intent_rejected": true,
+      "counter": 5,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "profile": "unbalanced16",
+      "sign_work": {
+        "sha256_calls": 8005,
+        "uncached_compression_blocks": 16132
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "708036d95c386fb645db1af6bf31fc2f32711f01f1b203a116827fd14814303a",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 0,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "unbalanced64",
+      "sign_work": {
+        "sha256_calls": 32699,
+        "uncached_compression_blocks": 65904
+      },
+      "signature_bytes": 548,
+      "signature_sha256": "d12b939fea8262042161e2f8c42b9c4e213ad1074600ba0ef9f65af266e9baba",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 245,
+        "uncached_compression_blocks": 499
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 1,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "unbalanced64",
+      "sign_work": {
+        "sha256_calls": 32697,
+        "uncached_compression_blocks": 65900
+      },
+      "signature_bytes": 564,
+      "signature_sha256": "7b39fdfe881815863aaf52388a44131eb601df208b8243e30773f39abe059f45",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 246,
+        "uncached_compression_blocks": 501
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 3,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "unbalanced64",
+      "sign_work": {
+        "sha256_calls": 32773,
+        "uncached_compression_blocks": 66052
+      },
+      "signature_bytes": 596,
+      "signature_sha256": "fcc08609fae6a88bf5c260fdc9d748f0d8973a9e986a0f97ccc6fe6a6985c9f5",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 248,
+        "uncached_compression_blocks": 505
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 5,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "unbalanced64",
+      "sign_work": {
+        "sha256_calls": 32733,
+        "uncached_compression_blocks": 65972
+      },
+      "signature_bytes": 628,
+      "signature_sha256": "ac4123cf7cf13367b72c4b058fa94a5fe6a725335c9652b13bc8874139894618",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 250,
+        "uncached_compression_blocks": 509
+      }
+    },
+    {
+      "capacity": 64,
+      "changed_intent_rejected": true,
+      "counter": 19,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "profile": "unbalanced64",
+      "sign_work": {
+        "sha256_calls": 32642,
+        "uncached_compression_blocks": 65790
+      },
+      "signature_bytes": 854,
+      "signature_sha256": "784ba37f433f3f048e95483554fa85c972cc2a2727140c92065ead3137fc4459",
+      "verified": true,
+      "verify_work": {
+        "sha256_calls": 264,
+        "uncached_compression_blocks": 537
+      }
+    }
+  ],
+  "scope": {
+    "consensus": "Conditional native format from HBS01; no Core validation.",
+    "crypto": "Actual pinned reference signatures, verification and SHA256 work instrumentation.",
+    "fees": "Only confirmed transactions contribute on-chain vbytes. Abandoned signatures contribute separate payload bytes.",
+    "traces": "Symbolic allocation and byte accounting on declared synthetic traces; complete traces are not cryptographically executed.",
+    "work": "Compression blocks of individual unoptimized SHA256 calls including padding; no midstate reuse; samples are not worst-case bounds."
+  },
+  "trace_accounting": [
+    {
+      "cached_retries": 1,
+      "capacity": 4,
+      "confirmed_transaction_vbytes": 294,
+      "final_signature_bytes": 564,
+      "new_signature_payload_bytes": 564,
+      "new_signatures": 1,
+      "profile": "balanced4",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 0,
+      "trace": "one_intent_with_retry",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 564
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 302,
+      "final_signature_bytes": 596,
+      "new_signature_payload_bytes": 596,
+      "new_signatures": 1,
+      "profile": "balanced16",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 0,
+      "trace": "one_intent_with_retry",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 596
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 310,
+      "final_signature_bytes": 628,
+      "new_signature_payload_bytes": 628,
+      "new_signatures": 1,
+      "profile": "balanced64",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 0,
+      "trace": "one_intent_with_retry",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 628
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 256,
+      "confirmed_transaction_vbytes": 318,
+      "final_signature_bytes": 660,
+      "new_signature_payload_bytes": 660,
+      "new_signatures": 1,
+      "profile": "balanced256",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 0,
+      "trace": "one_intent_with_retry",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 660
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 290,
+      "final_signature_bytes": 548,
+      "new_signature_payload_bytes": 548,
+      "new_signatures": 1,
+      "profile": "unbalanced16",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 0,
+      "trace": "one_intent_with_retry",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 548
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 290,
+      "final_signature_bytes": 548,
+      "new_signature_payload_bytes": 548,
+      "new_signatures": 1,
+      "profile": "unbalanced64",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 0,
+      "trace": "one_intent_with_retry",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 548
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 4,
+      "confirmed_transaction_vbytes": 294,
+      "final_signature_bytes": 564,
+      "new_signature_payload_bytes": 1692,
+      "new_signatures": 3,
+      "profile": "balanced4",
+      "stateful_reservations": 3,
+      "stateful_signatures": 3,
+      "stateless_signatures": 0,
+      "trace": "three_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 1,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 2,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 564
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 302,
+      "final_signature_bytes": 596,
+      "new_signature_payload_bytes": 1788,
+      "new_signatures": 3,
+      "profile": "balanced16",
+      "stateful_reservations": 3,
+      "stateful_signatures": 3,
+      "stateless_signatures": 0,
+      "trace": "three_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 1,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 2,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 596
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 310,
+      "final_signature_bytes": 628,
+      "new_signature_payload_bytes": 1884,
+      "new_signatures": 3,
+      "profile": "balanced64",
+      "stateful_reservations": 3,
+      "stateful_signatures": 3,
+      "stateless_signatures": 0,
+      "trace": "three_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 1,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 2,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 628
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 256,
+      "confirmed_transaction_vbytes": 318,
+      "final_signature_bytes": 660,
+      "new_signature_payload_bytes": 1980,
+      "new_signatures": 3,
+      "profile": "balanced256",
+      "stateful_reservations": 3,
+      "stateful_signatures": 3,
+      "stateless_signatures": 0,
+      "trace": "three_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 1,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 2,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 660
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 298,
+      "final_signature_bytes": 580,
+      "new_signature_payload_bytes": 1692,
+      "new_signatures": 3,
+      "profile": "unbalanced16",
+      "stateful_reservations": 3,
+      "stateful_signatures": 3,
+      "stateless_signatures": 0,
+      "trace": "three_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 548
+        },
+        {
+          "counter": 1,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 2,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 580
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 298,
+      "final_signature_bytes": 580,
+      "new_signature_payload_bytes": 1692,
+      "new_signatures": 3,
+      "profile": "unbalanced64",
+      "stateful_reservations": 3,
+      "stateful_signatures": 3,
+      "stateless_signatures": 0,
+      "trace": "three_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 548
+        },
+        {
+          "counter": 1,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 2,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 580
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 0,
+      "capacity": 4,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 24236,
+      "new_signatures": 6,
+      "profile": "balanced4",
+      "stateful_reservations": 4,
+      "stateful_signatures": 2,
+      "stateless_signatures": 4,
+      "trace": "two_crashes_six_intents",
+      "trace_signatures": [
+        {
+          "counter": 1,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 3,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": null,
+          "intent": "c",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "d",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "e",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "f",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 2
+    },
+    {
+      "cached_retries": 0,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 302,
+      "final_signature_bytes": 596,
+      "new_signature_payload_bytes": 3576,
+      "new_signatures": 6,
+      "profile": "balanced16",
+      "stateful_reservations": 8,
+      "stateful_signatures": 6,
+      "stateless_signatures": 0,
+      "trace": "two_crashes_six_intents",
+      "trace_signatures": [
+        {
+          "counter": 1,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 3,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 4,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 5,
+          "intent": "d",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 6,
+          "intent": "e",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 7,
+          "intent": "f",
+          "mode": "stateful",
+          "signature_bytes": 596
+        }
+      ],
+      "unused_burned_slots": 2
+    },
+    {
+      "cached_retries": 0,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 310,
+      "final_signature_bytes": 628,
+      "new_signature_payload_bytes": 3768,
+      "new_signatures": 6,
+      "profile": "balanced64",
+      "stateful_reservations": 8,
+      "stateful_signatures": 6,
+      "stateless_signatures": 0,
+      "trace": "two_crashes_six_intents",
+      "trace_signatures": [
+        {
+          "counter": 1,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 3,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 4,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 5,
+          "intent": "d",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 6,
+          "intent": "e",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 7,
+          "intent": "f",
+          "mode": "stateful",
+          "signature_bytes": 628
+        }
+      ],
+      "unused_burned_slots": 2
+    },
+    {
+      "cached_retries": 0,
+      "capacity": 256,
+      "confirmed_transaction_vbytes": 318,
+      "final_signature_bytes": 660,
+      "new_signature_payload_bytes": 3960,
+      "new_signatures": 6,
+      "profile": "balanced256",
+      "stateful_reservations": 8,
+      "stateful_signatures": 6,
+      "stateless_signatures": 0,
+      "trace": "two_crashes_six_intents",
+      "trace_signatures": [
+        {
+          "counter": 1,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 3,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 4,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 5,
+          "intent": "d",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 6,
+          "intent": "e",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 7,
+          "intent": "f",
+          "mode": "stateful",
+          "signature_bytes": 660
+        }
+      ],
+      "unused_burned_slots": 2
+    },
+    {
+      "cached_retries": 0,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 318,
+      "final_signature_bytes": 660,
+      "new_signature_payload_bytes": 3704,
+      "new_signatures": 6,
+      "profile": "unbalanced16",
+      "stateful_reservations": 8,
+      "stateful_signatures": 6,
+      "stateless_signatures": 0,
+      "trace": "two_crashes_six_intents",
+      "trace_signatures": [
+        {
+          "counter": 1,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 3,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 4,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 612
+        },
+        {
+          "counter": 5,
+          "intent": "d",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 6,
+          "intent": "e",
+          "mode": "stateful",
+          "signature_bytes": 644
+        },
+        {
+          "counter": 7,
+          "intent": "f",
+          "mode": "stateful",
+          "signature_bytes": 660
+        }
+      ],
+      "unused_burned_slots": 2
+    },
+    {
+      "cached_retries": 0,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 318,
+      "final_signature_bytes": 660,
+      "new_signature_payload_bytes": 3704,
+      "new_signatures": 6,
+      "profile": "unbalanced64",
+      "stateful_reservations": 8,
+      "stateful_signatures": 6,
+      "stateless_signatures": 0,
+      "trace": "two_crashes_six_intents",
+      "trace_signatures": [
+        {
+          "counter": 1,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 3,
+          "intent": "b",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 4,
+          "intent": "c",
+          "mode": "stateful",
+          "signature_bytes": 612
+        },
+        {
+          "counter": 5,
+          "intent": "d",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 6,
+          "intent": "e",
+          "mode": "stateful",
+          "signature_bytes": 644
+        },
+        {
+          "counter": 7,
+          "intent": "f",
+          "mode": "stateful",
+          "signature_bytes": 660
+        }
+      ],
+      "unused_burned_slots": 2
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 4,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 94688,
+      "new_signatures": 20,
+      "profile": "balanced4",
+      "stateful_reservations": 4,
+      "stateful_signatures": 4,
+      "stateless_signatures": 16,
+      "trace": "twenty_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "0",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 1,
+          "intent": "1",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 2,
+          "intent": "2",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 3,
+          "intent": "3",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": null,
+          "intent": "4",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "5",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "6",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "7",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "8",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "9",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "10",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "11",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "12",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "13",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "14",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "15",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "16",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "17",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "18",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "19",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 32644,
+      "new_signatures": 20,
+      "profile": "balanced16",
+      "stateful_reservations": 16,
+      "stateful_signatures": 16,
+      "stateless_signatures": 4,
+      "trace": "twenty_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "0",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 1,
+          "intent": "1",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 2,
+          "intent": "2",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 3,
+          "intent": "3",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 4,
+          "intent": "4",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 5,
+          "intent": "5",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 6,
+          "intent": "6",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 7,
+          "intent": "7",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 8,
+          "intent": "8",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 9,
+          "intent": "9",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 10,
+          "intent": "10",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 11,
+          "intent": "11",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 12,
+          "intent": "12",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 13,
+          "intent": "13",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 14,
+          "intent": "14",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 15,
+          "intent": "15",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": null,
+          "intent": "16",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "17",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "18",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "19",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 310,
+      "final_signature_bytes": 628,
+      "new_signature_payload_bytes": 12560,
+      "new_signatures": 20,
+      "profile": "balanced64",
+      "stateful_reservations": 20,
+      "stateful_signatures": 20,
+      "stateless_signatures": 0,
+      "trace": "twenty_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "0",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 1,
+          "intent": "1",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 2,
+          "intent": "2",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 3,
+          "intent": "3",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 4,
+          "intent": "4",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 5,
+          "intent": "5",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 6,
+          "intent": "6",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 7,
+          "intent": "7",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 8,
+          "intent": "8",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 9,
+          "intent": "9",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 10,
+          "intent": "10",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 11,
+          "intent": "11",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 12,
+          "intent": "12",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 13,
+          "intent": "13",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 14,
+          "intent": "14",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 15,
+          "intent": "15",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 16,
+          "intent": "16",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 17,
+          "intent": "17",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 18,
+          "intent": "18",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 19,
+          "intent": "19",
+          "mode": "stateful",
+          "signature_bytes": 628
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 256,
+      "confirmed_transaction_vbytes": 318,
+      "final_signature_bytes": 660,
+      "new_signature_payload_bytes": 13200,
+      "new_signatures": 20,
+      "profile": "balanced256",
+      "stateful_reservations": 20,
+      "stateful_signatures": 20,
+      "stateless_signatures": 0,
+      "trace": "twenty_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "0",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 1,
+          "intent": "1",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 2,
+          "intent": "2",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 3,
+          "intent": "3",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 4,
+          "intent": "4",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 5,
+          "intent": "5",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 6,
+          "intent": "6",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 7,
+          "intent": "7",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 8,
+          "intent": "8",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 9,
+          "intent": "9",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 10,
+          "intent": "10",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 11,
+          "intent": "11",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 12,
+          "intent": "12",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 13,
+          "intent": "13",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 14,
+          "intent": "14",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 15,
+          "intent": "15",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 16,
+          "intent": "16",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 17,
+          "intent": "17",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 18,
+          "intent": "18",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 19,
+          "intent": "19",
+          "mode": "stateful",
+          "signature_bytes": 660
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 33788,
+      "new_signatures": 20,
+      "profile": "unbalanced16",
+      "stateful_reservations": 16,
+      "stateful_signatures": 16,
+      "stateless_signatures": 4,
+      "trace": "twenty_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "0",
+          "mode": "stateful",
+          "signature_bytes": 548
+        },
+        {
+          "counter": 1,
+          "intent": "1",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 2,
+          "intent": "2",
+          "mode": "stateful",
+          "signature_bytes": 580
+        },
+        {
+          "counter": 3,
+          "intent": "3",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 4,
+          "intent": "4",
+          "mode": "stateful",
+          "signature_bytes": 612
+        },
+        {
+          "counter": 5,
+          "intent": "5",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 6,
+          "intent": "6",
+          "mode": "stateful",
+          "signature_bytes": 644
+        },
+        {
+          "counter": 7,
+          "intent": "7",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 8,
+          "intent": "8",
+          "mode": "stateful",
+          "signature_bytes": 677
+        },
+        {
+          "counter": 9,
+          "intent": "9",
+          "mode": "stateful",
+          "signature_bytes": 693
+        },
+        {
+          "counter": 10,
+          "intent": "10",
+          "mode": "stateful",
+          "signature_bytes": 709
+        },
+        {
+          "counter": 11,
+          "intent": "11",
+          "mode": "stateful",
+          "signature_bytes": 725
+        },
+        {
+          "counter": 12,
+          "intent": "12",
+          "mode": "stateful",
+          "signature_bytes": 741
+        },
+        {
+          "counter": 13,
+          "intent": "13",
+          "mode": "stateful",
+          "signature_bytes": 757
+        },
+        {
+          "counter": 14,
+          "intent": "14",
+          "mode": "stateful",
+          "signature_bytes": 773
+        },
+        {
+          "counter": 15,
+          "intent": "15",
+          "mode": "stateful",
+          "signature_bytes": 773
+        },
+        {
+          "counter": null,
+          "intent": "16",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "17",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "18",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        },
+        {
+          "counter": null,
+          "intent": "19",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 366,
+      "final_signature_bytes": 854,
+      "new_signature_payload_bytes": 14016,
+      "new_signatures": 20,
+      "profile": "unbalanced64",
+      "stateful_reservations": 20,
+      "stateful_signatures": 20,
+      "stateless_signatures": 0,
+      "trace": "twenty_distinct_attempts",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "0",
+          "mode": "stateful",
+          "signature_bytes": 548
+        },
+        {
+          "counter": 1,
+          "intent": "1",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": 2,
+          "intent": "2",
+          "mode": "stateful",
+          "signature_bytes": 580
+        },
+        {
+          "counter": 3,
+          "intent": "3",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": 4,
+          "intent": "4",
+          "mode": "stateful",
+          "signature_bytes": 612
+        },
+        {
+          "counter": 5,
+          "intent": "5",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": 6,
+          "intent": "6",
+          "mode": "stateful",
+          "signature_bytes": 644
+        },
+        {
+          "counter": 7,
+          "intent": "7",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": 8,
+          "intent": "8",
+          "mode": "stateful",
+          "signature_bytes": 677
+        },
+        {
+          "counter": 9,
+          "intent": "9",
+          "mode": "stateful",
+          "signature_bytes": 693
+        },
+        {
+          "counter": 10,
+          "intent": "10",
+          "mode": "stateful",
+          "signature_bytes": 709
+        },
+        {
+          "counter": 11,
+          "intent": "11",
+          "mode": "stateful",
+          "signature_bytes": 725
+        },
+        {
+          "counter": 12,
+          "intent": "12",
+          "mode": "stateful",
+          "signature_bytes": 741
+        },
+        {
+          "counter": 13,
+          "intent": "13",
+          "mode": "stateful",
+          "signature_bytes": 757
+        },
+        {
+          "counter": 14,
+          "intent": "14",
+          "mode": "stateful",
+          "signature_bytes": 773
+        },
+        {
+          "counter": 15,
+          "intent": "15",
+          "mode": "stateful",
+          "signature_bytes": 789
+        },
+        {
+          "counter": 16,
+          "intent": "16",
+          "mode": "stateful",
+          "signature_bytes": 806
+        },
+        {
+          "counter": 17,
+          "intent": "17",
+          "mode": "stateful",
+          "signature_bytes": 822
+        },
+        {
+          "counter": 18,
+          "intent": "18",
+          "mode": "stateful",
+          "signature_bytes": 838
+        },
+        {
+          "counter": 19,
+          "intent": "19",
+          "mode": "stateful",
+          "signature_bytes": 854
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 4,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 6341,
+      "new_signatures": 2,
+      "profile": "balanced4",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 1,
+      "trace": "uncertain_restore",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 564
+        },
+        {
+          "counter": null,
+          "intent": "b",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 6373,
+      "new_signatures": 2,
+      "profile": "balanced16",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 1,
+      "trace": "uncertain_restore",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 596
+        },
+        {
+          "counter": null,
+          "intent": "b",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 6405,
+      "new_signatures": 2,
+      "profile": "balanced64",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 1,
+      "trace": "uncertain_restore",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 628
+        },
+        {
+          "counter": null,
+          "intent": "b",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 256,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 6437,
+      "new_signatures": 2,
+      "profile": "balanced256",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 1,
+      "trace": "uncertain_restore",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 660
+        },
+        {
+          "counter": null,
+          "intent": "b",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 16,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 6325,
+      "new_signatures": 2,
+      "profile": "unbalanced16",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 1,
+      "trace": "uncertain_restore",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 548
+        },
+        {
+          "counter": null,
+          "intent": "b",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    },
+    {
+      "cached_retries": 1,
+      "capacity": 64,
+      "confirmed_transaction_vbytes": 1597,
+      "final_signature_bytes": 5777,
+      "new_signature_payload_bytes": 6325,
+      "new_signatures": 2,
+      "profile": "unbalanced64",
+      "stateful_reservations": 1,
+      "stateful_signatures": 1,
+      "stateless_signatures": 1,
+      "trace": "uncertain_restore",
+      "trace_signatures": [
+        {
+          "counter": 0,
+          "intent": "a",
+          "mode": "stateful",
+          "signature_bytes": 548
+        },
+        {
+          "counter": null,
+          "intent": "b",
+          "mode": "stateless",
+          "signature_bytes": 5777
+        }
+      ],
+      "unused_burned_slots": 0
+    }
+  ],
+  "traces": {
+    "one_intent_with_retry": [
+      [
+        "sign",
+        "a"
+      ],
+      [
+        "retry",
+        "a"
+      ],
+      [
+        "confirm",
+        "a"
+      ]
+    ],
+    "three_distinct_attempts": [
+      [
+        "sign",
+        "a"
+      ],
+      [
+        "sign",
+        "b"
+      ],
+      [
+        "retry",
+        "a"
+      ],
+      [
+        "sign",
+        "c"
+      ],
+      [
+        "confirm",
+        "c"
+      ]
+    ],
+    "twenty_distinct_attempts": [
+      [
+        "sign",
+        "0"
+      ],
+      [
+        "sign",
+        "1"
+      ],
+      [
+        "sign",
+        "2"
+      ],
+      [
+        "sign",
+        "3"
+      ],
+      [
+        "sign",
+        "4"
+      ],
+      [
+        "sign",
+        "5"
+      ],
+      [
+        "sign",
+        "6"
+      ],
+      [
+        "sign",
+        "7"
+      ],
+      [
+        "sign",
+        "8"
+      ],
+      [
+        "sign",
+        "9"
+      ],
+      [
+        "sign",
+        "10"
+      ],
+      [
+        "sign",
+        "11"
+      ],
+      [
+        "sign",
+        "12"
+      ],
+      [
+        "sign",
+        "13"
+      ],
+      [
+        "sign",
+        "14"
+      ],
+      [
+        "sign",
+        "15"
+      ],
+      [
+        "sign",
+        "16"
+      ],
+      [
+        "sign",
+        "17"
+      ],
+      [
+        "sign",
+        "18"
+      ],
+      [
+        "sign",
+        "19"
+      ],
+      [
+        "retry",
+        "19"
+      ],
+      [
+        "confirm",
+        "19"
+      ]
+    ],
+    "two_crashes_six_intents": [
+      [
+        "burn",
+        "crash0"
+      ],
+      [
+        "sign",
+        "a"
+      ],
+      [
+        "burn",
+        "crash1"
+      ],
+      [
+        "sign",
+        "b"
+      ],
+      [
+        "sign",
+        "c"
+      ],
+      [
+        "sign",
+        "d"
+      ],
+      [
+        "sign",
+        "e"
+      ],
+      [
+        "sign",
+        "f"
+      ],
+      [
+        "confirm",
+        "f"
+      ]
+    ],
+    "uncertain_restore": [
+      [
+        "sign",
+        "a"
+      ],
+      [
+        "uncertain",
+        "restore"
+      ],
+      [
+        "sign",
+        "b"
+      ],
+      [
+        "retry",
+        "b"
+      ],
+      [
+        "confirm",
+        "b"
+      ]
+    ]
+  },
+  "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+}

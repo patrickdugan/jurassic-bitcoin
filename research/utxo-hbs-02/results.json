@@ -1,0 +1,149 @@
+{
+  "anchor": {
+    "emulator": {
+      "after_anchor_crash_rejected_stale_host": true,
+      "both_states_rollback_counters": [
+        0,
+        0
+      ],
+      "both_states_rollback_reused_key_counter": true,
+      "callbacks_after_anchor_crash": 0,
+      "callbacks_after_stale_request": 1,
+      "host_only_rollback_rejected": true,
+      "scope": "Software trusted-root emulator with callback probes. Hardware rollback protection and power-loss durability are assumptions.",
+      "status": "PASS"
+    },
+    "real_crypto": {
+      "both_states_rollback_valid_distinct_messages_same_key_counter": true,
+      "callbacks_after_stale_host_request": 1,
+      "counter_sequence": [
+        0,
+        0
+      ],
+      "key_id": "8a8c45b23f8ed24edbaab6e4e9fec77e805c9f832a0f3517bb49fdc4252ea4d2",
+      "signature_sha256": [
+        "bf5525d5d2bb4eec1f9f8bf3e61f9a174351f08a501d9d82a2be2def2627cd72",
+        "cdc75bc99a7ff61145498df59cd14b703b59d57485210ebec329b825d572bdc2"
+      ],
+      "stateful_signature_bytes": [
+        564,
+        564
+      ],
+      "stateless_recovery_bytes": 5777,
+      "stateless_recovery_sha256": "f78ff94a74c8012b933cf9630a25cfd3d7a08c47effaa7d9359f9b7b0ca03efe",
+      "stateless_recovery_verified": true
+    },
+    "scope": "Real pinned SHRINCS on synthetic digests with a software anchor emulator; physical rollback prevention is unimplemented.",
+    "status": "PASS"
+  },
+  "anchor_and_domains_tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 20,
+    "skipped": 0
+  },
+  "experiment": "UTXO-HBS-02",
+  "limits": [
+    "Process termination and stale-state fixtures; physical power loss untested.",
+    "SQLite with intact storage is a crash-consistency arm; restored snapshots can reuse counters.",
+    "The software anchor and signing callback form an assumed trusted boundary.",
+    "Full-state rollback deliberately violates that boundary and must reproduce key reuse.",
+    "Synthetic intents and public fixture seeds; native Bitcoin validation unimplemented."
+  ],
+  "parent_commit": "9dbb74205656f988a92b0c8fb0345e1b582c7617",
+  "runtime": {
+    "platform": "Linux",
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "status": "PASS",
+  "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+  "wallet": {
+    "facts": {
+      "abandoned_claim": {
+        "late_completion_rejected": true,
+        "new_counter": 1,
+        "old_counter": 0
+      },
+      "cache_corruption_rejected": true,
+      "cache_corruption_shapes_rejected_before_signing": 3,
+      "concurrent": {
+        "counters": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "processes": 8,
+        "verified": 8
+      },
+      "exhaustion": {
+        "capacity": 2,
+        "recovery_signature_bytes": 5777,
+        "stateful_counters": [
+          0,
+          1
+        ],
+        "verified": true
+      },
+      "forged_import_root_rejected_before_signing": true,
+      "kill_after_cache": {
+        "byte_identical": true,
+        "counter": 0,
+        "next_counter": 1
+      },
+      "kill_after_reserve": {
+        "burned_counter": 0,
+        "retry_counter": 1,
+        "verified": true
+      },
+      "kill_after_sign": {
+        "burned_counter": 0,
+        "retry_counter": 1,
+        "verified": true
+      },
+      "metadata_mutations_rejected": 2,
+      "outpoint_aliases": {
+        "counters": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "key_families": 1,
+        "outpoints": 4
+      },
+      "reservation_visible_before_crypto": true,
+      "uncertain_state": {
+        "fast_disabled_persists": true,
+        "fresh_stateful_counter_issued": false,
+        "recovery_signature_bytes": 5777,
+        "verified": true
+      },
+      "unsafe_snapshot_control": {
+        "claim": "counter reuse reproduced; no forgery attempted",
+        "different_messages": 2,
+        "reused_counter": 0,
+        "same_key": true,
+        "valid_signatures": 2
+      }
+    },
+    "scope": {
+      "backend": "actual pinned SHRINCS on synthetic intent digests",
+      "concurrency": "eight processes; POSIX lock serializes private-key signing",
+      "crashes": "SIGKILL at acknowledged phase boundaries",
+      "hardware_rollback_tested": false,
+      "power_loss_tested": false,
+      "seed_policy": "public deterministic fixtures only",
+      "storage": "SQLite WAL plus synchronous FULL; snapshot rollback remains unsafe"
+    },
+    "status": "PASS",
+    "tests_run": 13,
+    "tests_skipped": 0,
+    "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+  }
+}
