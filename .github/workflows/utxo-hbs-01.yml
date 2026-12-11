@@ -1,0 +1,39 @@
+name: UTXO-HBS-01 reproducibility
+on:
+  pull_request:
+    paths:
+      - 'research/utxo-hbs-01/**'
+      - '.github/workflows/utxo-hbs-01.yml'
+  push:
+    branches: ['research/utxo-hbs-01-20261211']
+    paths:
+      - 'research/utxo-hbs-01/**'
+      - '.github/workflows/utxo-hbs-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Model, accounting and bundle
+        run: |
+          python3 -m unittest discover -s research/utxo-hbs-01 -p 'test_*.py' -v
+          python3 research/utxo-hbs-01/run_experiment.py
+          python3 research/utxo-hbs-01/sizes.py
+          git diff --exit-code -- research/utxo-hbs-01/results.json research/utxo-hbs-01/sizes.json
+          python3 research/utxo-hbs-01/bundle.py --check
+      - name: Pinned SHRINCS crypto replay
+        run: |
+          git init /tmp/utxo-hbs-shrincs
+          git -C /tmp/utxo-hbs-shrincs fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git 4a01ad55578d83931ffa4b29f6a8931691725a12
+          git -C /tmp/utxo-hbs-shrincs checkout --detach FETCH_HEAD
+          python3 research/utxo-hbs-01/bench_shrincs.py --upstream /tmp/utxo-hbs-shrincs --out /tmp/utxo-hbs-shrincs-replay.json
+          python3 research/utxo-hbs-01/check_replay.py /tmp/utxo-hbs-shrincs-replay.json
+      - name: Archive crypto replay
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: utxo-hbs-01-shrincs-replay
+          path: /tmp/utxo-hbs-shrincs-replay.json

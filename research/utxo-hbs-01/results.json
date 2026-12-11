@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "experiment": "UTXO-HBS-01",
+  "guarded_policy": {
+    "budget_exhaustion_refused": true,
+    "burned_leaf_count": 16,
+    "cached_retry_is_byte_identical": true,
+    "distinct_leaves": 16,
+    "distinct_messages": 16,
+    "single_leaf_recombination_controls_rejected": 16,
+    "single_leaf_recombination_controls_total": 16
+  },
+  "primitive": {
+    "digest_bits": 256,
+    "fixture_seed_public": true,
+    "hash": "SHA-256",
+    "merkle_node_bytes": 32,
+    "name": "educational Lamport OTS",
+    "public_key_bytes": 16384,
+    "secret_bytes": 32,
+    "signature_bytes": 8192,
+    "slots": 16
+  },
+  "scope": {
+    "allocation_model": "sequential calls to the ideal shared service; no concurrency stress test",
+    "bitcoin_core_executed": false,
+    "claim": "reproduced disclosure failure and fixture controls; no security proof",
+    "physical_rollback_resistance_tested": false,
+    "reorg_model": "one-step synthetic rollback; descendant undo unimplemented",
+    "shrincs_implemented": false,
+    "signing_ledger": "ideal shared atomic irreversible service",
+    "size_warning": "Lamport fixture sizes do not estimate SHRINCS or deployment costs",
+    "stateless_recovery_implemented": false
+  },
+  "status": "executed_synthetic_state_machine",
+  "unsafe_chain_only_policy": {
+    "attacker_successfully_spent_stolen_output": true,
+    "conflicting_signatures_exposed": 16,
+    "forged_authorization_verifies": true,
+    "forged_spend_accepted_as_first_spend": true,
+    "forgery_uses_only_public_transcripts": true,
+    "leaf_indices": [
+      0
+    ],
+    "revealed_secret_choices": 512,
+    "root_commitment": "d0df71af8cca5b6435b6be3a0853fa13e329716d75226338ee62b99763fd2815",
+    "subsequent_honest_spend_rejected_as_conflict": true,
+    "target_previously_signed": false,
+    "target_successor_root_controlled_by_attacker": true,
+    "target_txid": "312b66fa3acb2a0c5c78b639bb3d2d2fb3bd1f2f1ebed29654a3cff56df013e9",
+    "total_secret_choices": 512
+  }
+}
