@@ -1,0 +1,943 @@
+{
+  "digest128_profiles": [
+    {
+      "chain_bits": 4,
+      "chain_payload_bytes_if_16_byte_nodes": 512,
+      "chains": 32,
+      "codebook_count_decimal": "5181241160064611531897369560287267312",
+      "codebook_log2_cardinality": 121.962709151,
+      "digest_bits": 128,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "21267647932558653966460912964485513216",
+          "numerator": "323827572504038220743585597517954207"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 65.675840288,
+        "expected_independent_draws_exact": {
+          "denominator": "323827572504038220743585597517954207",
+          "numerator": "21267647932558653966460912964485513216"
+        },
+        "failure_log2": -1450.69578942,
+        "log2_expected_independent_draws": 6.037290849,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "last_digit_bits": 4,
+      "last_digit_pad_bits": 0,
+      "public_key_chain_steps": 480,
+      "radix": 16,
+      "signature_bytes_if_hbs02_format_depth4": 596,
+      "signature_bytes_if_hbs02_format_depth6": 628,
+      "signing_chain_steps": 240,
+      "target_sum": 240,
+      "verification_chain_steps": 240
+    },
+    {
+      "chain_bits": 5,
+      "chain_payload_bytes_if_16_byte_nodes": 416,
+      "chains": 26,
+      "codebook_count_decimal": "2867387981362621143198365099364870760",
+      "codebook_log2_cardinality": 121.109148542,
+      "digest_bits": 128,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "42535295865117307932921825928971026432",
+          "numerator": "358423497670327642899795637420608845"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 118.673290511,
+        "expected_independent_draws_exact": {
+          "denominator": "358423497670327642899795637420608845",
+          "numerator": "42535295865117307932921825928971026432"
+        },
+        "failure_log2": -800.087955566,
+        "log2_expected_independent_draws": 6.890851458,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "last_digit_bits": 3,
+      "last_digit_pad_bits": 2,
+      "public_key_chain_steps": 806,
+      "radix": 32,
+      "signature_bytes_if_hbs02_format_depth4": 500,
+      "signature_bytes_if_hbs02_format_depth6": 532,
+      "signing_chain_steps": 402,
+      "target_sum": 402,
+      "verification_chain_steps": 404
+    },
+    {
+      "chain_bits": 6,
+      "chain_payload_bytes_if_16_byte_nodes": 352,
+      "chains": 22,
+      "codebook_count_decimal": "1558157287622018331785488579787854080",
+      "codebook_log2_cardinality": 120.229252289,
+      "digest_bits": 128,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "1329227995784915872903807060280344576",
+          "numerator": "6086551904773509108537064764796305"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 218.387687574,
+        "expected_independent_draws_exact": {
+          "denominator": "6086551904773509108537064764796305",
+          "numerator": "1329227995784915872903807060280344576"
+        },
+        "failure_log2": -433.932863369,
+        "log2_expected_independent_draws": 7.770747711,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "last_digit_bits": 2,
+      "last_digit_pad_bits": 4,
+      "public_key_chain_steps": 1386,
+      "radix": 64,
+      "signature_bytes_if_hbs02_format_depth4": 436,
+      "signature_bytes_if_hbs02_format_depth6": 468,
+      "signing_chain_steps": 686,
+      "target_sum": 686,
+      "verification_chain_steps": 700
+    },
+    {
+      "chain_bits": 7,
+      "chain_payload_bytes_if_16_byte_nodes": 304,
+      "chains": 19,
+      "codebook_count_decimal": "837536052009934956486356893780026240",
+      "codebook_log2_cardinality": 119.333634614,
+      "digest_bits": 128,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "2658455991569831745807614120560689152",
+          "numerator": "6543250406327616847549663232656455"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 406.289814157,
+        "expected_independent_draws_exact": {
+          "denominator": "6543250406327616847549663232656455",
+          "numerator": "2658455991569831745807614120560689152"
+        },
+        "failure_log2": -232.998726804,
+        "log2_expected_independent_draws": 8.666365386,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "last_digit_bits": 2,
+      "last_digit_pad_bits": 5,
+      "public_key_chain_steps": 2413,
+      "radix": 128,
+      "signature_bytes_if_hbs02_format_depth4": 388,
+      "signature_bytes_if_hbs02_format_depth6": 420,
+      "signing_chain_steps": 1191,
+      "target_sum": 1191,
+      "verification_chain_steps": 1222
+    },
+    {
+      "chain_bits": 8,
+      "chain_payload_bytes_if_16_byte_nodes": 256,
+      "chains": 16,
+      "codebook_count_decimal": "454918678781617793203528879683071744",
+      "codebook_log2_cardinality": 118.453091993,
+      "digest_bits": 128,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "1329227995784915872903807060280344576",
+          "numerator": "1777026088990694504701284686261999"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 748.007023656,
+        "expected_independent_draws_exact": {
+          "denominator": "1777026088990694504701284686261999",
+          "numerator": "1329227995784915872903807060280344576"
+        },
+        "failure_log2": -126.485067442,
+        "log2_expected_independent_draws": 9.546908007,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "last_digit_bits": 8,
+      "last_digit_pad_bits": 0,
+      "public_key_chain_steps": 4080,
+      "radix": 256,
+      "signature_bytes_if_hbs02_format_depth4": 340,
+      "signature_bytes_if_hbs02_format_depth6": 372,
+      "signing_chain_steps": 2040,
+      "target_sum": 2040,
+      "verification_chain_steps": 2040
+    }
+  ],
+  "experiment": "UTXO-HBS-03 exact codebook frontier",
+  "golf_commit": "37d62fe56ff01637edbed77731c43916ed240058",
+  "golf_declared_layers": [
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 336,
+      "chains": 21,
+      "codebook_count_decimal": "3932138059078085353945536883126920",
+      "codebook_log2_cardinality": 111.598941108,
+      "count_scope": "Full N_HTX fixed-sum set; actual signer applies skipOK and searches alternate tree roots.",
+      "declared_skip_subset_count_decimal": "3904133796984096631450854097079323",
+      "golf_signing_probability_measured": false,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "33337763384694829362153599691128832",
+          "numerator": "54613028598306741027021345598985"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 610.436085314,
+        "expected_independent_draws_exact": {
+          "denominator": "54613028598306741027021345598985",
+          "numerator": "33337763384694829362153599691128832"
+        },
+        "failure_log2": -155.013755794,
+        "log2_expected_independent_draws": 9.253696438,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": false,
+      "layer": 0,
+      "maximum_rank_count_decimal": "13310793586582961078474023827650724",
+      "maximum_rank_log2_cardinality": 113.358151813,
+      "public_key_chain_steps": 1113,
+      "radix": 54,
+      "signature_bytes_if_hbs02_format_depth4": 420,
+      "signature_bytes_if_hbs02_format_depth6": 452,
+      "signing_chain_steps": 444,
+      "source_count_reproduced": true,
+      "target_sum": 444,
+      "uniform_word_count_decimal": "2400318963698027714075059177761275904",
+      "verification_chain_steps": 669
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 352,
+      "chains": 22,
+      "codebook_count_decimal": "3375594372784055822939621682083396",
+      "codebook_log2_cardinality": 111.378768685,
+      "count_scope": "Full N_HTX fixed-sum set; actual signer applies skipOK and searches alternate tree roots.",
+      "declared_skip_subset_count_decimal": "3329878497838854655930207939266466",
+      "golf_signing_probability_measured": false,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "863586854220408743801513785592407849",
+          "numerator": "3375594372784055822939621682083396"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 255.832531652,
+        "expected_independent_draws_exact": {
+          "denominator": "3375594372784055822939621682083396",
+          "numerator": "863586854220408743801513785592407849"
+        },
+        "failure_log2": -370.295874333,
+        "log2_expected_independent_draws": 7.999055919,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": false,
+      "layer": 1,
+      "maximum_rank_count_decimal": "5878409752211122083273963783976707",
+      "maximum_rank_log2_cardinality": 112.179053056,
+      "public_key_chain_steps": 924,
+      "radix": 43,
+      "signature_bytes_if_hbs02_format_depth4": 436,
+      "signature_bytes_if_hbs02_format_depth6": 468,
+      "signing_chain_steps": 400,
+      "source_count_reproduced": true,
+      "target_sum": 400,
+      "uniform_word_count_decimal": "863586854220408743801513785592407849",
+      "verification_chain_steps": 524
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 336,
+      "chains": 21,
+      "codebook_count_decimal": "3932138059078085353945536883126920",
+      "codebook_log2_cardinality": 111.598941108,
+      "count_scope": "Full N_HTX fixed-sum set; actual signer applies skipOK and searches alternate tree roots.",
+      "declared_skip_subset_count_decimal": "3904133796984096631450854097079323",
+      "golf_signing_probability_measured": false,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "33337763384694829362153599691128832",
+          "numerator": "54613028598306741027021345598985"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 610.436085314,
+        "expected_independent_draws_exact": {
+          "denominator": "54613028598306741027021345598985",
+          "numerator": "33337763384694829362153599691128832"
+        },
+        "failure_log2": -155.013755794,
+        "log2_expected_independent_draws": 9.253696438,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": false,
+      "layer": 2,
+      "maximum_rank_count_decimal": "13310793586582961078474023827650724",
+      "maximum_rank_log2_cardinality": 113.358151813,
+      "public_key_chain_steps": 1113,
+      "radix": 54,
+      "signature_bytes_if_hbs02_format_depth4": 420,
+      "signature_bytes_if_hbs02_format_depth6": 452,
+      "signing_chain_steps": 444,
+      "source_count_reproduced": true,
+      "target_sum": 444,
+      "uniform_word_count_decimal": "2400318963698027714075059177761275904",
+      "verification_chain_steps": 669
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 352,
+      "chains": 22,
+      "codebook_count_decimal": "3314937321959258818499682779276580",
+      "codebook_log2_cardinality": 111.352608724,
+      "count_scope": "Full N_HTX fixed-sum set; actual signer applies skipOK and searches alternate tree roots.",
+      "declared_skip_subset_count_decimal": "3269656894528854493300944412468903",
+      "golf_signing_probability_measured": false,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "863586854220408743801513785592407849",
+          "numerator": "3314937321959258818499682779276580"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 260.513780607,
+        "expected_independent_draws_exact": {
+          "denominator": "3314937321959258818499682779276580",
+          "numerator": "863586854220408743801513785592407849"
+        },
+        "failure_log2": -363.629106582,
+        "log2_expected_independent_draws": 8.02521588,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": false,
+      "layer": 3,
+      "maximum_rank_count_decimal": "5878409752211122083273963783976707",
+      "maximum_rank_log2_cardinality": 112.179053056,
+      "public_key_chain_steps": 924,
+      "radix": 43,
+      "signature_bytes_if_hbs02_format_depth4": 436,
+      "signature_bytes_if_hbs02_format_depth6": 468,
+      "signing_chain_steps": 399,
+      "source_count_reproduced": true,
+      "target_sum": 399,
+      "uniform_word_count_decimal": "863586854220408743801513785592407849",
+      "verification_chain_steps": 525
+    }
+  ],
+  "same_radix_reduction_controls": [
+    {
+      "can_match_baseline_rank_cardinality": false,
+      "chains": 18,
+      "grind_if_omitted_digest_bits_are_required_zero": {
+        "acceptance_probability_exact": {
+          "denominator": "21267647932558653966460912964485513216",
+          "numerator": "5969757239372881405"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 3.5625649552866586e+18,
+        "expected_independent_draws_exact": {
+          "denominator": "5969757239372881405",
+          "numerator": "21267647932558653966460912964485513216"
+        },
+        "failure_log2": -0.0,
+        "log2_expected_independent_draws": 61.627622027,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": -45.627622027
+      },
+      "maximum_codebook_count_decimal": "95516115829966102480",
+      "maximum_codebook_log2_cardinality": 66.372377973,
+      "radix": 16
+    },
+    {
+      "can_match_baseline_rank_cardinality": false,
+      "chains": 20,
+      "grind_if_omitted_digest_bits_are_required_zero": {
+        "acceptance_probability_exact": {
+          "denominator": "21267647932558653966460912964485513216",
+          "numerator": "1451069698493509419571"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 1.4656530940339102e+16,
+        "expected_independent_draws_exact": {
+          "denominator": "1451069698493509419571",
+          "numerator": "21267647932558653966460912964485513216"
+        },
+        "failure_log2": -0.0,
+        "log2_expected_independent_draws": 53.70239319,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": -37.70239319
+      },
+      "maximum_codebook_count_decimal": "23217115175896150713136",
+      "maximum_codebook_log2_cardinality": 74.29760681,
+      "radix": 16
+    },
+    {
+      "can_match_baseline_rank_cardinality": false,
+      "chains": 21,
+      "grind_if_omitted_digest_bits_are_required_zero": {
+        "acceptance_probability_exact": {
+          "denominator": "2658455991569831745807614120560689152",
+          "numerator": "2832461387587433496237"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 938567425215348.9,
+        "expected_independent_draws_exact": {
+          "denominator": "2832461387587433496237",
+          "numerator": "2658455991569831745807614120560689152"
+        },
+        "failure_log2": -0.0,
+        "log2_expected_independent_draws": 49.737453718,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": -33.737453718
+      },
+      "maximum_codebook_count_decimal": "362555057611191487518336",
+      "maximum_codebook_log2_cardinality": 78.262546282,
+      "radix": 16
+    },
+    {
+      "can_match_baseline_rank_cardinality": false,
+      "chains": 22,
+      "grind_if_omitted_digest_bits_are_required_zero": {
+        "acceptance_probability_exact": {
+          "denominator": "21267647932558653966460912964485513216",
+          "numerator": "354433290129915037134369"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 60004656799487.28,
+        "expected_independent_draws_exact": {
+          "denominator": "354433290129915037134369",
+          "numerator": "21267647932558653966460912964485513216"
+        },
+        "failure_log2": -2e-09,
+        "log2_expected_independent_draws": 45.770139702,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": -29.770139702
+      },
+      "maximum_codebook_count_decimal": "5670932642078640594149904",
+      "maximum_codebook_log2_cardinality": 82.229860298,
+      "radix": 16
+    }
+  ],
+  "scope": [
+    "Integer coefficients independently cross-checked; no changed signature primitive executed.",
+    "log2(codebook size) measures encoding cardinality and is not a concrete security claim.",
+    "Grinding probability assumes independent uniform draws in the stated domain; mapper and bias analysis remain obligations.",
+    "Chain-step counts exclude PRFs, digest generation, public-key compression and Merkle authentication.",
+    "Wire projections assume16-byte nodes and unchanged HBS02 overhead; golf's129-bit packed nodes require their own format.",
+    "Additional honest grinding does not automatically add security bits; an entire adversarial game reduction is required.",
+    "Quantum, multi-user, many-key and lifetime security reductions remain open for changed parameters."
+  ],
+  "source_observations": {
+    "golf_acceptance_rerun": false,
+    "golf_declared_signature_bytes": 2758,
+    "golf_declared_verification_cycles": 551600,
+    "golf_node_representation": "129-bit Node with restricted radices, matched siblings and mixed-radix wire packing.",
+    "golf_security_contract": "Classical single-user shared ROM; Pr[win and all-game calls<=Q] <= Q/2**127; lifetime2**40.",
+    "portable_component": "Exact counts and constant-sum antichain structure."
+  },
+  "sources": [
+    "https://github.com/SHRINCS/shrincs-bip/blob/4a01ad55578d83931ffa4b29f6a8931691725a12/impl/meta/stateful_params.py",
+    "https://github.com/SHRINCS/shrincs-bip/blob/4a01ad55578d83931ffa4b29f6a8931691725a12/impl/shrincs.py",
+    "https://github.com/patrickdugan/shrincs.golf/blob/37d62fe56ff01637edbed77731c43916ed240058/submission/ShrincsGolfCandidate/Match/SkelParams.lean",
+    "https://github.com/patrickdugan/shrincs.golf/blob/37d62fe56ff01637edbed77731c43916ed240058/RULES.md",
+    "https://eprint.iacr.org/2023/850",
+    "https://eprint.iacr.org/2022/778"
+  ],
+  "status": "PASS",
+  "uniform_profiles": [
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 512,
+      "chains": 32,
+      "codebook_count_decimal": "5181241160064611531897369560287267312",
+      "codebook_log2_cardinality": 121.962709151,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "21267647932558653966460912964485513216",
+          "numerator": "323827572504038220743585597517954207"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 65.675840288,
+        "expected_independent_draws_exact": {
+          "denominator": "323827572504038220743585597517954207",
+          "numerator": "21267647932558653966460912964485513216"
+        },
+        "failure_log2": -1450.69578942,
+        "log2_expected_independent_draws": 6.037290849,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "5181241160064611531897369560287267312",
+      "maximum_rank_log2_cardinality": 121.962709151,
+      "public_key_chain_steps": 480,
+      "radix": 16,
+      "signature_bytes_if_hbs02_format_depth4": 596,
+      "signature_bytes_if_hbs02_format_depth6": 628,
+      "signing_chain_steps": 240,
+      "target_sum": 240,
+      "uniform_word_count_decimal": "340282366920938463463374607431768211456",
+      "verification_chain_steps": 240
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 416,
+      "chains": 26,
+      "codebook_count_decimal": "11467023207861886392489969815338515232",
+      "codebook_log2_cardinality": 123.108830433,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "42535295865117307932921825928971026432",
+          "numerator": "358344475245683949765311556729328601"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 118.699460445,
+        "expected_independent_draws_exact": {
+          "denominator": "358344475245683949765311556729328601",
+          "numerator": "42535295865117307932921825928971026432"
+        },
+        "failure_log2": -799.910810099,
+        "log2_expected_independent_draws": 6.891169567,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "11467023207861886392489969815338515232",
+      "maximum_rank_log2_cardinality": 123.108830433,
+      "public_key_chain_steps": 806,
+      "radix": 32,
+      "signature_bytes_if_hbs02_format_depth4": 500,
+      "signature_bytes_if_hbs02_format_depth6": 532,
+      "signing_chain_steps": 403,
+      "target_sum": 403,
+      "uniform_word_count_decimal": "1361129467683753853853498429727072845824",
+      "verification_chain_steps": 403
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 352,
+      "chains": 22,
+      "codebook_count_decimal": "24896542253240420690765605789914914624",
+      "codebook_log2_cardinality": 124.227284899,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "85070591730234615865843651857942052864",
+          "numerator": "389008472706881573293212590467420541"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 218.685704037,
+        "expected_independent_draws_exact": {
+          "denominator": "389008472706881573293212590467420541",
+          "numerator": "85070591730234615865843651857942052864"
+        },
+        "failure_log2": -433.340159137,
+        "log2_expected_independent_draws": 7.772715101,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "24896542253240420690765605789914914624",
+      "maximum_rank_log2_cardinality": 124.227284899,
+      "public_key_chain_steps": 1386,
+      "radix": 64,
+      "signature_bytes_if_hbs02_format_depth4": 436,
+      "signature_bytes_if_hbs02_format_depth6": 468,
+      "signing_chain_steps": 693,
+      "target_sum": 693,
+      "uniform_word_count_decimal": "5444517870735015415413993718908291383296",
+      "verification_chain_steps": 693
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 304,
+      "chains": 19,
+      "codebook_count_decimal": "26758293761810989116025392853440212992",
+      "codebook_log2_cardinality": 124.331325637,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "2658455991569831745807614120560689152",
+          "numerator": "6532786562942136014654636927109427"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 406.940585913,
+        "expected_independent_draws_exact": {
+          "denominator": "6532786562942136014654636927109427",
+          "numerator": "2658455991569831745807614120560689152"
+        },
+        "failure_log2": -232.625660853,
+        "log2_expected_independent_draws": 8.668674363,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "26758293761810989116025392853440212992",
+      "maximum_rank_log2_cardinality": 124.331325637,
+      "public_key_chain_steps": 2413,
+      "radix": 128,
+      "signature_bytes_if_hbs02_format_depth4": 388,
+      "signature_bytes_if_hbs02_format_depth6": 420,
+      "signing_chain_steps": 1207,
+      "target_sum": 1207,
+      "uniform_word_count_decimal": "10889035741470030830827987437816582766592",
+      "verification_chain_steps": 1206
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 256,
+      "chains": 16,
+      "codebook_count_decimal": "454918678781617793203528879683071744",
+      "codebook_log2_cardinality": 118.453091993,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "1329227995784915872903807060280344576",
+          "numerator": "1777026088990694504701284686261999"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 748.007023656,
+        "expected_independent_draws_exact": {
+          "denominator": "1777026088990694504701284686261999",
+          "numerator": "1329227995784915872903807060280344576"
+        },
+        "failure_log2": -126.485067442,
+        "log2_expected_independent_draws": 9.546908007,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "454918678781617793203528879683071744",
+      "maximum_rank_log2_cardinality": 118.453091993,
+      "public_key_chain_steps": 4080,
+      "radix": 256,
+      "signature_bytes_if_hbs02_format_depth4": 340,
+      "signature_bytes_if_hbs02_format_depth6": 372,
+      "signing_chain_steps": 2040,
+      "target_sum": 2040,
+      "uniform_word_count_decimal": "340282366920938463463374607431768211456",
+      "verification_chain_steps": 2040
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 288,
+      "chains": 18,
+      "codebook_count_decimal": "95516115829966102480",
+      "codebook_log2_cardinality": 66.372377973,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "295147905179352825856",
+          "numerator": "5969757239372881405"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 49.440520501,
+        "expected_independent_draws_exact": {
+          "denominator": "5969757239372881405",
+          "numerator": "295147905179352825856"
+        },
+        "failure_log2": -1931.972749461,
+        "log2_expected_independent_draws": 5.627622027,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "95516115829966102480",
+      "maximum_rank_log2_cardinality": 66.372377973,
+      "public_key_chain_steps": 270,
+      "radix": 16,
+      "signature_bytes_if_hbs02_format_depth4": 372,
+      "signature_bytes_if_hbs02_format_depth6": 404,
+      "signing_chain_steps": 135,
+      "target_sum": 135,
+      "uniform_word_count_decimal": "4722366482869645213696",
+      "verification_chain_steps": 135
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 320,
+      "chains": 20,
+      "codebook_count_decimal": "23217115175896150713136",
+      "codebook_log2_cardinality": 74.29760681,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "75557863725914323419136",
+          "numerator": "1451069698493509419571"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 52.070457956,
+        "expected_independent_draws_exact": {
+          "denominator": "1451069698493509419571",
+          "numerator": "75557863725914323419136"
+        },
+        "failure_log2": -1833.441638938,
+        "log2_expected_independent_draws": 5.70239319,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "23217115175896150713136",
+      "maximum_rank_log2_cardinality": 74.29760681,
+      "public_key_chain_steps": 300,
+      "radix": 16,
+      "signature_bytes_if_hbs02_format_depth4": 404,
+      "signature_bytes_if_hbs02_format_depth6": 436,
+      "signing_chain_steps": 150,
+      "target_sum": 150,
+      "uniform_word_count_decimal": "1208925819614629174706176",
+      "verification_chain_steps": 150
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 336,
+      "chains": 21,
+      "codebook_count_decimal": "362555057611191487518336",
+      "codebook_log2_cardinality": 78.262546282,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "151115727451828646838272",
+          "numerator": "2832461387587433496237"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 53.351381281,
+        "expected_independent_draws_exact": {
+          "denominator": "2832461387587433496237",
+          "numerator": "151115727451828646838272"
+        },
+        "failure_log2": -1789.003064514,
+        "log2_expected_independent_draws": 5.737453718,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "362555057611191487518336",
+      "maximum_rank_log2_cardinality": 78.262546282,
+      "public_key_chain_steps": 315,
+      "radix": 16,
+      "signature_bytes_if_hbs02_format_depth4": 420,
+      "signature_bytes_if_hbs02_format_depth6": 452,
+      "signing_chain_steps": 158,
+      "target_sum": 158,
+      "uniform_word_count_decimal": "19342813113834066795298816",
+      "verification_chain_steps": 157
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 352,
+      "chains": 22,
+      "codebook_count_decimal": "5670932642078640594149904",
+      "codebook_log2_cardinality": 82.229860298,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "19342813113834066795298816",
+          "numerator": "354433290129915037134369"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 54.573917441,
+        "expected_independent_draws_exact": {
+          "denominator": "354433290129915037134369",
+          "numerator": "19342813113834066795298816"
+        },
+        "failure_log2": -1748.553857996,
+        "log2_expected_independent_draws": 5.770139702,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "5670932642078640594149904",
+      "maximum_rank_log2_cardinality": 82.229860298,
+      "public_key_chain_steps": 330,
+      "radix": 16,
+      "signature_bytes_if_hbs02_format_depth4": 436,
+      "signature_bytes_if_hbs02_format_depth6": 468,
+      "signing_chain_steps": 165,
+      "target_sum": 165,
+      "uniform_word_count_decimal": "309485009821345068724781056",
+      "verification_chain_steps": 165
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 288,
+      "chains": 18,
+      "codebook_count_decimal": "214682900322843738008013279128057984",
+      "codebook_log2_cardinality": 117.369690605,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "664613997892457936451903530140172288",
+          "numerator": "1677210158772216703187603743187953"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 396.261610041,
+        "expected_independent_draws_exact": {
+          "denominator": "1677210158772216703187603743187953",
+          "numerator": "664613997892457936451903530140172288"
+        },
+        "failure_log2": -238.902688147,
+        "log2_expected_independent_draws": 8.630309395,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "214682900322843738008013279128057984",
+      "maximum_rank_log2_cardinality": 117.369690605,
+      "public_key_chain_steps": 2286,
+      "radix": 128,
+      "signature_bytes_if_hbs02_format_depth4": 372,
+      "signature_bytes_if_hbs02_format_depth6": 404,
+      "signing_chain_steps": 1143,
+      "target_sum": 1143,
+      "uniform_word_count_decimal": "85070591730234615865843651857942052864",
+      "verification_chain_steps": 1143
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 320,
+      "chains": 20,
+      "codebook_count_decimal": "6370521092266432223081631651784384",
+      "codebook_log2_cardinality": 112.295038517,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "20769187434139310514121985316880384",
+          "numerator": "99539392066663003485650494559131"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 208.652946365,
+        "expected_independent_draws_exact": {
+          "denominator": "99539392066663003485650494559131",
+          "numerator": "20769187434139310514121985316880384"
+        },
+        "failure_log2": -454.226787077,
+        "log2_expected_independent_draws": 7.704961483,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "6370521092266432223081631651784384",
+      "maximum_rank_log2_cardinality": 112.295038517,
+      "public_key_chain_steps": 1260,
+      "radix": 64,
+      "signature_bytes_if_hbs02_format_depth4": 404,
+      "signature_bytes_if_hbs02_format_depth6": 436,
+      "signing_chain_steps": 630,
+      "target_sum": 630,
+      "uniform_word_count_decimal": "1329227995784915872903807060280344576",
+      "verification_chain_steps": 630
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 336,
+      "chains": 21,
+      "codebook_count_decimal": "398025008468680748359302293536153344",
+      "codebook_log2_cardinality": 118.260342401,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "332306998946228968225951765070086144",
+          "numerator": "1554785189330784173278524584125599"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 213.731775442,
+        "expected_independent_draws_exact": {
+          "denominator": "1554785189330784173278524584125599",
+          "numerator": "332306998946228968225951765070086144"
+        },
+        "failure_log2": -443.407814303,
+        "log2_expected_independent_draws": 7.739657599,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "398025008468680748359302293536153344",
+      "maximum_rank_log2_cardinality": 118.260342401,
+      "public_key_chain_steps": 1323,
+      "radix": 64,
+      "signature_bytes_if_hbs02_format_depth4": 420,
+      "signature_bytes_if_hbs02_format_depth6": 452,
+      "signing_chain_steps": 662,
+      "target_sum": 662,
+      "uniform_word_count_decimal": "85070591730234615865843651857942052864",
+      "verification_chain_steps": 661
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 320,
+      "chains": 20,
+      "codebook_count_decimal": "3339691037294290458441695420114928143744",
+      "codebook_log2_cardinality": 131.294910342,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "10889035741470030830827987437816582766592",
+          "numerator": "26091336228861644206575745469647876123"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 417.342969557,
+        "expected_independent_draws_exact": {
+          "denominator": "26091336228861644206575745469647876123",
+          "numerator": "10889035741470030830827987437816582766592"
+        },
+        "failure_log2": -226.820444267,
+        "log2_expected_independent_draws": 8.705089658,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "3339691037294290458441695420114928143744",
+      "maximum_rank_log2_cardinality": 131.294910342,
+      "public_key_chain_steps": 2540,
+      "radix": 128,
+      "signature_bytes_if_hbs02_format_depth4": 404,
+      "signature_bytes_if_hbs02_format_depth6": 436,
+      "signing_chain_steps": 1270,
+      "target_sum": 1270,
+      "uniform_word_count_decimal": "1393796574908163946345982392040522594123776",
+      "verification_chain_steps": 1270
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 336,
+      "chains": 21,
+      "codebook_count_decimal": "13310793586582961078474023827650724",
+      "codebook_log2_cardinality": 113.358151813,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "274384883824648801334597528322048",
+          "numerator": "1521581342773543790406267012763"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 180.328764629,
+        "expected_independent_draws_exact": {
+          "denominator": "1521581342773543790406267012763",
+          "numerator": "274384883824648801334597528322048"
+        },
+        "failure_log2": -525.770757751,
+        "log2_expected_independent_draws": 7.494485732,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "13310793586582961078474023827650724",
+      "maximum_rank_log2_cardinality": 113.358151813,
+      "public_key_chain_steps": 1113,
+      "radix": 54,
+      "signature_bytes_if_hbs02_format_depth4": 420,
+      "signature_bytes_if_hbs02_format_depth6": 452,
+      "signing_chain_steps": 557,
+      "target_sum": 557,
+      "uniform_word_count_decimal": "2400318963698027714075059177761275904",
+      "verification_chain_steps": 556
+    },
+    {
+      "chain_payload_bytes_if_16_byte_nodes": 352,
+      "chains": 22,
+      "codebook_count_decimal": "5878409752211122083273963783976707",
+      "codebook_log2_cardinality": 112.179053056,
+      "grinding": {
+        "acceptance_probability_exact": {
+          "denominator": "20083415214428110320965436874242043",
+          "numerator": "136707203539793536820324739162249"
+        },
+        "attempts": 65536,
+        "expected_independent_draws": 146.908244002,
+        "expected_independent_draws_exact": {
+          "denominator": "136707203539793536820324739162249",
+          "numerator": "20083415214428110320965436874242043"
+        },
+        "failure_log2": -645.788974649,
+        "log2_expected_independent_draws": 7.198771547,
+        "model": "Independent uniform word draws; exact probability is (1-p)**attempts.",
+        "success_union_bound_log2": 0
+      },
+      "is_maximum_rank": true,
+      "maximum_rank_count_decimal": "5878409752211122083273963783976707",
+      "maximum_rank_log2_cardinality": 112.179053056,
+      "public_key_chain_steps": 924,
+      "radix": 43,
+      "signature_bytes_if_hbs02_format_depth4": 436,
+      "signature_bytes_if_hbs02_format_depth6": 468,
+      "signing_chain_steps": 462,
+      "target_sum": 462,
+      "uniform_word_count_decimal": "863586854220408743801513785592407849",
+      "verification_chain_steps": 462
+    }
+  ],
+  "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "UTXO-HBS-03",
+  "parent_commit": "e445c9d9485fff12ffd7c9dd535aa863023b7a55",
+  "receipt_sha256": {
+    "bridge-results.json": "904f9426735a2e0433780035b9d415a3277c43aea162f510a03fd6092eb5945e",
+    "cache-results.json": "bee0dc8ac76bd4a5b71c6adbb570433513b10e2009c6a6b4d1e75dc23e10bc29",
+    "compact-results.json": "97403847f540112a30fe1e4207f5ded0ca273bf14cdfb1b08392d1ba5f9e32e6",
+    "parameter-results.json": "cc0c594e2da04268bd98f9bbbc2971a6fc2003810ded9963c12a56a7c2f1e1fe",
+    "reservation-results.json": "4191fc4c3a9e1033ff5f186899c8dee9613cf6079f7e37f58394aa18fde84404"
+  },
+  "runtime": {
+    "platform": "Linux",
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "scope": [
+    "CPU-only synthetic fixtures in a hosted workspace.",
+    "Real unchanged-reference cache comparisons and isolated changed-parameter crypto probes.",
+    "Finite reservation model uses ideal authentication; live bridge uses existing ML-DSA replica processes.",
+    "Physical rollback resistance, owner admission and full BFT ordering remain open.",
+    "No Core spend, public-chain operation or new cryptographic security qualification."
+  ],
+  "status": "PASS",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 56,
+    "skipped": 0
+  }
+}
