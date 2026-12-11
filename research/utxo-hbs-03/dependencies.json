@@ -1,0 +1,34 @@
+{
+  "parent_hbs02_commit": "e445c9d9485fff12ffd7c9dd535aa863023b7a55",
+  "executed_dependencies": [
+    {
+      "repository": "https://github.com/SHRINCS/shrincs-bip",
+      "commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+      "role": "Unchanged reference cache comparisons and isolated experimental chain-width modules"
+    },
+    {
+      "repository": "https://github.com/patrickdugan/EspressoVM",
+      "commit": "07cb0048101ba7749f17a1217bd5df0972eab818",
+      "role": "Existing ML-DSA-44 loopback replica processes, certificate verifier and simulated monotonic storage"
+    }
+  ],
+  "audited_sources": [
+    {
+      "repository": "https://github.com/patrickdugan/shrincs.golf",
+      "commit": "37d62fe56ff01637edbed77731c43916ed240058",
+      "paths": ["RULES.md", "submission/claim.json", "submission/Solution.lean", "submission/ShrincsGolfCandidate/Match/SkelParams.lean"],
+      "role": "Source-declared size and security contract; four integer codebook counts independently reproduced; contest acceptance was not rerun"
+    },
+    {
+      "repository": "https://github.com/bitcoin/bips",
+      "commit": "24e96e870fffaa257b465ce1f0370c14aac588e8",
+      "paths": ["bip-0143.mediawiki"],
+      "role": "Native P2WPKH SIGHASH_ALL test vector reproduced"
+    },
+    {
+      "repository": "https://github.com/EspressoSystems/PQSB",
+      "commit": "3580b122962cca4089b92ae11cbd0ab1791682c5",
+      "role": "Read-only introspection security context; no paper or excluded source copied, no PQSB signing campaign run"
+    }
+  ]
+}

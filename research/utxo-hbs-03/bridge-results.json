@@ -1,0 +1,56 @@
+{
+  "bip143_vector": {
+    "digest": "c37af31116d1b27caf68aae9e3ac82f1477929014d5b917657d0eb49478cb670",
+    "matches": true,
+    "source_pin": "24e96e870fffaa257b465ce1f0370c14aac588e8",
+    "vector": "Native P2WPKH SIGHASH_ALL"
+  },
+  "checks": {
+    "changed_transaction_rejects_existing_shrincs": true,
+    "direct_unadmitted_client_can_preempt_unused_leaf": true,
+    "nine_certificate_mutations_rejected_before_signing": true,
+    "owner_policy_substitution_rejected_before_reservation": true,
+    "partition_recovery_burns_previous_slot": true,
+    "retry_returns_cached_bytes_without_new_crypto": true,
+    "same_key_leaf_other_device_rejected_before_signing": true,
+    "two_replica_partition_emits_no_shrincs": true,
+    "unsafe_intent_scoped_ids_create_two_valid_certificates_for_leaf15": true,
+    "valid_quorum_precedes_real_cached_shrincs": true
+  },
+  "committee": {
+    "f": 1,
+    "n": 4,
+    "q": 3,
+    "scheme": "ML-DSA-44"
+  },
+  "espresso_commit": "07cb0048101ba7749f17a1217bd5df0972eab818",
+  "preempted_unused_leaf": 12,
+  "quorum_signature_payload_bytes": 7260,
+  "replica_processes": 4,
+  "scope": {
+    "authorization": "off-chain transaction envelope; no native Core PQ spending path",
+    "owner_policy": "digest pinned at trusted fixture provisioning; supplied trusted height",
+    "processes": "actual loopback EspressoVM replica processes",
+    "replica_monotonic_storage": "simulated files; physical rollback untested",
+    "service_admission": "trusted loopback callers; authenticated owner admission remains open",
+    "signer": "cooperating trusted wallet; intact SQLite ledger; raw-key bypass remains possible"
+  },
+  "shrincs_counters": [
+    0,
+    2
+  ],
+  "shrincs_signature_bytes": [
+    596,
+    596
+  ],
+  "shrincs_signature_sha256": [
+    "94136d5426e9a783aca335e461bd8a7becf2f2e5cecedb62e60febb401978787",
+    "9f91f1274b0a0cc53e3e014ae5ffeead62b56b597d2abfeb1c029e9812d25f47"
+  ],
+  "shrincs_signatures_issued": 2,
+  "status": "PASS",
+  "unsafe_namespace_certificate_hashes": [
+    "3288d436c72a5d2c4ccf967e243a81cf26f5fbe3c469c6dd5c9edc4e93b5870b",
+    "8143952fca3eb6374e6ce693cd8d9ab7930fd6ea99c831d32d607c2a2b7ac503"
+  ]
+}

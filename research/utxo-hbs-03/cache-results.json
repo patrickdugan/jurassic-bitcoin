@@ -1,0 +1,277 @@
+{
+  "crypto_samples": 9,
+  "experiment": "UTXO-HBS-03 cached authentication",
+  "profiles": [
+    {
+      "cache_load_validation_work": {
+        "sha256_calls": 15,
+        "uncached_compression_blocks": 30
+      },
+      "cache_node_bytes": 496,
+      "cache_node_count": 31,
+      "cache_sha256": "e8c692a033d3cb39ac0cbd98e26d133e63219072e7790bfd8d09f7d9433c75a0",
+      "capacity": 16,
+      "depth": 4,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "public_key_sha256": "f140025cdc972215e7527de51883f0d5df5306711fab8b7559b6b8b18daad8a3",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 716,
+            "uncached_compression_blocks": 1434
+          },
+          "changed_message_rejected": true,
+          "counter": 0,
+          "reference_sign_work": {
+            "sha256_calls": 8418,
+            "uncached_compression_blocks": 16958
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "f5c57aa3f7fdd6a4350b4544ec68d2987d1555794ecb9f3260bbd5d48cccb466",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 505
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 327,
+            "uncached_compression_blocks": 656
+          },
+          "changed_message_rejected": true,
+          "counter": 1,
+          "reference_sign_work": {
+            "sha256_calls": 8029,
+            "uncached_compression_blocks": 16180
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "a57f5e69b8e83641dea19a1b0324192d035c85fc4d565fd534682f50148ba604",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 505
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 298,
+            "uncached_compression_blocks": 598
+          },
+          "changed_message_rejected": true,
+          "counter": 15,
+          "reference_sign_work": {
+            "sha256_calls": 8000,
+            "uncached_compression_blocks": 16122
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "bbf9a68160d60288dec6d85f94500a613f408fc66f21b1a7472c33897b3b5ce9",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 505
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 8223,
+        "uncached_compression_blocks": 16574
+      },
+      "serialized_cache_bytes": 579,
+      "signer_import_validation_work": {
+        "sha256_calls": 295981,
+        "uncached_compression_blocks": 596698
+      }
+    },
+    {
+      "cache_load_validation_work": {
+        "sha256_calls": 63,
+        "uncached_compression_blocks": 126
+      },
+      "cache_node_bytes": 2032,
+      "cache_node_count": 127,
+      "cache_sha256": "c431ae3d6c9fedb4f71fb5444eae296dc2e3d9b8c8720970c5f26a5882e11387",
+      "capacity": 64,
+      "depth": 6,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "public_key_sha256": "ce58ece5fee358c9095101b54d7eb3c9652b58f1f3f531f1aafb2b7d2d6c16e6",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 353,
+            "uncached_compression_blocks": 708
+          },
+          "changed_message_rejected": true,
+          "counter": 0,
+          "reference_sign_work": {
+            "sha256_calls": 32723,
+            "uncached_compression_blocks": 65952
+          },
+          "signature_bytes": 628,
+          "signature_sha256": "907ac89948e540f73b4a4fada7d4837f14c6b420b354a2de1e000b40bfca34e7",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 250,
+            "uncached_compression_blocks": 509
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 316,
+            "uncached_compression_blocks": 634
+          },
+          "changed_message_rejected": true,
+          "counter": 1,
+          "reference_sign_work": {
+            "sha256_calls": 32686,
+            "uncached_compression_blocks": 65878
+          },
+          "signature_bytes": 628,
+          "signature_sha256": "0f60b86911b4e95bbac6fec0710d9bd4c57b7dffedfabc5d778794b4ce892a4c",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 250,
+            "uncached_compression_blocks": 509
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 287,
+            "uncached_compression_blocks": 576
+          },
+          "changed_message_rejected": true,
+          "counter": 63,
+          "reference_sign_work": {
+            "sha256_calls": 32657,
+            "uncached_compression_blocks": 65820
+          },
+          "signature_bytes": 628,
+          "signature_sha256": "f7fd99e5d76bf7d242e968e4da9c447acf99752c043e92722c158abf3cf4c10a",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 250,
+            "uncached_compression_blocks": 509
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 32895,
+        "uncached_compression_blocks": 66302
+      },
+      "serialized_cache_bytes": 2115,
+      "signer_import_validation_work": {
+        "sha256_calls": 320701,
+        "uncached_compression_blocks": 646522
+      }
+    },
+    {
+      "cache_load_validation_work": {
+        "sha256_calls": 255,
+        "uncached_compression_blocks": 510
+      },
+      "cache_node_bytes": 8176,
+      "cache_node_count": 511,
+      "cache_sha256": "f5306a99f48711812635617d85ebe6368d45b6ee3529f89f262ecc3f6cb74c0e",
+      "capacity": 256,
+      "depth": 8,
+      "keygen_work": {
+        "sha256_calls": 419326,
+        "uncached_compression_blocks": 845308
+      },
+      "public_key_sha256": "b5cb183b7a4e98a086eeb77c37d64f14653a9b7f4ef21377bc0d6f27e183513a",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 286,
+            "uncached_compression_blocks": 574
+          },
+          "changed_message_rejected": true,
+          "counter": 0,
+          "reference_sign_work": {
+            "sha256_calls": 131340,
+            "uncached_compression_blocks": 264722
+          },
+          "signature_bytes": 660,
+          "signature_sha256": "dd9894d1bbf9b6b2719a3359a9a54775244352c1302b418da2a81c30bed9b047",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 252,
+            "uncached_compression_blocks": 513
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 373,
+            "uncached_compression_blocks": 748
+          },
+          "changed_message_rejected": true,
+          "counter": 1,
+          "reference_sign_work": {
+            "sha256_calls": 131427,
+            "uncached_compression_blocks": 264896
+          },
+          "signature_bytes": 660,
+          "signature_sha256": "1e7b6f95b7dbbc8f350ca388367607c3f51b74ef368f92fca4b0395cb306f32f",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 252,
+            "uncached_compression_blocks": 513
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 296,
+            "uncached_compression_blocks": 594
+          },
+          "changed_message_rejected": true,
+          "counter": 255,
+          "reference_sign_work": {
+            "sha256_calls": 131350,
+            "uncached_compression_blocks": 264742
+          },
+          "signature_bytes": 660,
+          "signature_sha256": "3f5c6664bb1d657c2f545d304dd6baf9e2e9637389ea99b389cc87c652375100",
+          "verified": true,
+          "verify_work": {
+            "sha256_calls": 252,
+            "uncached_compression_blocks": 513
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 131583,
+        "uncached_compression_blocks": 265214
+      },
+      "serialized_cache_bytes": 8259,
+      "signer_import_validation_work": {
+        "sha256_calls": 419581,
+        "uncached_compression_blocks": 845818
+      }
+    }
+  ],
+  "scope": {
+    "cache": "Public nodes only; full key/layout/pin namespace, validated load and pre-sign selected-path check.",
+    "comparison": "Reference and cached code evaluate identical public test vectors at the same counter; no distinct internal OTS messages are compared under one leaf.",
+    "limits": "Balanced depths4/6/8 sampled at counters0/1/last; no hardware cache, no secret chain cache, no optimized traversal benchmark.",
+    "state": "Caller must durably reserve counters; this adapter implements no allocator or rollback protection.",
+    "wire": "Unchanged pinned SHRINCS parameters and encoding; no signature-byte reduction.",
+    "work": "Uncached SHA256 compression blocks including per-call padding; cold key import and precompute reported separately."
+  },
+  "status": "PASS",
+  "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+}

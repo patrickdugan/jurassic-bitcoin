@@ -1,0 +1,229 @@
+{
+  "active_first_chain_secrets_distinct": true,
+  "active_fixture_seeds_distinct": true,
+  "active_public_keys_distinct": true,
+  "cross_profile_rejections": 24,
+  "crypto_samples": 6,
+  "experiment": "UTXO-HBS-03 experimental chain-width probe",
+  "profiles": [
+    {
+      "capacity": 16,
+      "chain_bits": 4,
+      "chains": 32,
+      "constant_sum": 240,
+      "context_hex": "5554584f2d4842532d30332f706172616d657465722d70726f62652f68627330332d6578706572696d656e74616c2d736872696e63732d62342d64342d7631",
+      "depth": 4,
+      "first_chain_secret_sha256": "667a70e90b9e722a16a1da39e1e35708fdda0582ad744c502e7646a7ffdc3c2d",
+      "fixture_seed_sha256": "6a7f637ab7a7cf05b8987317969853927e752e59feeb42a2e7dbe5eb58b70295",
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "parameter_id": "hbs03-experimental-shrincs-b4-d4-v1",
+      "public_key_hex": "403e3e91aa4ec61c01ba1b7aba41c64fa3d7815b0cdc816b36e3ea707ed5686964256497051ccdee30ca48993889dec5",
+      "samples": [
+        {
+          "altered_message_rejected": true,
+          "altered_signature_rejected": true,
+          "counter": 0,
+          "foreign_profile_contexts_rejected": 2,
+          "foreign_profile_verifiers_rejected": 2,
+          "grind_attempts": 160,
+          "matched_experimental_verifier_accepts": true,
+          "sign_work": {
+            "sha256_calls": 8142,
+            "uncached_compression_blocks": 16407
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "e1aa489d7e9f0cee0282aca3e326dfa44e2b33c3d061d1bb9b596f811d581a20",
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 505
+          }
+        },
+        {
+          "altered_message_rejected": true,
+          "altered_signature_rejected": true,
+          "counter": 15,
+          "foreign_profile_contexts_rejected": 2,
+          "foreign_profile_verifiers_rejected": 2,
+          "grind_attempts": 54,
+          "matched_experimental_verifier_accepts": true,
+          "sign_work": {
+            "sha256_calls": 8036,
+            "uncached_compression_blocks": 16195
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "37e7c16e0a93dabda02bbf07eb8ab67c4bd16c92dd43dce13653e5cf399d32bf",
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 505
+          }
+        }
+      ],
+      "source_change": {
+        "after": 4,
+        "before": 4,
+        "declaration_matches": 1,
+        "loaded_source_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020",
+        "parameter": "WOTS_C_CHAIN_BITS",
+        "unified_diff": "",
+        "upstream_source_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020"
+      }
+    },
+    {
+      "capacity": 16,
+      "chain_bits": 6,
+      "chains": 22,
+      "constant_sum": 686,
+      "context_hex": "5554584f2d4842532d30332f706172616d657465722d70726f62652f68627330332d6578706572696d656e74616c2d736872696e63732d62362d64342d7631",
+      "depth": 4,
+      "first_chain_secret_sha256": "3409f71e74c34ae29ab53263c89f82031dbaac920714b291eb30d6c79142b83e",
+      "fixture_seed_sha256": "6c42697f2a922302c1d30552f25724fc40646fad4917fa3d228c5ff4c0dc2193",
+      "keygen_work": {
+        "sha256_calls": 310302,
+        "uncached_compression_blocks": 625292
+      },
+      "parameter_id": "hbs03-experimental-shrincs-b6-d4-v1",
+      "public_key_hex": "e3b2583e2e26dfb81baa291e349b9132dfc45825b08e094072bfd002e771c0a9b1bb23ef74ff17a6b01a6ae85822e2c0",
+      "samples": [
+        {
+          "altered_message_rejected": true,
+          "altered_signature_rejected": true,
+          "counter": 0,
+          "foreign_profile_contexts_rejected": 2,
+          "foreign_profile_verifiers_rejected": 2,
+          "grind_attempts": 169,
+          "matched_experimental_verifier_accepts": true,
+          "sign_work": {
+            "sha256_calls": 22027,
+            "uncached_compression_blocks": 44132
+          },
+          "signature_bytes": 436,
+          "signature_sha256": "44f325ce0d423ec66f861acc76825907d1034ad97d1153864e5eab0109aaebb7",
+          "verify_work": {
+            "sha256_calls": 708,
+            "uncached_compression_blocks": 1422
+          }
+        },
+        {
+          "altered_message_rejected": true,
+          "altered_signature_rejected": true,
+          "counter": 15,
+          "foreign_profile_contexts_rejected": 2,
+          "foreign_profile_verifiers_rejected": 2,
+          "grind_attempts": 193,
+          "matched_experimental_verifier_accepts": true,
+          "sign_work": {
+            "sha256_calls": 22051,
+            "uncached_compression_blocks": 44180
+          },
+          "signature_bytes": 436,
+          "signature_sha256": "de5dc980cc5486d5fe39c0056605655e9cc3e12dbe52325889a67e6c64f1a3a3",
+          "verify_work": {
+            "sha256_calls": 708,
+            "uncached_compression_blocks": 1422
+          }
+        }
+      ],
+      "source_change": {
+        "after": 6,
+        "before": 4,
+        "declaration_matches": 1,
+        "loaded_source_sha256": "166a0d6e32bb4a6d365d1c0c558a66c7dae8cb03e72b0236dca9d3c4ac8a4c52",
+        "parameter": "WOTS_C_CHAIN_BITS",
+        "unified_diff": "--- pinned/impl/shrincs.py\n+++ experimental/b6/impl/shrincs.py\n@@ -100 +100 @@\n-WOTS_C_CHAIN_BITS  = 4\n+WOTS_C_CHAIN_BITS  = 6\n",
+        "upstream_source_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020"
+      }
+    },
+    {
+      "capacity": 16,
+      "chain_bits": 7,
+      "chains": 19,
+      "constant_sum": 1191,
+      "context_hex": "5554584f2d4842532d30332f706172616d657465722d70726f62652f68627330332d6578706572696d656e74616c2d736872696e63732d62372d64342d7631",
+      "depth": 4,
+      "first_chain_secret_sha256": "36fa1843a6f5897b8e98380dbaeb99d46a42e0ba2ded387d6744f4f07b317df3",
+      "fixture_seed_sha256": "ef49505ea546e2d1ed80d413121dd7c81b4aebf4f08a7ff5b114de820b4cf551",
+      "keygen_work": {
+        "sha256_calls": 326686,
+        "uncached_compression_blocks": 658060
+      },
+      "parameter_id": "hbs03-experimental-shrincs-b7-d4-v1",
+      "public_key_hex": "25407170aa46a74edcc660030c1e03f438dfae54e267c44d34b06b974095ccfafb3b8b298546b26a79e0286c4db29346",
+      "samples": [
+        {
+          "altered_message_rejected": true,
+          "altered_signature_rejected": true,
+          "counter": 0,
+          "foreign_profile_contexts_rejected": 2,
+          "foreign_profile_verifiers_rejected": 2,
+          "grind_attempts": 141,
+          "matched_experimental_verifier_accepts": true,
+          "sign_work": {
+            "sha256_calls": 37861,
+            "uncached_compression_blocks": 75800
+          },
+          "signature_bytes": 388,
+          "signature_sha256": "e21aa653e50cfccb1b6f4989d058dc85189c1a804e1cec5fb1d23a163360783c",
+          "verify_work": {
+            "sha256_calls": 1230,
+            "uncached_compression_blocks": 2466
+          }
+        },
+        {
+          "altered_message_rejected": true,
+          "altered_signature_rejected": true,
+          "counter": 15,
+          "foreign_profile_contexts_rejected": 2,
+          "foreign_profile_verifiers_rejected": 2,
+          "grind_attempts": 215,
+          "matched_experimental_verifier_accepts": true,
+          "sign_work": {
+            "sha256_calls": 37935,
+            "uncached_compression_blocks": 75948
+          },
+          "signature_bytes": 388,
+          "signature_sha256": "da5a03fdc7a7fa35b6928e050e06e1dcfa4f6743b05fc45e57a3899d5dcaa64b",
+          "verify_work": {
+            "sha256_calls": 1230,
+            "uncached_compression_blocks": 2466
+          }
+        }
+      ],
+      "source_change": {
+        "after": 7,
+        "before": 4,
+        "declaration_matches": 1,
+        "loaded_source_sha256": "607ffd9642b38f3a502e4e52c2f11c84d6c8b4794516e961ff9a26c02ae6b483",
+        "parameter": "WOTS_C_CHAIN_BITS",
+        "unified_diff": "--- pinned/impl/shrincs.py\n+++ experimental/b7/impl/shrincs.py\n@@ -100 +100 @@\n-WOTS_C_CHAIN_BITS  = 4\n+WOTS_C_CHAIN_BITS  = 7\n",
+        "upstream_source_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020"
+      }
+    }
+  ],
+  "scope": [
+    "Changed-parameter experimental signer and matched verifier; no security approval or reduction is established.",
+    "Only WOTS_C_CHAIN_BITS changes in isolated in-memory source; upstream checkout remains untouched.",
+    "Profile ID enters the research context and seed KDF. The raw signature has no added profile tag; production needs authenticated parameter selection.",
+    "Independent profile seeds prevent overlap caused by upstream WotsCPrf omitting chain width.",
+    "Full reference SHA256 calls counted with per-call padding; key generation, signing and verification reported separately.",
+    "Balanced depth4 samples use distinct counters0 and15; this probe implements no signing-state allocator.",
+    "Stateless signing, adversarial forgery resistance, hardware behavior and native Bitcoin verification were untested.",
+    "The unchanged upstream SHRINCS_SECURITY_BITS field supplies no security claim for the modified profiles."
+  ],
+  "shared_seed_negative_control": {
+    "first_chain_secret_sha256": "98c61619dc9113e80122062d6f76e1efe02a5a414e3b3b2f7d3946261a2b0c43",
+    "same_seed_first_chain_secret_equal_across_profiles": true,
+    "scope": "WotsCPrf commits tree layout but omits chain width. Separate fixture KDF domains prevent this overlap in active profiles.",
+    "signatures_produced": 0,
+    "stateful_root_hex": [
+      "4e568ca8edaa318ab9912b801e7288b5",
+      "1a38e291a851fbb1c55c093fda6acc40",
+      "b63b1fcc1e1238d87e2c2beecb2df697"
+    ],
+    "stateful_roots_differ": true
+  },
+  "status": "PASS",
+  "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+}

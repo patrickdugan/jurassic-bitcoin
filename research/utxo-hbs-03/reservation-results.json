@@ -1,0 +1,76 @@
+{
+  "competing_proposal_liveness": {
+    "byzantine_withholds": true,
+    "honest_votes_a": 2,
+    "honest_votes_b": 1,
+    "proposals_still_blocked_after_healing": 2,
+    "view_change_implemented": false
+  },
+  "experiment": "UTXO-HBS-03 independent reservation model",
+  "honest_lock_rollback_control": {
+    "distinct_messages_same_slot_have_valid_certificates": true,
+    "rolled_back_replicas": [
+      1
+    ]
+  },
+  "partition": {
+    "same_proposal_after_healing_certified": true,
+    "two_member_sides_blocked": 2
+  },
+  "safe_quorum_enumeration": {
+    "f": 1,
+    "fault_sets_at_most_f": 5,
+    "first_counterexample": null,
+    "intersection_bound": 2,
+    "minimum_honest_overlap": 1,
+    "n": 4,
+    "observed_conflicting_certificates": 0,
+    "ordered_cases": 80,
+    "possible_conflicting_certificates": 0,
+    "q": 3,
+    "quorums": 4,
+    "required_strictly_greater_than_f": 1
+  },
+  "scope": {
+    "authentication": "Ideal authenticated replica identities and owner policy.",
+    "epochs": "Committee is fixed; epoch and payload cannot reset a key/leaf lock.",
+    "ordering": "Independent bounded one-vote model; no production BFT or total ordering protocol.",
+    "signatures": "Callback probes only; a raw OTS secret holder can bypass this service.",
+    "signer": "Key access must be enforced, with certificate-bound input and persistent consumed/cache history.",
+    "state": "Durable locks/history are assumptions; deliberate rollback controls violate them."
+  },
+  "signer_boundary": {
+    "duplicate_certificate_cached_bytes_match": true,
+    "duplicate_certificate_callback_calls": 1,
+    "unsafe_unbound_relay_distinct_messages_same_slot": true
+  },
+  "status": "PASS",
+  "unsafe_identity_controls": {
+    "epoch_scoped_identity": true,
+    "payload_scoped_identity": true
+  },
+  "unsafe_quorum_enumeration": {
+    "f": 1,
+    "fault_sets_at_most_f": 5,
+    "first_counterexample": {
+      "byzantine": [],
+      "quorum_a": [
+        0,
+        1
+      ],
+      "quorum_b": [
+        2,
+        3
+      ]
+    },
+    "intersection_bound": 0,
+    "minimum_honest_overlap": 0,
+    "n": 4,
+    "observed_conflicting_certificates": 54,
+    "ordered_cases": 180,
+    "possible_conflicting_certificates": 54,
+    "q": 2,
+    "quorums": 6,
+    "required_strictly_greater_than_f": 1
+  }
+}

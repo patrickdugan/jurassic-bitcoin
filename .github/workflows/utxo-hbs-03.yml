@@ -1,0 +1,42 @@
+name: UTXO-HBS-03 reproducibility
+on:
+  pull_request:
+    paths:
+      - 'research/utxo-hbs-03/**'
+      - 'research/utxo-hbs-02/wallet.py'
+      - '.github/workflows/utxo-hbs-03.yml'
+  push:
+    branches: ['research/utxo-hbs-03-20261211']
+    paths:
+      - 'research/utxo-hbs-03/**'
+      - 'research/utxo-hbs-02/wallet.py'
+      - '.github/workflows/utxo-hbs-03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch pinned research dependencies
+        run: |
+          git init /tmp/hbs03-shrincs
+          git -C /tmp/hbs03-shrincs fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git 4a01ad55578d83931ffa4b29f6a8931691725a12
+          git -C /tmp/hbs03-shrincs checkout --detach FETCH_HEAD
+          git init /tmp/hbs03-espresso
+          git -C /tmp/hbs03-espresso fetch --depth=1 https://github.com/patrickdugan/EspressoVM.git 07cb0048101ba7749f17a1217bd5df0972eab818
+          git -C /tmp/hbs03-espresso checkout --detach FETCH_HEAD
+      - name: Unit gates and bounded cryptographic experiments
+        run: |
+          python3 research/utxo-hbs-03/run_suite.py --upstream /tmp/hbs03-shrincs --espresso /tmp/hbs03-espresso --out-dir /tmp/hbs03-replay
+      - name: Compare receipts and verify bundle
+        run: |
+          python3 research/utxo-hbs-03/check_replay.py /tmp/hbs03-replay
+          python3 research/utxo-hbs-03/bundle.py --check
+      - name: Archive fresh receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: utxo-hbs-03-replay
+          path: /tmp/hbs03-replay/*.json
