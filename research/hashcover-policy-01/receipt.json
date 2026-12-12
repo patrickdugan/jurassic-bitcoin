@@ -1,0 +1,923 @@
+{
+  "status": "ABSTRACT_MODEL_AND_SERIALIZATION_ONLY",
+  "assumptions": "Independent ideal capability bits; common hash-function failure, actual cryptography, actual consensus and signer hardware excluded. All payloads are synthetic, not valid Bitcoin signatures or keys.",
+  "atoms": [
+    "E",
+    "As",
+    "Al",
+    "Bs",
+    "Bl",
+    "Cs",
+    "Cl",
+    "Rs",
+    "Rl",
+    "Ss",
+    "Sl"
+  ],
+  "states_per_policy": 2048,
+  "policies": {
+    "ecc_or_pq": {
+      "minimal_forgery_sets": [
+        [
+          "E"
+        ],
+        [
+          "As"
+        ],
+        [
+          "Al"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": true,
+        "one_hot_state": true,
+        "ecc_and_one_hot_state": true,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": true,
+        "ecc_and_one_hot_full_key": true,
+        "cold_state_only": false,
+        "one_cold_full_key": false,
+        "two_cold_stateless": false
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": true,
+        "ecc_and_one_hot_key_unavailable": false
+      }
+    },
+    "hybrid": {
+      "minimal_forgery_sets": [
+        [
+          "E",
+          "As"
+        ],
+        [
+          "E",
+          "Al"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": true,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": true,
+        "cold_state_only": false,
+        "one_cold_full_key": false,
+        "two_cold_stateless": false
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": false,
+        "one_hot_key_unavailable": false,
+        "all_hot_keys_unavailable": false,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": false
+      }
+    },
+    "hybrid_cold": {
+      "minimal_forgery_sets": [
+        [
+          "E",
+          "As"
+        ],
+        [
+          "E",
+          "Al"
+        ],
+        [
+          "Rl"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": true,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": true,
+        "cold_state_only": false,
+        "one_cold_full_key": true,
+        "two_cold_stateless": true
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": true
+      }
+    },
+    "dual_hybrid_cold": {
+      "minimal_forgery_sets": [
+        [
+          "E",
+          "As",
+          "Bs"
+        ],
+        [
+          "E",
+          "Al",
+          "Bs"
+        ],
+        [
+          "E",
+          "As",
+          "Bl"
+        ],
+        [
+          "E",
+          "Al",
+          "Bl"
+        ],
+        [
+          "Rl"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": false,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": false,
+        "cold_state_only": false,
+        "one_cold_full_key": true,
+        "two_cold_stateless": true
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": true
+      }
+    },
+    "dual_pq_cold": {
+      "minimal_forgery_sets": [
+        [
+          "As",
+          "Bs"
+        ],
+        [
+          "Al",
+          "Bs"
+        ],
+        [
+          "As",
+          "Bl"
+        ],
+        [
+          "Al",
+          "Bl"
+        ],
+        [
+          "Rl"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": false,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": false,
+        "cold_state_only": false,
+        "one_cold_full_key": true,
+        "two_cold_stateless": true
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": true
+      }
+    },
+    "threshold_hybrid_dual_cold": {
+      "minimal_forgery_sets": [
+        [
+          "E",
+          "As",
+          "Bs"
+        ],
+        [
+          "E",
+          "Al",
+          "Bs"
+        ],
+        [
+          "E",
+          "As",
+          "Bl"
+        ],
+        [
+          "E",
+          "Al",
+          "Bl"
+        ],
+        [
+          "E",
+          "As",
+          "Cs"
+        ],
+        [
+          "E",
+          "Al",
+          "Cs"
+        ],
+        [
+          "E",
+          "Bs",
+          "Cs"
+        ],
+        [
+          "E",
+          "Bl",
+          "Cs"
+        ],
+        [
+          "E",
+          "As",
+          "Cl"
+        ],
+        [
+          "E",
+          "Al",
+          "Cl"
+        ],
+        [
+          "E",
+          "Bs",
+          "Cl"
+        ],
+        [
+          "E",
+          "Bl",
+          "Cl"
+        ],
+        [
+          "Rl",
+          "Sl"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": false,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": false,
+        "cold_state_only": false,
+        "one_cold_full_key": false,
+        "two_cold_stateless": true
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": true
+      }
+    },
+    "threshold_pq_dual_cold": {
+      "minimal_forgery_sets": [
+        [
+          "As",
+          "Bs"
+        ],
+        [
+          "Al",
+          "Bs"
+        ],
+        [
+          "As",
+          "Bl"
+        ],
+        [
+          "Al",
+          "Bl"
+        ],
+        [
+          "As",
+          "Cs"
+        ],
+        [
+          "Al",
+          "Cs"
+        ],
+        [
+          "Bs",
+          "Cs"
+        ],
+        [
+          "Bl",
+          "Cs"
+        ],
+        [
+          "As",
+          "Cl"
+        ],
+        [
+          "Al",
+          "Cl"
+        ],
+        [
+          "Bs",
+          "Cl"
+        ],
+        [
+          "Bl",
+          "Cl"
+        ],
+        [
+          "Rl",
+          "Sl"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": false,
+        "ecc_and_two_hot_states": true,
+        "ecc_and_all_hot_states": true,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": false,
+        "cold_state_only": false,
+        "one_cold_full_key": false,
+        "two_cold_stateless": true
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": true
+      }
+    },
+    "guarded_cold": {
+      "minimal_forgery_sets": [
+        [
+          "Rl"
+        ]
+      ],
+      "unsafe": {
+        "ecc_break": false,
+        "one_hot_state": false,
+        "ecc_and_one_hot_state": false,
+        "ecc_and_two_hot_states": false,
+        "ecc_and_all_hot_states": false,
+        "one_hot_full_key": false,
+        "ecc_and_one_hot_full_key": false,
+        "cold_state_only": false,
+        "one_cold_full_key": true,
+        "two_cold_stateless": true
+      },
+      "can_spend_after_loss": {
+        "ecc_unavailable": true,
+        "one_hot_key_unavailable": true,
+        "all_hot_keys_unavailable": true,
+        "all_hot_state_uncertain": true,
+        "hot_and_one_cold_key_unavailable": false,
+        "ecc_and_one_hot_key_unavailable": true
+      }
+    }
+  },
+  "rows": {
+    "1": {
+      "single": {
+        "script_bytes": 50,
+        "depth": 0,
+        "signature_sizes": [
+          548
+        ],
+        "witness_bytes": 605,
+        "weight": 983,
+        "vbytes": 246,
+        "validation_charge": 75,
+        "validation_budget": 655
+      },
+      "hybrid": {
+        "script_bytes": 84,
+        "depth": 0,
+        "signature_sizes": [
+          548,
+          64
+        ],
+        "witness_bytes": 704,
+        "weight": 1082,
+        "vbytes": 271,
+        "validation_charge": 125,
+        "validation_budget": 754
+      },
+      "hybrid_with_cold": {
+        "script_bytes": 84,
+        "depth": 1,
+        "signature_sizes": [
+          548,
+          64
+        ],
+        "witness_bytes": 736,
+        "weight": 1114,
+        "vbytes": 279,
+        "validation_charge": 125,
+        "validation_budget": 786
+      },
+      "dual_hybrid_with_cold": {
+        "script_bytes": 134,
+        "depth": 1,
+        "signature_sizes": [
+          548,
+          548,
+          64
+        ],
+        "witness_bytes": 1337,
+        "weight": 1715,
+        "vbytes": 429,
+        "validation_charge": 200,
+        "validation_budget": 1387
+      },
+      "dual_pq_with_cold": {
+        "script_bytes": 100,
+        "depth": 1,
+        "signature_sizes": [
+          548,
+          548
+        ],
+        "witness_bytes": 1238,
+        "weight": 1616,
+        "vbytes": 404,
+        "validation_charge": 150,
+        "validation_budget": 1288
+      },
+      "threshold_hybrid_dual_cold": {
+        "script_bytes": 186,
+        "depth": 1,
+        "signature_sizes": [
+          548,
+          0,
+          548,
+          64
+        ],
+        "witness_bytes": 1390,
+        "weight": 1768,
+        "vbytes": 442,
+        "validation_charge": 200,
+        "validation_budget": 1440
+      },
+      "threshold_pq_dual_cold": {
+        "script_bytes": 152,
+        "depth": 1,
+        "signature_sizes": [
+          548,
+          0,
+          548
+        ],
+        "witness_bytes": 1291,
+        "weight": 1669,
+        "vbytes": 418,
+        "validation_charge": 150,
+        "validation_budget": 1341
+      }
+    },
+    "2": {
+      "single": {
+        "script_bytes": 50,
+        "depth": 0,
+        "signature_sizes": [
+          564
+        ],
+        "witness_bytes": 621,
+        "weight": 999,
+        "vbytes": 250,
+        "validation_charge": 75,
+        "validation_budget": 671
+      },
+      "hybrid": {
+        "script_bytes": 84,
+        "depth": 0,
+        "signature_sizes": [
+          564,
+          64
+        ],
+        "witness_bytes": 720,
+        "weight": 1098,
+        "vbytes": 275,
+        "validation_charge": 125,
+        "validation_budget": 770
+      },
+      "hybrid_with_cold": {
+        "script_bytes": 84,
+        "depth": 1,
+        "signature_sizes": [
+          564,
+          64
+        ],
+        "witness_bytes": 752,
+        "weight": 1130,
+        "vbytes": 283,
+        "validation_charge": 125,
+        "validation_budget": 802
+      },
+      "dual_hybrid_with_cold": {
+        "script_bytes": 134,
+        "depth": 1,
+        "signature_sizes": [
+          564,
+          564,
+          64
+        ],
+        "witness_bytes": 1369,
+        "weight": 1747,
+        "vbytes": 437,
+        "validation_charge": 200,
+        "validation_budget": 1419
+      },
+      "dual_pq_with_cold": {
+        "script_bytes": 100,
+        "depth": 1,
+        "signature_sizes": [
+          564,
+          564
+        ],
+        "witness_bytes": 1270,
+        "weight": 1648,
+        "vbytes": 412,
+        "validation_charge": 150,
+        "validation_budget": 1320
+      },
+      "threshold_hybrid_dual_cold": {
+        "script_bytes": 186,
+        "depth": 1,
+        "signature_sizes": [
+          564,
+          0,
+          564,
+          64
+        ],
+        "witness_bytes": 1422,
+        "weight": 1800,
+        "vbytes": 450,
+        "validation_charge": 200,
+        "validation_budget": 1472
+      },
+      "threshold_pq_dual_cold": {
+        "script_bytes": 152,
+        "depth": 1,
+        "signature_sizes": [
+          564,
+          0,
+          564
+        ],
+        "witness_bytes": 1323,
+        "weight": 1701,
+        "vbytes": 426,
+        "validation_charge": 150,
+        "validation_budget": 1373
+      }
+    },
+    "3": {
+      "single": {
+        "script_bytes": 50,
+        "depth": 0,
+        "signature_sizes": [
+          580
+        ],
+        "witness_bytes": 637,
+        "weight": 1015,
+        "vbytes": 254,
+        "validation_charge": 75,
+        "validation_budget": 687
+      },
+      "hybrid": {
+        "script_bytes": 84,
+        "depth": 0,
+        "signature_sizes": [
+          580,
+          64
+        ],
+        "witness_bytes": 736,
+        "weight": 1114,
+        "vbytes": 279,
+        "validation_charge": 125,
+        "validation_budget": 786
+      },
+      "hybrid_with_cold": {
+        "script_bytes": 84,
+        "depth": 1,
+        "signature_sizes": [
+          580,
+          64
+        ],
+        "witness_bytes": 768,
+        "weight": 1146,
+        "vbytes": 287,
+        "validation_charge": 125,
+        "validation_budget": 818
+      },
+      "dual_hybrid_with_cold": {
+        "script_bytes": 134,
+        "depth": 1,
+        "signature_sizes": [
+          580,
+          580,
+          64
+        ],
+        "witness_bytes": 1401,
+        "weight": 1779,
+        "vbytes": 445,
+        "validation_charge": 200,
+        "validation_budget": 1451
+      },
+      "dual_pq_with_cold": {
+        "script_bytes": 100,
+        "depth": 1,
+        "signature_sizes": [
+          580,
+          580
+        ],
+        "witness_bytes": 1302,
+        "weight": 1680,
+        "vbytes": 420,
+        "validation_charge": 150,
+        "validation_budget": 1352
+      },
+      "threshold_hybrid_dual_cold": {
+        "script_bytes": 186,
+        "depth": 1,
+        "signature_sizes": [
+          580,
+          0,
+          580,
+          64
+        ],
+        "witness_bytes": 1454,
+        "weight": 1832,
+        "vbytes": 458,
+        "validation_charge": 200,
+        "validation_budget": 1504
+      },
+      "threshold_pq_dual_cold": {
+        "script_bytes": 152,
+        "depth": 1,
+        "signature_sizes": [
+          580,
+          0,
+          580
+        ],
+        "witness_bytes": 1355,
+        "weight": 1733,
+        "vbytes": 434,
+        "validation_charge": 150,
+        "validation_budget": 1405
+      }
+    },
+    "4": {
+      "single": {
+        "script_bytes": 50,
+        "depth": 0,
+        "signature_sizes": [
+          596
+        ],
+        "witness_bytes": 653,
+        "weight": 1031,
+        "vbytes": 258,
+        "validation_charge": 75,
+        "validation_budget": 703
+      },
+      "hybrid": {
+        "script_bytes": 84,
+        "depth": 0,
+        "signature_sizes": [
+          596,
+          64
+        ],
+        "witness_bytes": 752,
+        "weight": 1130,
+        "vbytes": 283,
+        "validation_charge": 125,
+        "validation_budget": 802
+      },
+      "hybrid_with_cold": {
+        "script_bytes": 84,
+        "depth": 1,
+        "signature_sizes": [
+          596,
+          64
+        ],
+        "witness_bytes": 784,
+        "weight": 1162,
+        "vbytes": 291,
+        "validation_charge": 125,
+        "validation_budget": 834
+      },
+      "dual_hybrid_with_cold": {
+        "script_bytes": 134,
+        "depth": 1,
+        "signature_sizes": [
+          596,
+          596,
+          64
+        ],
+        "witness_bytes": 1433,
+        "weight": 1811,
+        "vbytes": 453,
+        "validation_charge": 200,
+        "validation_budget": 1483
+      },
+      "dual_pq_with_cold": {
+        "script_bytes": 100,
+        "depth": 1,
+        "signature_sizes": [
+          596,
+          596
+        ],
+        "witness_bytes": 1334,
+        "weight": 1712,
+        "vbytes": 428,
+        "validation_charge": 150,
+        "validation_budget": 1384
+      },
+      "threshold_hybrid_dual_cold": {
+        "script_bytes": 186,
+        "depth": 1,
+        "signature_sizes": [
+          596,
+          0,
+          596,
+          64
+        ],
+        "witness_bytes": 1486,
+        "weight": 1864,
+        "vbytes": 466,
+        "validation_charge": 200,
+        "validation_budget": 1536
+      },
+      "threshold_pq_dual_cold": {
+        "script_bytes": 152,
+        "depth": 1,
+        "signature_sizes": [
+          596,
+          0,
+          596
+        ],
+        "witness_bytes": 1387,
+        "weight": 1765,
+        "vbytes": 442,
+        "validation_charge": 150,
+        "validation_budget": 1437
+      }
+    },
+    "6": {
+      "single": {
+        "script_bytes": 50,
+        "depth": 0,
+        "signature_sizes": [
+          628
+        ],
+        "witness_bytes": 685,
+        "weight": 1063,
+        "vbytes": 266,
+        "validation_charge": 75,
+        "validation_budget": 735
+      },
+      "hybrid": {
+        "script_bytes": 84,
+        "depth": 0,
+        "signature_sizes": [
+          628,
+          64
+        ],
+        "witness_bytes": 784,
+        "weight": 1162,
+        "vbytes": 291,
+        "validation_charge": 125,
+        "validation_budget": 834
+      },
+      "hybrid_with_cold": {
+        "script_bytes": 84,
+        "depth": 1,
+        "signature_sizes": [
+          628,
+          64
+        ],
+        "witness_bytes": 816,
+        "weight": 1194,
+        "vbytes": 299,
+        "validation_charge": 125,
+        "validation_budget": 866
+      },
+      "dual_hybrid_with_cold": {
+        "script_bytes": 134,
+        "depth": 1,
+        "signature_sizes": [
+          628,
+          628,
+          64
+        ],
+        "witness_bytes": 1497,
+        "weight": 1875,
+        "vbytes": 469,
+        "validation_charge": 200,
+        "validation_budget": 1547
+      },
+      "dual_pq_with_cold": {
+        "script_bytes": 100,
+        "depth": 1,
+        "signature_sizes": [
+          628,
+          628
+        ],
+        "witness_bytes": 1398,
+        "weight": 1776,
+        "vbytes": 444,
+        "validation_charge": 150,
+        "validation_budget": 1448
+      },
+      "threshold_hybrid_dual_cold": {
+        "script_bytes": 186,
+        "depth": 1,
+        "signature_sizes": [
+          628,
+          0,
+          628,
+          64
+        ],
+        "witness_bytes": 1550,
+        "weight": 1928,
+        "vbytes": 482,
+        "validation_charge": 200,
+        "validation_budget": 1600
+      },
+      "threshold_pq_dual_cold": {
+        "script_bytes": 152,
+        "depth": 1,
+        "signature_sizes": [
+          628,
+          0,
+          628
+        ],
+        "witness_bytes": 1451,
+        "weight": 1829,
+        "vbytes": 458,
+        "validation_charge": 150,
+        "validation_budget": 1501
+      }
+    }
+  },
+  "cold": {
+    "single": {
+      "script_bytes": 55,
+      "depth": 1,
+      "signature_sizes": [
+        5777
+      ],
+      "witness_bytes": 5871,
+      "weight": 6249,
+      "vbytes": 1563,
+      "validation_charge": 750,
+      "validation_budget": 5921
+    },
+    "dual": {
+      "script_bytes": 110,
+      "depth": 1,
+      "signature_sizes": [
+        5777,
+        5777
+      ],
+      "witness_bytes": 11706,
+      "weight": 12084,
+      "vbytes": 3021,
+      "validation_charge": 1500,
+      "validation_budget": 11756
+    },
+    "unguarded_single_leaf": {
+      "script_bytes": 50,
+      "depth": 0,
+      "signature_sizes": [
+        5777
+      ],
+      "witness_bytes": 5834,
+      "weight": 6212,
+      "vbytes": 1553,
+      "validation_charge": 750,
+      "validation_budget": 5884
+    }
+  },
+  "tests": 90191
+}
