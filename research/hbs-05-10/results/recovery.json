@@ -1,0 +1,75 @@
+{
+  "faults": [
+    {
+      "counts": {
+        "attempt": 32862,
+        "certified": 3955,
+        "correlated_toggle": 35953,
+        "crash_or_reboot": 35568,
+        "freeze": 36048,
+        "handover_interrupted": 16114,
+        "stale_epoch_rejected": 36288,
+        "transfer_barrier": 10043,
+        "unresolved": 6045,
+        "withheld": 157124
+      },
+      "events": 360000,
+      "n": 4,
+      "q": 3,
+      "seed": 501
+    },
+    {
+      "counts": {
+        "attempt": 34885,
+        "certified": 2015,
+        "correlated_toggle": 35967,
+        "crash_or_reboot": 35790,
+        "freeze": 36092,
+        "handover_interrupted": 14297,
+        "stale_epoch_rejected": 36006,
+        "transfer_barrier": 12069,
+        "unresolved": 7985,
+        "withheld": 154894
+      },
+      "events": 360000,
+      "n": 7,
+      "q": 5,
+      "seed": 502
+    },
+    {
+      "counts": {
+        "attempt": 35895,
+        "certified": 1038,
+        "correlated_toggle": 35871,
+        "crash_or_reboot": 35729,
+        "freeze": 36237,
+        "handover_interrupted": 13130,
+        "stale_epoch_rejected": 35863,
+        "transfer_barrier": 13134,
+        "unresolved": 8962,
+        "withheld": 154141
+      },
+      "events": 360000,
+      "n": 10,
+      "q": 7,
+      "seed": 503
+    }
+  ],
+  "handover": {
+    "checkpoint": "c2bda33aeb7aba707adbbf4b752d04b8c64c9af6b32f45327fa803b86b718862",
+    "rejected": [
+      "truncation",
+      "restored",
+      "stale",
+      "revoked",
+      "partial",
+      "frozen"
+    ],
+    "remaining": 8,
+    "roots": [
+      "8ba31cc0cb281fb55422863d5f416cfc8035408a8597511baf268167a50b3ca4",
+      "8ba31cc0cb281fb55422863d5f416cfc8035408a8597511baf268167a50b3ca4",
+      "8ba31cc0cb281fb55422863d5f416cfc8035408a8597511baf268167a50b3ca4"
+    ]
+  }
+}

@@ -1,0 +1,722 @@
+[
+  {
+    "binding": "995d4700b16b3b64437121fbc80fe9eda7b18a6bc7f6423124fa4fd627bdc26e",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 186636,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "6baefe1ebf3df5b1746277c7466c84d96fc5ef63b321547402c0dedf8eb5da54",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "eba07628e4f48555464ec538c4b604e564c2bd6e9d47d3051c755a7918c6bcb8",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 182422,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "c7c39b369e7e6c48aef483444b8cb2b463884b4d38e0570b0904cea62f2eb04e",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "0ce1c14ff3915b420933cefe5222795cddabeafb41d76b06c2851c2938d68d7e",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 490366,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "4ccf6f9a0123e589d2dc57c63da5eef7bb893767870b8d3a2b061a13764a733b",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "11904d51f248d9215bd9717d11c459996075309ba33cba2968d05a27755f2252",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 821174,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "78efc1d4431dc14223038b4eb3b30576af15819db6cd7f65829e011c580d8ca6",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "14a7fcd54444bba748afc1320c70efc39a2b787e8bbdb0d2fb61cc9ab37a666d",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 178072,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "88e42ce083c88a3e9adc737f4df62843c6d3937c23f3a5305b171765873d27c3",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "6f86baaf3c66519ed0e3811590c6beb1e175f8852ec2affa4d281b66dcb00e08",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 177860,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "99057d462e6fea84a0a365c5f819eba5731cf5fd3d6adfe670ff796b02610b69",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "d366cd97f7e6f970817eef0d5aec2f9b5f243bd2a03ada092a05ff9dc7f44eef",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 481266,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "4e32e54e05979c0984759029357f4282d54a2db9e57e1a6548ba5c4539b62a9f",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "6d2731454ccf22f701e44b678b38b4ed13700ee4bf2fb4551dacd9ec5146daea",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 817162,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "d8d7d13b26435882bd7c100c8b4438b6c33c1707523c8299d196aeb0ab24b4e0",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "9ed9a4dc756e45fe044c76dc9e3e57415bebdae3ab64ff3d93cd9ee3be3d804d",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 180192,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "32e26f630fba96245a079640ee3ce5d2b7da873a59a42ccaf86e9bbe22eeecbe",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "5d23f522f97d634e7dcd8c986a8469862a97bf926f2e99ac16bdfe836fe143f5",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 181230,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "b60fb618e36841090148fb7fce8fb55a8b63a4c3b97cf65cabd69449a5fedf35",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "9956097ee497208c120c34d7302ef6b5e8b24170d5a306b51133702d5f991d80",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 476948,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "793f0b07e1380118d2b9f34d004ff1668a51883b34b976dc3607c2b20b521162",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "300d6bda662cf37d05ee59c0d7822c81e9848222ac40169a3685b4c6aad5af32",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 829420,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "02b9018afdf9b85182d024c2b4547a793e8c15b3b4d1555b504c70c7f10395b1",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "7334177c34084f29863204a4927bf2014334bffc6aa56dcf2ba5ae746a06f45f",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 180090,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "da67ec84c796fffb87134f708e8336b67bedc10bf62838acc74ac4d9e9eec125",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "85c7a417f9ed4be5d3cca37e4b4611c369623af4183b3bc88a4e4cffa400eec8",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 179764,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "a18ce6b603a21e2d81199d28444d4d5af5b15e1fb203cb9f7f299b7e07b151dc",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "8b6475dde52e8203e0437d554e89aa25809c5cde2561eca1942e602d4e5776fa",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 480492,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "caa81f4ad41eda0c93a5d90c47fd809c9be79580765fa0d86db0b8f718b15301",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "4239d03c866578b735ee94cbc47ac3caba5f881304ff1eb50000e1d19de8d88d",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 862172,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "b8a4d83e04705d4f831c394ce53e22bfd6bf571805f7ed08facdc7834425c560",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "4d07ed664aad89d32234a294e2979e016adbc69a1c665f95393741c8a0660f96",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 179180,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "79896c745b7e9170a0e72ff09e8adccf5e42873482925db54f61762205080ef3",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "31a0bbadadd6f68abd63fce730973a550cb074b52c749915dbe9ab767ac676f5",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 180964,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "cd0c5ef23af4f8055691ce451193db248bb6dcfd02f50abc10e5ad936a9d7c2f",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "f6daa82dea3bdde6641b8403b37cf24945a033955298a4ec5b8b2aa2df9fe9ea",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 476608,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "42b5c83788bb8b6eefc65555cc0c8688dc9ff194e839e721907915d02b452d9d",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "873ccba4946f6fe40b4dabbd56244acd6b2ab9168b88f2afc0e67d148ffe2608",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 807530,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "47967aa7d4b27cd5add49d63a71412fe85a5edd62866da724c8d7f76c91000b8",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "b17b14264efe6e6a5399d70f32e1a624f14d45751de2c73e991a416e568631e5",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 177484,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "1a82a463b033da12b2095156ba90350c5bd445752eb9f378f000964d3d19c29b",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "4fdea9f68bdecf59177a8d6508d800c5197d622d756078b065488b5604337a45",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 179256,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "eca024424e778a39392be22530e49f18eff2f9ee98c9b9be341002c064795682",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "cbc8c5a1a9533e4929a099e349dd3198b7aa32da7dea18979bbca51368809556",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 481214,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "58a25df4777f40d909a58ea6d42a73f72b5d21aeb91db34e807e556607e1b05d",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "b8305c9c4912c0875d193913255cad6a51ce50499649c5ee6d2fb809ce6c06d2",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 835454,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "c2235b891fd05754dc3f7c1ba411e91cb5625b9a38da96010faa46d78d7bc7c4",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "98535d45fba284c6d8e8497810aaa21a81911ee0c8665eba6c77ee749d40ed63",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 180284,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "667e10291e732036b60113cce688d42de168308e2db68aa2e81442ddb36c9dcb",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "8dce810f61452dcc0e475804874aa23286a78778890def74b98a65fc86aff537",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 181718,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "c32e07d009d2cacf94efbcebe90709b9b7d68e89700cbb3ecbf66aa3fd22944c",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "68227c63a53f05e50945cd10c2642b072ed114e105195d69e15c2e5f959bde4c",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 487686,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "e94e507b9f9c358ac769bf42487c297669a1b71beba2a17f23ed19abcbee3fa4",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "62a90ad8eff9be256f5a14e0e932c81b0a16196ad3870991d5df8ec7f55f3981",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 847360,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "a4a6ff5e422f2430a2cdc2e04c27db427f4a65d001c89ff1734efeaa97588d89",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "b4da5ec2ef2c1c2790bfaf9a0ea6820c82c6647b843f818916729669a8de8387",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 184574,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "eb06e69634755bbeca9dfdc832a11bf198a753627d709fb1b7988c1dd5b3cebc",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "6342adbf85e1e8ca255901021c4948f804e83147132e202e225a9c58a448052f",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 183788,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "49d5a84d06d17e877eb823becb7e91ee15b56b2fadd8c235d2ce42213af9e5d7",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "05b7f7d88e8383efda6eb2a09fa11ec8f9d534bc4c186c6b96a6cadc9bf73dff",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 473736,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "c921a77526cdb24f12c9414acbfea7d76391df642067179bfcfff07ad5babecb",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "9fd1f653d12ca377eaea5ddf431ad1baff389470edc7abcc4ca519fc44cfe30d",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 832142,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "ccbb090387b7ab7a8adb15ea4bb282fa77cb358e41b013a6df14f6d9edc8b2b1",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "b698571336f76913ff73b0be52288e0a337ce6c71f9ab3b0b0a9919331fbd37c",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 177210,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "c6106233781380cc08a863bc26fe0c6d0e1a9b4e4386cbc2a0bc9fba6ff367aa",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "2ef12496b41d0e6f7d91a44c82b8327ad0a6d74619251edf33f5cd3607001d58",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 178072,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "083632c8aea69ddf70e9201c34f42e38613159c341821cd450aa12ee6134ccff",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "c9d2436f9f96dcf5f6a5539a85cc26c65e58106a2553d888329cde638115aaea",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 483468,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "20aad206fb5ab295ff2d7b5403434278330e034120e69b589591ea0c46b30db9",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "e831edac2ee38992a725336dd15a7d391cc9c4dae012362000bc8c1dbfc207fc",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 811916,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "d54a9073cbe9e671eefa67554510dca38a311fdb768f6d9f0d1306e73ec7a536",
+    "verified": 256,
+    "wire": 452
+  },
+  {
+    "binding": "949e809ed742224753a5ed7706d8af773a0393638fd2fcc566f180eb842f5cab",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 179580,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "4071808a4966e59acb9c680dcb3d890626348394cd4a27eea24c5ee17002a2c7",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "c07b01bde8df8ec2b0a9f3c90ad7eb738fa4e96646f5325e1228c8bf9acc35aa",
+    "bits": 4,
+    "blocks": {
+      "import": 845818,
+      "keygen": 845308,
+      "precompute": 265214,
+      "sign": 184418,
+      "verify": 131584
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "72e61d5ec60b84b20b97252bd6271a5c6b0e57550dc05b8478d318cb93e28685",
+    "verified": 256,
+    "wire": 660
+  },
+  {
+    "binding": "18a029b3df7fbbd3461d4b2a8325cee9338d54af30579e484f4f939c29e0a5c7",
+    "bits": 6,
+    "blocks": {
+      "import": 1303802,
+      "keygen": 1303292,
+      "precompute": 723198,
+      "sign": 468960,
+      "verify": 366336
+    },
+    "cache": 8341,
+    "manifest_bytes": 378,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "a390fe2d5e322069936cecc2a20a06aaaf70b8672b1c40a0bb92b6725215b49d",
+    "verified": 256,
+    "wire": 500
+  },
+  {
+    "binding": "f860c014ac4da67d155d2a14e05dc23c14a6a72b193eddd03966ca37c904f977",
+    "bits": 7,
+    "blocks": {
+      "import": 1828090,
+      "keygen": 1827580,
+      "precompute": 1247486,
+      "sign": 842852,
+      "verify": 633600
+    },
+    "cache": 8341,
+    "manifest_bytes": 379,
+    "pk": 48,
+    "slots": 256,
+    "transcript": "0049dda7dfcb2f2126679b446d8da2b3bf59a0fec04cd0771570eee08d767634",
+    "verified": 256,
+    "wire": 452
+  }
+]

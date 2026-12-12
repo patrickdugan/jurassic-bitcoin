@@ -1,0 +1,150 @@
+{
+  "controls": [
+    {
+      "execute_mode_tamper_rejected": true,
+      "garbled_tamper_rejected": true,
+      "merkle_security_bits": 80,
+      "security_level_bits": 80
+    },
+    {
+      "execute_mode_tamper_rejected": true,
+      "garbled_tamper_rejected": false,
+      "merkle_security_bits": 100,
+      "security_level_bits": 100
+    },
+    {
+      "execute_mode_tamper_rejected": true,
+      "garbled_tamper_rejected": true,
+      "merkle_security_bits": 120,
+      "security_level_bits": 120
+    },
+    {
+      "execute_mode_tamper_rejected": true,
+      "garbled_tamper_rejected": false,
+      "merkle_security_bits": 100,
+      "security_level_bits": 100
+    }
+  ],
+  "pins": {
+    "commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+    "compiled_with_target_cpu_native": true,
+    "license": "GPL-3.0-only (invoked externally, never vendored)",
+    "repository": "https://github.com/patrickdugan/zk-rusto-no-bitcoino",
+    "spartan_whir_commit": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+    "threads_used": 16
+  },
+  "relation": "historical trade conservation only",
+  "rows": [
+    {
+      "batch_size_K": 32,
+      "outer_garble_eval_seconds": 6.933,
+      "outer_verifier_nonfree_gates": 76165384,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.25,
+      "root_proof_bytes": 7124,
+      "security_level_bits": 100,
+      "total_proving_and_tree_verify_wall_seconds": 0.001,
+      "total_tree_proof_bytes": 7124
+    },
+    {
+      "batch_size_K": 128,
+      "outer_garble_eval_seconds": 6.933,
+      "outer_verifier_nonfree_gates": 76165384,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.19,
+      "root_proof_bytes": 2168,
+      "security_level_bits": 100,
+      "total_proving_and_tree_verify_wall_seconds": 0.003,
+      "total_tree_proof_bytes": 34552
+    },
+    {
+      "batch_size_K": 512,
+      "outer_garble_eval_seconds": 6.933,
+      "outer_verifier_nonfree_gates": 76165384,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.11,
+      "root_proof_bytes": 2296,
+      "security_level_bits": 100,
+      "total_proving_and_tree_verify_wall_seconds": 0.008,
+      "total_tree_proof_bytes": 145256
+    },
+    {
+      "batch_size_K": 2048,
+      "outer_garble_eval_seconds": 6.933,
+      "outer_verifier_nonfree_gates": 76165384,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.19,
+      "root_proof_bytes": 2296,
+      "security_level_bits": 100,
+      "total_proving_and_tree_verify_wall_seconds": 0.015,
+      "total_tree_proof_bytes": 587976
+    },
+    {
+      "batch_size_K": 8192,
+      "outer_garble_eval_seconds": 6.933,
+      "outer_verifier_nonfree_gates": 76165384,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.11,
+      "root_proof_bytes": 2168,
+      "security_level_bits": 100,
+      "total_proving_and_tree_verify_wall_seconds": 0.038,
+      "total_tree_proof_bytes": 2359112
+    },
+    {
+      "batch_size_K": 32,
+      "outer_garble_eval_seconds": 7.77,
+      "outer_verifier_nonfree_gates": 85296441,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.25,
+      "root_proof_bytes": 7648,
+      "security_level_bits": 120,
+      "total_proving_and_tree_verify_wall_seconds": 0.001,
+      "total_tree_proof_bytes": 7648
+    },
+    {
+      "batch_size_K": 128,
+      "outer_garble_eval_seconds": 7.77,
+      "outer_verifier_nonfree_gates": 85296441,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.12,
+      "root_proof_bytes": 2372,
+      "security_level_bits": 120,
+      "total_proving_and_tree_verify_wall_seconds": 0.002,
+      "total_tree_proof_bytes": 37996
+    },
+    {
+      "batch_size_K": 512,
+      "outer_garble_eval_seconds": 7.77,
+      "outer_verifier_nonfree_gates": 85296441,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.12,
+      "root_proof_bytes": 2244,
+      "security_level_bits": 120,
+      "total_proving_and_tree_verify_wall_seconds": 0.005,
+      "total_tree_proof_bytes": 158044
+    },
+    {
+      "batch_size_K": 2048,
+      "outer_garble_eval_seconds": 7.77,
+      "outer_verifier_nonfree_gates": 85296441,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.12,
+      "root_proof_bytes": 2372,
+      "security_level_bits": 120,
+      "total_proving_and_tree_verify_wall_seconds": 0.015,
+      "total_tree_proof_bytes": 639452
+    },
+    {
+      "batch_size_K": 8192,
+      "outer_garble_eval_seconds": 7.77,
+      "outer_verifier_nonfree_gates": 85296441,
+      "peak_rss_mib": 260.45,
+      "root_native_verify_ms": 0.12,
+      "root_proof_bytes": 2244,
+      "security_level_bits": 120,
+      "total_proving_and_tree_verify_wall_seconds": 0.039,
+      "total_tree_proof_bytes": 2562972
+    }
+  ],
+  "source": "efa93bf428577060133b54091b107d14d5803ddc25391b3dae8ffd3c8f19ef34"
+}

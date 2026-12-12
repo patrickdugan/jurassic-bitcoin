@@ -1,10 +1,14 @@
 """Shared synthetic-only fixtures. Dependencies are sibling checkouts."""
 
-import hashlib, json, os, sys, subprocess
-from pathlib import Path
-from functools import lru_cache
-from time import perf_counter
+import hashlib
+import json
+import os
+import subprocess
+import sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]

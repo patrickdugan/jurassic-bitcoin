@@ -1,0 +1,284 @@
+{
+  "controls": {
+    "next_start": 4,
+    "overlap_rejected": true,
+    "restart_next": 1,
+    "unused_lost": 2
+  },
+  "endpoint_steps": 2470912,
+  "events": {
+    "cpfp": 10279,
+    "dlc": 19771,
+    "duplicate": 10337,
+    "lightning": 121229,
+    "payment": 62967,
+    "rbf": 18227,
+    "reorg": 10304,
+    "replace": 5314
+  },
+  "projected_cache_bytes": 32917,
+  "rows": [
+    {
+      "auth_saving_bytes": 46.70264129508662,
+      "counts": {
+        "allocated": 232827,
+        "bytes": 2884260876,
+        "complete": 242777,
+        "fallback": 9950,
+        "idle": 0,
+        "journal_bytes": 52153248,
+        "latency_us": 21579314000,
+        "lost": 0,
+        "offline_compact": 0,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 232827
+      },
+      "held_out_path": 7.081084919057086,
+      "max_depth": 17,
+      "mode": "1",
+      "per_completed": {
+        "bytes": 11880.288808,
+        "fallback": 0.040984,
+        "journal_bytes": 214.819559,
+        "latency_us": 88885.330983,
+        "requests": 0.959016
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 701.8879259567422
+    },
+    {
+      "auth_saving_bytes": 45.37266551287681,
+      "counts": {
+        "allocated": 263340,
+        "bytes": 815563980,
+        "complete": 242777,
+        "fallback": 2807,
+        "idle": 15585,
+        "journal_bytes": 25891680,
+        "latency_us": 7319165000,
+        "lost": 7785,
+        "offline_compact": 7143,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 65835
+      },
+      "held_out_path": 7.1642084054451995,
+      "max_depth": 17,
+      "mode": "4",
+      "per_completed": {
+        "bytes": 3359.313197,
+        "fallback": 0.011562,
+        "journal_bytes": 106.647994,
+        "latency_us": 30147.686972,
+        "requests": 0.271175
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 546.1863726794548
+    },
+    {
+      "auth_saving_bytes": 42.4209041721158,
+      "counts": {
+        "allocated": 368960,
+        "bytes": 285667280,
+        "complete": 242777,
+        "fallback": 982,
+        "idle": 83396,
+        "journal_bytes": 19164480,
+        "latency_us": 3667565000,
+        "lost": 43769,
+        "offline_compact": 8968,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 23060
+      },
+      "held_out_path": 7.348693489242763,
+      "max_depth": 17,
+      "mode": "16",
+      "per_completed": {
+        "bytes": 1176.665335,
+        "fallback": 0.004045,
+        "journal_bytes": 78.938614,
+        "latency_us": 15106.723454,
+        "requests": 0.094984
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 506.40542143613277
+    },
+    {
+      "auth_saving_bytes": 35.89438290464081,
+      "counts": {
+        "allocated": 995008,
+        "bytes": 192596236,
+        "complete": 242777,
+        "fallback": 624,
+        "idle": 522037,
+        "journal_bytes": 17985312,
+        "latency_us": 3017096000,
+        "lost": 230818,
+        "offline_compact": 9326,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 15547
+      },
+      "held_out_path": 7.75660106845995,
+      "max_depth": 17,
+      "mode": "64",
+      "per_completed": {
+        "bytes": 793.305115,
+        "fallback": 0.00257,
+        "journal_bytes": 74.081614,
+        "latency_us": 12427.437525,
+        "requests": 0.064038
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 498.60181565799064
+    },
+    {
+      "auth_saving_bytes": 40.77325022124745,
+      "counts": {
+        "allocated": 3500288,
+        "bytes": 169381124,
+        "complete": 242777,
+        "fallback": 30002,
+        "idle": 2283628,
+        "journal_bytes": 15805280,
+        "latency_us": 10015400000,
+        "lost": 1003885,
+        "offline_compact": 8169,
+        "recovered_compact": 3806,
+        "recoveries": 5001,
+        "requests": 13673
+      },
+      "held_out_path": 7.451671861172034,
+      "max_depth": 17,
+      "mode": "256",
+      "per_completed": {
+        "bytes": 697.681922,
+        "fallback": 0.123578,
+        "journal_bytes": 65.102048,
+        "latency_us": 41253.496007,
+        "requests": 0.056319
+      },
+      "stateful_recovery": 0.7610477904419116,
+      "witness": 1138.9770406587115
+    },
+    {
+      "auth_saving_bytes": 72.78777839131234,
+      "counts": {
+        "allocated": 10186752,
+        "bytes": 123235824,
+        "complete": 242777,
+        "fallback": 120912,
+        "idle": 7637465,
+        "journal_bytes": 9391040,
+        "latency_us": 31827155000,
+        "lost": 2427422,
+        "offline_compact": 4583,
+        "recovered_compact": 204,
+        "recoveries": 5001,
+        "requests": 9948
+      },
+      "held_out_path": 5.4507638505429785,
+      "max_depth": 16,
+      "mode": "1024",
+      "per_completed": {
+        "bytes": 507.609139,
+        "fallback": 0.498037,
+        "journal_bytes": 38.681753,
+        "latency_us": 131096.25294,
+        "requests": 0.040976
+      },
+      "stateful_recovery": 0.04079184163167367,
+      "witness": 3120.6133571137298
+    },
+    {
+      "auth_saving_bytes": 41.913079356347126,
+      "counts": {
+        "allocated": 335829,
+        "bytes": 686840272,
+        "complete": 242777,
+        "fallback": 2341,
+        "idle": 46825,
+        "journal_bytes": 24258944,
+        "latency_us": 6426602000,
+        "lost": 48568,
+        "offline_compact": 7609,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 55444
+      },
+      "held_out_path": 7.380432540228305,
+      "max_depth": 17,
+      "mode": "adaptive",
+      "per_completed": {
+        "bytes": 2829.099429,
+        "fallback": 0.009643,
+        "journal_bytes": 99.922744,
+        "latency_us": 26471.214324,
+        "requests": 0.228374
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 536.0286064989682
+    },
+    {
+      "auth_saving_bytes": 46.70264129508662,
+      "counts": {
+        "allocated": 232827,
+        "bytes": 435919476,
+        "complete": 242777,
+        "fallback": 9950,
+        "idle": 0,
+        "journal_bytes": 26790048,
+        "latency_us": 6718064000,
+        "lost": 0,
+        "offline_compact": 0,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 34677
+      },
+      "held_out_path": 7.081084919057086,
+      "max_depth": 17,
+      "mode": "batch",
+      "per_completed": {
+        "bytes": 1795.555081,
+        "fallback": 0.040984,
+        "journal_bytes": 110.348377,
+        "latency_us": 27671.748147,
+        "requests": 0.142835
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 701.8879259567422
+    },
+    {
+      "auth_saving_bytes": 42.4209041721158,
+      "counts": {
+        "allocated": 368960,
+        "bytes": 285667280,
+        "complete": 242777,
+        "fallback": 982,
+        "idle": 83396,
+        "journal_bytes": 19164480,
+        "latency_us": 4030257500,
+        "lost": 43769,
+        "offline_compact": 8968,
+        "recovered_compact": 4817,
+        "recoveries": 5001,
+        "requests": 23060
+      },
+      "held_out_path": 7.348693489242763,
+      "max_depth": 17,
+      "mode": "hybrid",
+      "per_completed": {
+        "bytes": 1176.665335,
+        "fallback": 0.004045,
+        "journal_bytes": 78.938614,
+        "latency_us": 16600.656158,
+        "requests": 0.094984
+      },
+      "stateful_recovery": 0.9632073585282943,
+      "witness": 506.40542143613277
+    }
+  ],
+  "wallets": 10000
+}

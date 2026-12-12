@@ -1,0 +1,138 @@
+{
+  "controls": [
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "reserve_reduced_422_n74_wrong_altstack_key",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "reserve_reduced_422_n74_wrong_preimage",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "reserve_reduced_422_n74_cross_branch_replay",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "reserve_reduced_422_n74_cleanstack_extra_item",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": false,
+      "name": "reserve_reduced_422_n74_nonminimal_if_policy_vs_consensus",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "reserve_reduced_422_n74_branch_A_positive",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "reserve_reduced_422_n74_branch_B_positive",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "reserve_reduced_224_n74_branch_A_positive",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "reserve_reduced_224_n74_branch_B_positive",
+      "script_bytes": 3573,
+      "script_ops": 195
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "assertion_reduced_422_n74_wrong_recovery_preimage",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "assertion_reduced_422_n74_cross_case_preimage",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "assertion_reduced_422_n74_recovery_case0_positive",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "assertion_reduced_422_n74_recovery_case1_positive",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "assertion_reduced_422_n74_premature_csv_rejected",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": false,
+      "core_mempool_accepted": false,
+      "name": "assertion_reduced_422_n74_release_wrong_altstack_key",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "assertion_reduced_422_n74_release_mature_csv_positive",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "assertion_reduced_224_n74_recovery_case0_positive",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "assertion_reduced_224_n74_recovery_case1_positive",
+      "script_bytes": 3578,
+      "script_ops": 199
+    },
+    {
+      "core_block_accepted": true,
+      "core_mempool_accepted": true,
+      "name": "assertion_reduced_224_n74_release_mature_csv_positive",
+      "script_bytes": 3578,
+      "script_ops": 199
+    }
+  ],
+  "qualification": "UNVERIFIED"
+}

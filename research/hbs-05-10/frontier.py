@@ -1,8 +1,9 @@
 """Exact finite codebooks. No cryptographic claims."""
 
-from math import comb, log2
 from functools import lru_cache
-from gym import emit, digest, ProcessPoolExecutor
+from math import comb, log2
+
+from gym import ProcessPoolExecutor, digest, emit
 
 D = 2**128
 
