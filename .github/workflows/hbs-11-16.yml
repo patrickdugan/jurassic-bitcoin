@@ -1,0 +1,70 @@
+name: HBS 11-16 qualification preparation
+on:
+  push:
+    branches: [research/hbs-11-16-qualification-20261212]
+  pull_request:
+    paths: ['research/hbs-11-16/**', '.github/workflows/hbs-11-16.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify archive and independently replay finite gates
+        working-directory: research/hbs-11-16
+        run: |
+          python3 -m zipfile -e hbs-11-16-prep.zip /tmp/hbs-prep
+          cd /tmp/hbs-prep
+          sha256sum -c SHA256SUMS
+          python3 -B scd.py
+          python3 -B relation.py
+  final-parent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      HBS_REF: /tmp/shrincs
+      HBS_EV: /tmp/espresso
+      WORKERS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch exact historical dependencies
+        run: |
+          git init "$HBS_REF"
+          git -C "$HBS_REF" fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git 4a01ad55578d83931ffa4b29f6a8931691725a12
+          git -C "$HBS_REF" checkout --detach FETCH_HEAD
+          git init "$HBS_EV"
+          git -C "$HBS_EV" fetch --depth=1 https://github.com/patrickdugan/EspressoVM.git 07cb0048101ba7749f17a1217bd5df0972eab818
+          git -C "$HBS_EV" checkout --detach FETCH_HEAD
+      - name: Replay final-parent focused tests, arithmetic, direct encoder and archive
+        working-directory: research/hbs-05-10
+        run: |
+          python3 -B -m unittest -v
+          python3 -B joint/study.py
+          python3 -B joint/direct.py
+          python3 -B bundle/make.py
+  lean-parent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.19.0
+      - name: Check parent Lean lemmas and axiom audit
+        working-directory: research/hbs-05-10
+        run: |
+          set -o pipefail
+          elan run leanprover/lean4:v4.19.0 lean Bounds.lean | tee /tmp/hbs-lean.log
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/hbs-lean.log
