@@ -8,10 +8,11 @@ from multiprocessing import get_context
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from gym import EV, cc, digest, emit, fixture, pin
+
+# gym installs the pinned checkout path before importing EspressoVM.
 from espressovm import pq_bft_disclosure as ev
 from espressovm import pq_sigs as pq
-
-from gym import EV, cc, digest, emit, fixture, pin
 
 encode = cc.canonical
 SCHEME = "ML-DSA-44"

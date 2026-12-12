@@ -6,9 +6,10 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
-from espressovm import regtest
-
 from gym import EV, ROOT, digest, emit, fixture, pin
+
+# gym installs the pinned checkout path before importing EspressoVM.
+from espressovm import regtest
 
 
 def run():

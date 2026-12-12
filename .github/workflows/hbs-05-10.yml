@@ -8,6 +8,10 @@ permissions:
   contents: read
 jobs:
   replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['frontier leases recovery restricted batch', 'live variants', 'gym']
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -29,6 +33,7 @@ jobs:
           git -C "$HBS_EV" fetch --depth=1 https://github.com/patrickdugan/EspressoVM.git 07cb0048101ba7749f17a1217bd5df0972eab818
           git -C "$HBS_EV" checkout --detach FETCH_HEAD
       - name: HBS-04 historical differential
+        if: matrix.group == 'frontier leases recovery restricted batch'
         run: |
           python3 research/utxo-hbs-04/run_suite.py --upstream "$HBS_REF" --espresso "$HBS_EV" --out-dir /tmp/hbs04
           python3 research/utxo-hbs-04/check_replay.py /tmp/hbs04
@@ -37,8 +42,9 @@ jobs:
         working-directory: research/hbs-05-10
         run: |
           python3 -m unittest -v
-          python3 replay.py
+          python3 joint/study.py
+          python3 replay.py ${{ matrix.group }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hbs-replay
+          name: hbs-replay-${{ strategy.job-index }}
           path: /tmp/fresh/*.json
