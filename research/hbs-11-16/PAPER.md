@@ -171,7 +171,7 @@ Replacing fixed-capacity SHA-256 scanning with a depth-13 KoalaBear **Poseidon2-
 
 ## 6. HBS-15: Measured Lease and Proof-Backed Batch Economics
 
-In [`economics/economics_study.py`](economics/economics_study.py) (`hbs15-economics-receipt.json`, deterministic SHA-256 `59f06ef6...`, `test_economics.py` 3/3 passing), we strictly separate **MEASURED** service/proof/settlement figures (imported directly from HBS-13, HBS-14, HBS-16, and parent HBS-05–10 receipts) from **MODELED** 10,000-wallet Monte Carlo workloads (`seed = 20261212`, SHA-256 per-scenario sub-seeds, 369,289 total attempted spends, 2% transient committee outage rate, 256-leaf key budget).
+In [`economics/economics_study.py`](economics/economics_study.py) (`hbs15-economics-receipt.json`, deterministic SHA-256 `6fbd0a07...`, `test_economics.py` 3/3 passing), we strictly separate **MEASURED** service/proof/settlement figures (imported directly from HBS-13, HBS-14, HBS-16, and parent HBS-05–10 receipts) from **MODELED** 10,000-wallet Monte Carlo workloads (`seed = 20261212`, SHA-256 per-scenario sub-seeds, 369,289 total attempted spends, 2% transient committee outage rate, 256-leaf key budget).
 
 ### 6.1 Per-Signature Coordination vs Irreversible 16-, 64-, and 256-Leaf Leases (`5%` Device Loss)
 

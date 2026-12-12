@@ -196,13 +196,13 @@
   },
   "input_receipt_sha256": {
     "hbs0510_batches": "87ba2a95111f98ce9ecb8dedfd1660975adf1ac2592881a089922052234005b5",
-    "hbs13_service": "ca079f7e0a6ef344d65da4b2f8936df10a79245837426e52bcb41909e14801a3",
-    "hbs14_garbled_verifier": "0c326b90bf899b650fcf7648482b1569651f025edaa005d4a9c812d0d17d0139",
+    "hbs13_service": "947daa3359503f349a498fcfc0a4a37a8f06691ec63a875141b2552b6c4cbf59",
+    "hbs14_garbled_verifier": "d76fd8fd04410f92b19bfd874105dd909ec42cd497a2d71341e4b817a7055793",
     "hbs14_gpu_cuda": "a60f8e3895f54c391b7cb98cdd301da3c29f7f163bae9ea3f62fb42ad599c103",
-    "hbs14_split_verifier": "56a88fe3d77375c61d06ecb55d4122ea64bbbf29d101f06a7ac40be740c14335",
+    "hbs14_split_verifier": "eb7380c7e8a569be60d182c13a1cefe59f874ac97651a959d1c9ef91856fe0af",
     "hbs14_v1": "5c2e51dcc56aedee669751726621875ad1bb0946642c0f93e68b31fda6d4ab24",
     "hbs14_v2_scaling": "7d4c3b7ea50809fa5c96425771a1a8f700974468d2d28f87a02216015842eb5c",
-    "hbs16_settlement": "cf284b59a7987436b6674e4f1d74e489f0f66f73201a96758915f48985f841c3"
+    "hbs16_settlement": "e37fba5336cce6d08f6b46c52eb111743a3a6c83ef1dbf0ef35fa7f8e6204acd"
   },
   "matched_workload_simulation": {
     "committee_transient_outage_rate": 0.02,

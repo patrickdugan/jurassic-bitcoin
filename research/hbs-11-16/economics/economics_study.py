@@ -76,7 +76,7 @@ PROFILES = {
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def quantile(sorted_vals: list[float], q: float) -> float:
@@ -593,7 +593,7 @@ def run_economics(out_path: Path) -> None:
     }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    out_path.write_bytes((json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8"))
     p_s = headline["n4_402B_5pct_churn"]
     print(
         f"HBS-15 PASS: N4/402B @ 5% churn -> per-sig p50={p_s['per_sig']['latency_p50_ms']}ms "
