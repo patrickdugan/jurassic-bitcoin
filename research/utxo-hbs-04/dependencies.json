@@ -1,0 +1,24 @@
+{
+  "executed_dependencies": [
+    {
+      "commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+      "repository": "https://github.com/SHRINCS/shrincs-bip",
+      "role": "Original live signer and isolated compact profiles with cached trees"
+    },
+    {
+      "commit": "07cb0048101ba7749f17a1217bd5df0972eab818",
+      "repository": "https://github.com/patrickdugan/EspressoVM",
+      "role": "ML-DSA signatures, replica store, certificate verifier and simulated monotonic state"
+    }
+  ],
+  "parent_hbs03_commit": "b441aaf77eb5bbb15c2be4ca3985e2cdf3b742ae",
+  "unchanged_parent_sources_sha256": {
+    "research/utxo-hbs-02/wallet.py": "666d168bb8305e98e306e971141c77d72d6677cfc2d2262489cce9c7712a5ce9",
+    "research/utxo-hbs-03/cached_signer.py": "81cf69e0e5e28e86a3c67ce8882abf16aa52100508ddc6ec37bdf7c4be5495a6",
+    "research/utxo-hbs-03/compact_frontier.py": "ecad4426ad5aedf2b90b81fcf186dc77de7d233849c8ff67d9e993e95b01e754",
+    "research/utxo-hbs-03/espresso_bridge.py": "52b55e3f6b5492af47d7793e9c032e44a2e3f4117f5a9598ae0aaad909ac6ea3",
+    "research/utxo-hbs-03/intent_binding.py": "178f65c6faea98c96d5326c8dfac4ae2a8b5237d1481721f9bec7ca0a525cf5f",
+    "research/utxo-hbs-03/parameter_probe.py": "ef962495643eb5cde7143690e2ba740b90b147143b7c8b3b4fa90c640fb11c13",
+    "research/utxo-hbs-03/reservations.py": "f887ca7815bbec3af755d63da023712216c777277e4159789cfe56230e24463f"
+  }
+}

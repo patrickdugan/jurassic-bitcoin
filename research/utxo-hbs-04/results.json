@@ -1,0 +1,29 @@
+{
+  "experiment": "UTXO-HBS-04",
+  "parent_commit": "b441aaf77eb5bbb15c2be4ca3985e2cdf3b742ae",
+  "receipt_sha256": {
+    "admission-results.json": "91059d7d88ffb6f2ca5664b0b9db5828b38169e62ff38335b8315dda546442e2",
+    "compact-cache-results.json": "962fb4940f3af4f776ec59d76dcc4852ed52ba298712c829e12f93d418addda7",
+    "recovery-results.json": "eb335bd248ce726ac4f67b5a69e45ab2ef4098bea57b4d4ce072dbef4a69c42c"
+  },
+  "runtime": {
+    "platform": "Linux",
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "scope": [
+    "Hosted CPU, public synthetic fixtures, pinned source dependencies.",
+    "Compact cached signers execute separately from the original-profile live service.",
+    "Per-replica ML-DSA grant/device admission; trusted owner provisioning and configuration freshness.",
+    "Burn recovery uses ideal replica identities, a real SQLite journal and deterministic callback probes.",
+    "Uncertain pending callbacks remain blocked; full rollback and independent key holders defeat local fencing.",
+    "No native Bitcoin spending or new cryptographic qualification."
+  ],
+  "status": "PASS",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 55,
+    "skipped": 0
+  }
+}
