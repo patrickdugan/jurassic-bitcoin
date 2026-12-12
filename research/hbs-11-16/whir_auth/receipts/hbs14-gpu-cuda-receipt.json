@@ -1,0 +1,26 @@
+{
+  "schema": "hbs14-gpu-whir-primitives-cuda-v1",
+  "device_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "compute_capability": "12.0",
+  "sm_count": 60,
+  "total_vram_mib": 16275.75,
+  "initial_free_vram_mib": 15043.00,
+  "ntt_benchmarks": [
+    {"log_n": 16, "n": 65536, "h2d_ms": 0.0679, "gpu_kernel_ms": 0.3461, "d2h_ms": 0.1339, "gpu_total_ms": 0.5479, "cpu_1t_ms": 3.928, "kernel_speedup_vs_cpu1t": 11.35, "bit_exact_cpu_match": true, "roundtrip_intt_ok": true},
+    {"log_n": 18, "n": 262144, "h2d_ms": 0.1906, "gpu_kernel_ms": 0.3101, "d2h_ms": 0.2380, "gpu_total_ms": 0.7387, "cpu_1t_ms": 16.832, "kernel_speedup_vs_cpu1t": 54.28, "bit_exact_cpu_match": true, "roundtrip_intt_ok": true},
+    {"log_n": 20, "n": 1048576, "h2d_ms": 0.4436, "gpu_kernel_ms": 0.3681, "d2h_ms": 0.5145, "gpu_total_ms": 1.3261, "cpu_1t_ms": 90.407, "kernel_speedup_vs_cpu1t": 245.63, "bit_exact_cpu_match": true, "roundtrip_intt_ok": true},
+    {"log_n": 22, "n": 4194304, "h2d_ms": 1.5179, "gpu_kernel_ms": 0.7245, "d2h_ms": 1.4016, "gpu_total_ms": 3.6440, "cpu_1t_ms": 365.638, "kernel_speedup_vs_cpu1t": 504.65, "bit_exact_cpu_match": true, "roundtrip_intt_ok": true}
+  ],
+  "poseidon2_merkle_benchmarks": [
+    {"log_leaves": 16, "leaves": 65536, "h2d_ms": 0.2353, "gpu_kernel_ms": 0.5671, "gpu_total_ms": 0.8024, "cpu_1t_ms": 68.350, "kernel_speedup_vs_cpu1t": 120.52, "bit_exact_root_match": true, "root_hex": "412ab8cd1fc274d922f0de410ca365823d9374c20fd2786e400e1444503f2620"},
+    {"log_leaves": 18, "leaves": 262144, "h2d_ms": 0.7658, "gpu_kernel_ms": 0.8146, "gpu_total_ms": 1.5804, "cpu_1t_ms": 278.247, "kernel_speedup_vs_cpu1t": 341.58, "bit_exact_root_match": true, "root_hex": "5034c3612b3735a63f022f0c3d4ce7333a011a9c492c77d937cc16fe62898daf"},
+    {"log_leaves": 20, "leaves": 1048576, "h2d_ms": 2.8635, "gpu_kernel_ms": 1.8723, "gpu_total_ms": 4.7358, "cpu_1t_ms": 1151.709, "kernel_speedup_vs_cpu1t": 615.13, "bit_exact_root_match": true, "root_hex": "109e34fd43852479204b587254bd8f3a70c6eda7176ecf124d1792664c1772a2"}
+  ],
+  "pow_grinding_benchmarks": [
+    {"pow_bits": 16, "witness_nonce": 70778, "candidates_evaluated": 4194304, "gpu_wall_ms": 5.017, "throughput_mhash_per_s": 836.06, "cpu_verified": true},
+    {"pow_bits": 20, "witness_nonce": 75973, "candidates_evaluated": 4194304, "gpu_wall_ms": 4.892, "throughput_mhash_per_s": 857.46, "cpu_verified": true},
+    {"pow_bits": 22, "witness_nonce": 91602, "candidates_evaluated": 4194304, "gpu_wall_ms": 4.983, "throughput_mhash_per_s": 841.68, "cpu_verified": true}
+  ],
+  "peak_device_vram_used_mib": 1280.75,
+  "integration_honesty_note": "Stand-alone RTX 5080 CUDA kernels operating on exact KoalaBear (Plonky3) WHIR primitives (NTT, Poseidon2-16 Merkle tree, PoW grinding), bit-exact verified against host CPU. Full end-to-end proofs in hbs14-v1/v2 receipts are executed by unmodified pinned spartan-whir (CPU Rayon, 0 MiB VRAM)."
+}

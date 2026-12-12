@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+whir_auth/target/
+whir_auth/receipts/garbled_export/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

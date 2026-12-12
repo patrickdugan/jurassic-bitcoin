@@ -1,0 +1,30 @@
+[package]
+name = "hbs14-whir-auth"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Dedicated Spartan-WHIR authorization proof circuits for HBS-14 (exact fixed-grant SHA-256 ABI v1, in-circuit WOTS authentication, and scalable Poseidon2 sparse-map v2)"
+
+[workspace]
+
+[dependencies]
+bincode = "1.3"
+p3-challenger = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-commit = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-dft = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-field = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-koala-bear = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-merkle-tree = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-sumcheck = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-symmetric = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+p3-whir = { git = "https://github.com/Client-Side-Proving/Plonky3.git", rev = "458ef546a251ab4d9d73c453d24a414334786ca0" }
+rand = { version = "0.10", default-features = false, features = ["std_rng", "sys_rng"] }
+rayon = "1.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+spartan-whir = { git = "https://github.com/ethereum/spartan-whir.git", rev = "14d6da4211eda59e65cfd0af5e2dcd89d523edc3", features = ["parallel"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

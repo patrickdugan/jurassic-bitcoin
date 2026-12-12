@@ -1,4 +1,4 @@
-name: HBS 11-16 qualification preparation
+name: HBS 11-16 qualification campaign
 on:
   push:
     branches: [research/hbs-11-16-qualification-20261212]
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify archive and independently replay finite gates
+      - name: Verify prep archive and independently replay finite gates
         working-directory: research/hbs-11-16
         run: |
           python3 -m zipfile -e hbs-11-16-prep.zip /tmp/hbs-prep
@@ -23,6 +23,7 @@ jobs:
           sha256sum -c SHA256SUMS
           python3 -B scd.py
           python3 -B relation.py
+
   final-parent:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -50,14 +51,17 @@ jobs:
           python3 -B joint/study.py
           python3 -B joint/direct.py
           python3 -B bundle/make.py
-  lean-parent:
+
+  lean-verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Install pinned Lean toolchain
+      - name: Install pinned Lean 4.19.0 toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y elan
@@ -66,5 +70,50 @@ jobs:
         working-directory: research/hbs-05-10
         run: |
           set -o pipefail
-          elan run leanprover/lean4:v4.19.0 lean Bounds.lean | tee /tmp/hbs-lean.log
-          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/hbs-lean.log
+          elan run leanprover/lean4:v4.19.0 lean Bounds.lean | tee /tmp/hbs-parent-lean.log
+          ! grep -E 'sorryAx|declaration uses .sorry.|ofReduceBool|trustCompiler' /tmp/hbs-parent-lean.log
+      - name: Check HBS-11 complete Lean capacity theorem, axioms, and differential check
+        working-directory: research/hbs-11-16/lean
+        run: |
+          python3 -B check_lean.py
+
+  hbs-11-16-qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      HBS_REF: /tmp/shrincs
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned SHRINCS reference for HBS-12 live security tests
+        run: |
+          git init "$HBS_REF"
+          git -C "$HBS_REF" fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git 4a01ad55578d83931ffa4b29f6a8931691725a12
+          git -C "$HBS_REF" checkout --detach FETCH_HEAD
+      - name: Replay HBS-12 security bounds and 14-test suite
+        working-directory: research/hbs-11-16/security
+        run: |
+          python3 -B security_bounds.py
+          python3 -B test_security.py -v
+      - name: Replay HBS-14 independent sparse Poseidon2 oracle and receipt tests
+        working-directory: research/hbs-11-16/whir_auth
+        run: |
+          python3 -B relation_v2_sparse.py receipts/hbs14-v2-scaling-receipt.json
+          python3 -B test_whir_auth.py -v
+      - name: Replay HBS-13, HBS-15, and HBS-16 deterministic receipt and economics checks
+        working-directory: research/hbs-11-16
+        run: |
+          python3 -B service/test_service.py -v
+          python3 -B settlement/test_settlement.py -v
+          python3 -B economics/economics_study.py /tmp/hbs15-replay.json
+          diff -u economics/hbs15-economics-receipt.json /tmp/hbs15-replay.json
+          python3 -B economics/test_economics.py -v
+      - name: Verify deterministic HBS-11-16 reproducibility bundle and SHA256SUMS
+        working-directory: research/hbs-11-16
+        run: |
+          python3 -B bundle/make.py
+          python3 -m zipfile -e bundle/hbs-11-16.zip /tmp/hbs-11-16-bundle
+          cd /tmp/hbs-11-16-bundle
+          sha256sum -c SHA256SUMS
