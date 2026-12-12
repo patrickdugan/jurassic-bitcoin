@@ -1,0 +1,11 @@
+{
+  "changed_randomizer_derivation": true,
+  "path_bytes": 64,
+  "secret_input_bytes_per_leaf": 320,
+  "signatures": [
+    "d1c4c19f84e2f1c4f522ec897e004844a90294dd084cc60dd9276545e93d3b39",
+    "7f02dc3e5b22aee1301831d8e538a4a0458b57d6ab58d936c6f7e3bc894887dd",
+    "4d20ccf8d04b482729c84f887290d1d8de7c133b3059b2082731da4faf74b0c4",
+    "eb2182e0f7dacdaaac508222fa9a9d5895e441fa12b60ba375f4b5eb6b0d4de9"
+  ]
+}

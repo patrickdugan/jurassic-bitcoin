@@ -1,0 +1,50 @@
+name: HBS 05-10 isolated replay
+on:
+  push:
+    branches: [research/hbs-05-10-authenticated-state]
+    paths: ['research/hbs-05-10/*.py', 'research/hbs-05-10/results/*.json', '.github/workflows/hbs-05-10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['frontier leases recovery restricted batch', 'live variants', 'gym']
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      HBS_REF: /tmp/shrincs
+      HBS_EV: /tmp/espresso
+      OUT: /tmp/fresh
+      WORKERS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pin dependencies
+        run: |
+          git init "$HBS_REF"
+          git -C "$HBS_REF" fetch --depth=1 https://github.com/SHRINCS/shrincs-bip.git 4a01ad55578d83931ffa4b29f6a8931691725a12
+          git -C "$HBS_REF" checkout --detach FETCH_HEAD
+          git init "$HBS_EV"
+          git -C "$HBS_EV" fetch --depth=1 https://github.com/patrickdugan/EspressoVM.git 07cb0048101ba7749f17a1217bd5df0972eab818
+          git -C "$HBS_EV" checkout --detach FETCH_HEAD
+      - name: HBS-04 historical differential
+        if: matrix.group == 'frontier leases recovery restricted batch'
+        run: |
+          python3 research/utxo-hbs-04/run_suite.py --upstream "$HBS_REF" --espresso "$HBS_EV" --out-dir /tmp/hbs04
+          python3 research/utxo-hbs-04/check_replay.py /tmp/hbs04
+          python3 research/utxo-hbs-04/bundle.py --check
+      - name: Focused negative controls and deterministic replay
+        working-directory: research/hbs-05-10
+        run: |
+          python3 -m unittest -v
+          python3 joint/study.py
+          python3 replay.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hbs-replay-${{ strategy.job-index }}
+          path: /tmp/fresh/*.json

@@ -1,0 +1,20 @@
+[
+  {
+    "external_bytes": 0,
+    "host_gate_ms": 0.0016999997569655534,
+    "mempool_rpc_ms": 3.612599999996746,
+    "scope": "stock P2WPKH",
+    "vbytes": 110,
+    "wallet_rpc_ms": 5.140600000231643,
+    "weight": 437
+  },
+  {
+    "external_bytes": 388,
+    "host_gate_ms": 57.727299999896786,
+    "mempool_rpc_ms": 29.667300000255636,
+    "scope": "stock P2WPKH",
+    "vbytes": 110,
+    "wallet_rpc_ms": 23.15809999981866,
+    "weight": 437
+  }
+]

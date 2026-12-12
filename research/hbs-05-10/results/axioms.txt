@@ -1,0 +1,10 @@
+'HBS.balance' depends on axioms: [propext, Quot.sound]
+'HBS.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HBS.extend_budget' depends on axioms: [propext, Quot.sound]
+'HBS.antichain' depends on axioms: [propext, Quot.sound]
+'HBS.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HBS.quorum' depends on axioms: [propext, Quot.sound]
+'HBS.budget' depends on axioms: [propext, Quot.sound]
+'HBS.signature' depends on axioms: [propext, Quot.sound]
+'HBS.allowance' does not depend on any axioms
+'HBS.rounding' depends on axioms: [propext, Quot.sound]

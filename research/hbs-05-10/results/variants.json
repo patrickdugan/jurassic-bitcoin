@@ -1,0 +1,242 @@
+[
+  {
+    "binding": "449cf599b8947c79580a3698a196c4d4384c25f77f0df7cb8b6928371b2e7552",
+    "counter": 21,
+    "keygen": {
+      "sha256_calls": 317214,
+      "uncached_compression_blocks": 639116
+    },
+    "profile": 20,
+    "sig_hash": "cd3e9e72e471a9975c6e3ff3ca1cee253a7c85e7f8c6ed7ac121de3f8881478c",
+    "slots": 16,
+    "uncached_sign": {
+      "sha256_calls": 28657,
+      "uncached_compression_blocks": 57393
+    },
+    "verify": {
+      "sha256_calls": 843,
+      "uncached_compression_blocks": 1693
+    },
+    "wire": 404
+  },
+  {
+    "binding": "f685be85230b7c89c6b333408cdbd9ce59b520c243966aea978a46e40772de71",
+    "counter": 3,
+    "keygen": {
+      "sha256_calls": 405630,
+      "uncached_compression_blocks": 816188
+    },
+    "profile": 20,
+    "sig_hash": "ad4537b7b847ba4d8470ab634b1e5db7cafb149b34b309d17594e3f9da6f5457",
+    "slots": 64,
+    "uncached_sign": {
+      "sha256_calls": 117053,
+      "uncached_compression_blocks": 234425
+    },
+    "verify": {
+      "sha256_calls": 845,
+      "uncached_compression_blocks": 1697
+    },
+    "wire": 436
+  },
+  {
+    "binding": "ef690ff227ee070f9662ecb411862230f95968945ae81f501599de314d0c54f4",
+    "counter": 881,
+    "keygen": {
+      "sha256_calls": 353310,
+      "uncached_compression_blocks": 711292
+    },
+    "profile": 8,
+    "sig_hash": "db2c16c5cdeabf49c845db1ba68660e4548c145fe200881e3abc868bc4fdeae7",
+    "slots": 16,
+    "uncached_sign": {
+      "sha256_calls": 64408,
+      "uncached_compression_blocks": 128880
+    },
+    "verify": {
+      "sha256_calls": 2048,
+      "uncached_compression_blocks": 4102
+    },
+    "wire": 341
+  },
+  {
+    "binding": "0a1cdd904a4a80c161e16dd188b87ec0177701f1b16f7e0b757c33b37d731ace",
+    "counter": 270,
+    "keygen": {
+      "sha256_calls": 550014,
+      "uncached_compression_blocks": 1104892
+    },
+    "profile": 8,
+    "sig_hash": "89bab52ebedd7f69212b5ae898b000490f4f1539f7dc099ae929ec5f1b1bf91e",
+    "slots": 64,
+    "uncached_sign": {
+      "sha256_calls": 260499,
+      "uncached_compression_blocks": 521254
+    },
+    "verify": {
+      "sha256_calls": 2050,
+      "uncached_compression_blocks": 4106
+    },
+    "wire": 373
+  },
+  {
+    "binding": "6317dddabed86fd2a51e5849809da70710db1e7dd761cd95c032cf1d0b6370f6",
+    "counter": 239,
+    "keygen": {
+      "sha256_calls": 365086,
+      "uncached_compression_blocks": 734844
+    },
+    "profile": 16,
+    "sig_hash": "ff6f7567e92e7741fbf46d38dc6a1b7ebc0589b5fdbad5f27b25e841357431bc",
+    "slots": 16,
+    "uncached_sign": {
+      "sha256_calls": 75281,
+      "uncached_compression_blocks": 150626
+    },
+    "verify": {
+      "sha256_calls": 2309,
+      "uncached_compression_blocks": 4624
+    },
+    "wire": 340
+  },
+  {
+    "binding": "2cedbf76f46b5d7ccb9607632aeff0557a03b8225617a790c78f48d335cd70c5",
+    "counter": 39,
+    "keygen": {
+      "sha256_calls": 597118,
+      "uncached_compression_blocks": 1199100
+    },
+    "profile": 16,
+    "sig_hash": "8c9d93bf9728ca6bb051d7234d3434c46253589147f3d8ddd28f15f3035b3806",
+    "slots": 64,
+    "uncached_sign": {
+      "sha256_calls": 307111,
+      "uncached_compression_blocks": 614478
+    },
+    "verify": {
+      "sha256_calls": 2311,
+      "uncached_compression_blocks": 4628
+    },
+    "wire": 372
+  },
+  {
+    "binding": "82f8c613dbc636ae9037d8ec0d5fef73da99e339a93d61004b1aefd3d385a78a",
+    "counter": 1020,
+    "keygen": {
+      "sha256_calls": 410654,
+      "uncached_compression_blocks": 825980
+    },
+    "profile": 9,
+    "sig_hash": "5fd4528a5db223306696437acbf2f7cbd7bbe6f995376c207d4940b7bbb1aa3d",
+    "slots": 16,
+    "uncached_sign": {
+      "sha256_calls": 120035,
+      "uncached_compression_blocks": 240134
+    },
+    "verify": {
+      "sha256_calls": 3904,
+      "uncached_compression_blocks": 7814
+    },
+    "wire": 325
+  },
+  {
+    "binding": "80728e6eb451abecf1d6b958588b1841753d5e40957df21dbe296bff63f72615",
+    "counter": 123,
+    "keygen": {
+      "sha256_calls": 779390,
+      "uncached_compression_blocks": 1563644
+    },
+    "profile": 9,
+    "sig_hash": "9606776334e5f6881cb386e784a9581fc74ee53129c25b8cadd52db65b892746",
+    "slots": 64,
+    "uncached_sign": {
+      "sha256_calls": 487872,
+      "uncached_compression_blocks": 976000
+    },
+    "verify": {
+      "sha256_calls": 3906,
+      "uncached_compression_blocks": 7818
+    },
+    "wire": 357
+  },
+  {
+    "binding": "d35d6ed0e1e285dd94d429a80895ce2de42e0ee958d261ea20bf27efcf3b13f1",
+    "counter": 1821,
+    "keygen": {
+      "sha256_calls": 500766,
+      "uncached_compression_blocks": 1006188
+    },
+    "profile": 10,
+    "sig_hash": "88e7b0ab26f7f3c6418ffa657336e82a894353cea5731f0372b5512d399f3ade",
+    "slots": 16,
+    "uncached_sign": {
+      "sha256_calls": 208193,
+      "uncached_compression_blocks": 416435
+    },
+    "verify": {
+      "sha256_calls": 6659,
+      "uncached_compression_blocks": 13323
+    },
+    "wire": 293
+  },
+  {
+    "binding": "3700027785ac2d9f9a111c947515d41553f0b425db4d82fb52b8a34a4f267e2f",
+    "counter": 4403,
+    "keygen": {
+      "sha256_calls": 1139838,
+      "uncached_compression_blocks": 2284476
+    },
+    "profile": 10,
+    "sig_hash": "69cc12144c7fae1c56026287c2fb59160e8b31bd76ee4aa9423940e265605009",
+    "slots": 64,
+    "uncached_sign": {
+      "sha256_calls": 849845,
+      "uncached_compression_blocks": 1699883
+    },
+    "verify": {
+      "sha256_calls": 6661,
+      "uncached_compression_blocks": 13327
+    },
+    "wire": 325
+  },
+  {
+    "binding": "1afddbc43513a2826e04348df8e47ddbef802fd649b233f8f9d3129fa1ebcdde",
+    "counter": 99,
+    "keygen": {
+      "sha256_calls": 296702,
+      "uncached_compression_blocks": 598140
+    },
+    "profile": 31,
+    "sig_hash": "c77dc164f3ef4d4e2191a8982f774a08807879e099b2e4d793bcfd6c4e3d855d",
+    "slots": 16,
+    "uncached_sign": {
+      "sha256_calls": 8830,
+      "uncached_compression_blocks": 17784
+    },
+    "verify": {
+      "sha256_calls": 236,
+      "uncached_compression_blocks": 482
+    },
+    "wire": 580
+  },
+  {
+    "binding": "32854d490ebba690dfd352bfcd9ccf14733a3cdc9cdbc80dadf024d4b6293ee6",
+    "counter": 16,
+    "keygen": {
+      "sha256_calls": 323582,
+      "uncached_compression_blocks": 652284
+    },
+    "profile": 31,
+    "sig_hash": "bbb8b543ebf579fddc8841827041397c864027ec986c1b0aa1f73afcc88af297",
+    "slots": 64,
+    "uncached_sign": {
+      "sha256_calls": 35625,
+      "uncached_compression_blocks": 71758
+    },
+    "verify": {
+      "sha256_calls": 238,
+      "uncached_compression_blocks": 486
+    },
+    "wire": 612
+  }
+]
