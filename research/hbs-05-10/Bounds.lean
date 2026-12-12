@@ -52,6 +52,25 @@ theorem rounding (a s : Nat) (hs : 0 < s) :
   rw [Nat.mul_comm ((a*a+s-1)/s)]
   omega
 
+-- Number of integers x in [max(0,t-b), min(a,t)].
+def pairs (a b t : Nat) : Nat := min a t + 1 - (t - b)
+
+theorem balance (a b t : Nat) (gap : a+2 ≤ b) :
+    pairs a b t ≤ pairs (a+1) (b-1) t := by
+  unfold pairs
+  omega
+
+-- Symmetric chain [lo, T-lo] intersecting ranks ≤ m contains m when 2m ≤ T.
+theorem crosses (lo t m x : Nat) (hit : lo ≤ x) (small : x ≤ m)
+    (half : 2*m ≤ t) : lo ≤ m ∧ m ≤ t-lo := by omega
+
+-- Equal caps on both sides are unnecessary for the rank argument.
+theorem extend_budget (s v t x : Nat) (h : x ≤ v) (h' : t-x ≤ s) :
+    t ≤ s+v := by omega
+
+#print axioms balance
+#print axioms crosses
+#print axioms extend_budget
 #print axioms antichain
 #print axioms projection
 #print axioms quorum
