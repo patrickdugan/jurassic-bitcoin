@@ -1,0 +1,85 @@
+{
+  "limits": "Proposed fixed preleased scope; pure host oracle. Authentication, ordering, actual signature egress, hardware and proof circuit are external.",
+  "positive": [
+    {
+      "actor": 0,
+      "after": "5c38c1835806e2ab94b7f3a630cde7cabd8626cab313274d94d95c009090fc27",
+      "batch": "2e1dc28cf50100ac51c7d0a04db6704914be5b2f823bdf840b2329759bddfb5a",
+      "before": "dcd9b3fdeda14f505132519c0cd9ee9c32dce224367e402028f733784411e5cc",
+      "events": [
+        [
+          0,
+          1,
+          "15b5913e74ddb2aa7198f2f209530cb7fd42a64f0c08e477e5f0fd35f1bb8903"
+        ],
+        [
+          0,
+          2,
+          "b41938c2663ac664935f93f4e6a79b065e4e87300f5ba3377eee1ed9057ca4e6"
+        ]
+      ],
+      "statement": "07f380157e89a0793d624047bd001faa3e68b16490faf9b94e9e866fa73b4c2e"
+    },
+    {
+      "actor": 0,
+      "after": "0ed83147b60255f603041d45d4246281ebdf767b0f59c8f92b89dfa2b1cc5aea",
+      "batch": "8d0dfafb6b3dbdd5c479cc12ca9976ae495ac85b299fd7e84dd6bcf5cdc95be2",
+      "before": "5c38c1835806e2ab94b7f3a630cde7cabd8626cab313274d94d95c009090fc27",
+      "events": [
+        [
+          1,
+          1,
+          "15b5913e74ddb2aa7198f2f209530cb7fd42a64f0c08e477e5f0fd35f1bb8903"
+        ]
+      ],
+      "statement": "f0885a279018abbfbe4389f7c1299b52c17a34d4e8008822fdbefa90a3b317c2"
+    },
+    {
+      "actor": 1,
+      "after": "5299cf9ad3166106bd6692b52f72d7fbdb5ccd0e71e401cfbfdaa4beb5866943",
+      "batch": "95a3d0fe0402281ba38a4e16360b46188cb794b89f6dc4d4d9cb6852e48914a7",
+      "before": "0ed83147b60255f603041d45d4246281ebdf767b0f59c8f92b89dfa2b1cc5aea",
+      "events": [
+        [
+          2,
+          2,
+          "b41938c2663ac664935f93f4e6a79b065e4e87300f5ba3377eee1ed9057ca4e6"
+        ],
+        [
+          2,
+          3,
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      ],
+      "statement": "038bd5f389d40b27399bfcaff50e58851cf4b3e6e12d04e64389a5a1b2831175"
+    }
+  ],
+  "rejected": [
+    "bool_index",
+    "changed_intent",
+    "changed_order",
+    "committee",
+    "device",
+    "device_burn",
+    "duplicate_reserve",
+    "empty_batch",
+    "epoch",
+    "grant",
+    "grant_interval",
+    "key",
+    "network",
+    "old_statement_replay",
+    "outside_grant",
+    "owner",
+    "owner_reserve",
+    "policy",
+    "profile_id",
+    "retired_leaf_reopen",
+    "revoked",
+    "used_leaf_reopen",
+    "wrong_after_root",
+    "wrong_old_root"
+  ],
+  "scope_wire": "48425331342f73636f70652f7631006e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459adbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db67586e98fad27da0b9968bc039a1ef34c939b9b8e523a8bef89d478608c5ecf6ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879000000000000000100000008000000010000000700",
+  "status": "PASS"
+}

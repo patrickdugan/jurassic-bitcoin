@@ -1,0 +1,218 @@
+{
+  "external_tool_pin": "zk-rusto-no-bitcoino@c206024010dd04d505f89e2802d5b4b87a0e8574 (whir-bitvm, GPL-3.0-only, invoked strictly out-of-tree)",
+  "fixtures": [
+    {
+      "circuit_input_bits_dynamic": 535391,
+      "circuit_input_bits_pinned": 533376,
+      "execute_honest_accept": true,
+      "execute_tampered_proof_reject": true,
+      "execute_wall_ms": 455131.13,
+      "execute_wrong_pi_reject": true,
+      "framed_proof_words": 16667,
+      "free_gates": 8148616198,
+      "garble_eval_honest_accept": true,
+      "garble_eval_tampered_reject": true,
+      "garble_eval_throughput_m_nonfree_per_s": 4.22,
+      "garble_eval_wall_ms": 744952.88,
+      "garbled_ciphertext_bytes": 50306847248,
+      "garbled_ciphertexts": 3144177953,
+      "lvsw_bytes": 54732,
+      "lvsw_words": 13683,
+      "matrix_nnz_total": 60860,
+      "name": "fold_100b",
+      "nonfree_gates": 3144177953,
+      "num_cons": 16384,
+      "num_io": 57,
+      "num_vars": 16384,
+      "peak_rss_mib": 3977.1,
+      "query_completeness_failure_bound": 7.046041528013802e-11,
+      "stage_breakdown": [
+        {
+          "free_gates": 1206810,
+          "nonfree_gates": 541229,
+          "stage": "canonical_parse_and_range_check"
+        },
+        {
+          "free_gates": 6029,
+          "nonfree_gates": 1710,
+          "stage": "statement_binding_and_digest"
+        },
+        {
+          "free_gates": 3040691,
+          "nonfree_gates": 1159787,
+          "stage": "transcript_context_and_initial_ood"
+        },
+        {
+          "free_gates": 53918587,
+          "nonfree_gates": 20596020,
+          "stage": "spartan_outer_sumcheck"
+        },
+        {
+          "free_gates": 42524258,
+          "nonfree_gates": 16241876,
+          "stage": "spartan_inner_sumcheck"
+        },
+        {
+          "free_gates": 5239660735,
+          "nonfree_gates": 2026983204,
+          "stage": "direct_sparse_matrix_closing"
+        },
+        {
+          "free_gates": 20047633,
+          "nonfree_gates": 7648653,
+          "stage": "whir_initial_sumcheck"
+        },
+        {
+          "free_gates": 1242107077,
+          "nonfree_gates": 477430430,
+          "stage": "whir_round_0"
+        },
+        {
+          "free_gates": 809119712,
+          "nonfree_gates": 309089411,
+          "stage": "whir_round_1"
+        },
+        {
+          "free_gates": 30597929,
+          "nonfree_gates": 11662721,
+          "stage": "whir_final_query_sampling"
+        },
+        {
+          "free_gates": 208501195,
+          "nonfree_gates": 79094715,
+          "stage": "whir_final_leaf_hash_and_fold"
+        },
+        {
+          "free_gates": 292522154,
+          "nonfree_gates": 112234194,
+          "stage": "whir_final_merkle_multiproof"
+        },
+        {
+          "free_gates": 205363388,
+          "nonfree_gates": 81493902,
+          "stage": "whir_final_poly_and_weights"
+        },
+        {
+          "free_gates": 0,
+          "nonfree_gates": 101,
+          "stage": "final_and_aggregation"
+        }
+      ]
+    },
+    {
+      "circuit_input_bits_dynamic": 589599,
+      "circuit_input_bits_pinned": 587584,
+      "execute_honest_accept": true,
+      "execute_tampered_proof_reject": true,
+      "execute_wall_ms": 537484.24,
+      "execute_wrong_pi_reject": true,
+      "framed_proof_words": 18361,
+      "free_gates": 8444675705,
+      "garble_eval_honest_accept": true,
+      "garble_eval_tampered_reject": true,
+      "garble_eval_throughput_m_nonfree_per_s": 4.35,
+      "garble_eval_wall_ms": 748520.48,
+      "garbled_ciphertext_bytes": 52128468352,
+      "garbled_ciphertexts": 3258029272,
+      "lvsw_bytes": 60548,
+      "lvsw_words": 15137,
+      "matrix_nnz_total": 60860,
+      "name": "fold_116b",
+      "nonfree_gates": 3258029272,
+      "num_cons": 16384,
+      "num_io": 57,
+      "num_vars": 16384,
+      "peak_rss_mib": 3885.1,
+      "query_completeness_failure_bound": 8.789158290056776e-11,
+      "stage_breakdown": [
+        {
+          "free_gates": 1329300,
+          "nonfree_gates": 596181,
+          "stage": "canonical_parse_and_range_check"
+        },
+        {
+          "free_gates": 6029,
+          "nonfree_gates": 1710,
+          "stage": "statement_binding_and_digest"
+        },
+        {
+          "free_gates": 3040340,
+          "nonfree_gates": 1159644,
+          "stage": "transcript_context_and_initial_ood"
+        },
+        {
+          "free_gates": 53918587,
+          "nonfree_gates": 20596020,
+          "stage": "spartan_outer_sumcheck"
+        },
+        {
+          "free_gates": 42524258,
+          "nonfree_gates": 16241876,
+          "stage": "spartan_inner_sumcheck"
+        },
+        {
+          "free_gates": 5239660735,
+          "nonfree_gates": 2026983204,
+          "stage": "direct_sparse_matrix_closing"
+        },
+        {
+          "free_gates": 20047633,
+          "nonfree_gates": 7648653,
+          "stage": "whir_initial_sumcheck"
+        },
+        {
+          "free_gates": 1369592799,
+          "nonfree_gates": 526460851,
+          "stage": "whir_round_0"
+        },
+        {
+          "free_gates": 904477731,
+          "nonfree_gates": 345560352,
+          "stage": "whir_round_1"
+        },
+        {
+          "free_gates": 33051837,
+          "nonfree_gates": 12598388,
+          "stage": "whir_final_query_sampling"
+        },
+        {
+          "free_gates": 232329903,
+          "nonfree_gates": 88134111,
+          "stage": "whir_final_leaf_hash_and_fold"
+        },
+        {
+          "free_gates": 317228340,
+          "nonfree_gates": 121752357,
+          "stage": "whir_final_merkle_multiproof"
+        },
+        {
+          "free_gates": 227468213,
+          "nonfree_gates": 90295811,
+          "stage": "whir_final_poly_and_weights"
+        },
+        {
+          "free_gates": 0,
+          "nonfree_gates": 114,
+          "stage": "final_and_aggregation"
+        }
+      ]
+    }
+  ],
+  "garbling_hasher": "AesCcrGateHasher (half-gates Free-XOR streaming)",
+  "schema": "hbs14-garbled-verifier-measurement-v1",
+  "template_counted_direct_sparse_comparator": {
+    "cut_and_choose_n4_ciphertext_gib": 376.479,
+    "direct_sparse_matrix_closing_nonfree_gates": 5074373277,
+    "direct_sparse_share_pct": 80.34,
+    "free_gates": 16398218463,
+    "matrix_nnz_total": 225637,
+    "method": "ExactTemplateCountContext (verified exact 1:1 parity against ExecuteMode & GarbleMode on fold_100b and fold_116b)",
+    "name": "sparse_b1_100b",
+    "nonfree_gates": 6316265089,
+    "num_cons": 32768,
+    "num_vars": 32768,
+    "one_time_ciphertext_bytes": 101060241424,
+    "one_time_ciphertext_gib": 94.12,
+    "unique_reusable_templates": 18
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "core31_boundary_controls_summary": {
+    "cases": 12,
+    "core_block_accepted": 6,
+    "core_mempool_accepted": 5,
+    "model_accepted": 10,
+    "model_core_consensus_disagreements": 4,
+    "policy_consensus_disagreements": 1,
+    "unexpected_outcomes": 0
+  },
+  "ecc_bypass_empirically_confirmed": true,
+  "ecc_retirement_rules_matrix": {
+    "rules_defined": {
+      "R1_bip361_output_restriction_legacy_rescue": "Draft BIP 361 Phase A: prohibits creating new ECC outputs (P2PKH/P2WPKH/P2TR key-path); legacy spends follow specified rescue/sunset schedule. No automatic exemption assumed for P2WSH OP_CHECKSIG.",
+      "R2_blanket_checksig_opcode_ban": "Strict secp256k1 opcode prohibition disabling OP_CHECKSIG, OP_CHECKSIGVERIFY, OP_CHECKSIGADD, and OP_CHECKMULTISIG across all script versions.",
+      "R3_unconstrained_ecc_ban_with_explicit_predicate_carveout": "Hypothetical rule prohibiting exposed secp256k1 keys while carving out consensus-specified hash-constrained computational predicates (NOT present in stock Bitcoin or draft BIP 361).",
+      "R4_native_pq_soft_fork_p2mr_covenant_pqsig": "Soft fork activating SegWit v2 P2MR (BIP-360) + covenant introspection (CTV/TXHASH) + native hash-based signature opcode (OP_CHECKSIG_SHRINCS / direct-rank / SLH-DSA), zero ECC."
+    },
+    "spending_path_classification": [
+      {
+        "R1_bip361": "NEW_OUTPUTS_BLOCKED; legacy sunset",
+        "R2_blanket_ban": "DISABLED",
+        "R3_carveout": "DISABLED",
+        "R4_native_pq": "RETIRED",
+        "enforces_hbs_service": false,
+        "path": "Ordinary P2WPKH (Arm A)",
+        "stock_core_31_1_consensus": "ENFORCED (ECDSA)",
+        "stock_core_31_1_relay": "STANDARD"
+      },
+      {
+        "R1_bip361": "NEW_OUTPUTS_BLOCKED; independent ECC key can still bypass before sunset",
+        "R2_blanket_ban": "DISABLED",
+        "R3_carveout": "DISABLED",
+        "R4_native_pq": "RETIRED",
+        "enforces_hbs_service": false,
+        "path": "Host-Gated P2WPKH + 402B/338B External Auth (Arm B)",
+        "stock_core_31_1_consensus": "ENFORCED_ECC_ONLY (HBS invisible; bypass confirmed live)",
+        "stock_core_31_1_relay": "STANDARD"
+      },
+      {
+        "R1_bip361": "SURVIVES_BUT_NO_TX_BINDING",
+        "R2_blanket_ban": "SURVIVES_BUT_NO_TX_BINDING",
+        "R3_carveout": "SURVIVES_BUT_NO_TX_BINDING",
+        "R4_native_pq": "SUPERSEDED_BY_COVENANT_PQ",
+        "enforces_hbs_service": false,
+        "path": "Pure Hash-Lock + CSV P2WSH (0 ECC, 0 OP_CHECKSIG)",
+        "stock_core_31_1_consensus": "ENFORCED_PREIMAGE_ONLY (destination redirection confirmed live)",
+        "stock_core_31_1_relay": "STANDARD"
+      },
+      {
+        "R1_bip361": "AMBIGUOUS_NO_EXEMPTION_ASSUMED (depends on whether P2WSH OP_CHECKSIG is sunset)",
+        "R2_blanket_ban": "BROKEN (relies on OP_CHECKSIG for tx-binding predicate)",
+        "R3_carveout": "REQUIRES_EXPLICIT_CONSENSUS_CARVEOUT_AND_DISCHARGING_UNVERIFIED_REDUCTION",
+        "R4_native_pq": "SUPERSEDED_BY_NATIVE_PQ",
+        "enforces_hbs_service": "CONDITIONAL_ON_UNVERIFIED_REDUCTION_AND_DISCLOSURE_AUTHORITY",
+        "path": "EspressoVM/PQSB Reduced P2WSH Wrappers (Arm C, UNVERIFIED)",
+        "stock_core_31_1_consensus": "ACCEPTED_WITH_CONSTRAINED_CHECKSIG (UNVERIFIED)",
+        "stock_core_31_1_relay": "STANDARD (3,573-3,578 B <= 3,600 B, 199 ops <= 201)"
+      },
+      {
+        "R1_bip361": "REQUIRES_R4_ACTIVATION",
+        "R2_blanket_ban": "SURVIVES_ZERO_ECC_REQUIRES_R4_ACTIVATION",
+        "R3_carveout": "SURVIVES_ZERO_ECC_REQUIRES_R4_ACTIVATION",
+        "R4_native_pq": "ENFORCED_ZERO_ECC (968 WU @ 402B; 904 WU @ 338B; 826 WU @ 324B; 8,358 WU SLH-DSA fallback)",
+        "enforces_hbs_service": "CONSENSUS_ENFORCED_UNDER_R4_ONLY (with stateful leaf-use service off-chain)",
+        "path": "Experimental Native P2MR + CTV/TXHASH + 402B/338B Direct Sig (Arm D)",
+        "stock_core_31_1_consensus": "NOT_ACTIVE (unknown SegWit v2 treated as anyone-can-spend; confirmed live)",
+        "stock_core_31_1_relay": "REJECTED_NONSTANDARD_SPEND (confirmed live)"
+      }
+    ]
+  },
+  "espressovm_pqsb_reduced_wrappers": {
+    "block_accepted_count": 11,
+    "controls_count": 19,
+    "cryptographic_qualification": "UNVERIFIED",
+    "mempool_accepted_count": 10,
+    "outstanding_obligations": [
+      "Modified-layout arrangement theorem for reduced dual-pool P2WSH scripts",
+      "Complete Script interpreter refinement beyond finite control matrix",
+      "Concrete QROM reduction for constrained CHECKSIG grinding/binding predicate"
+    ],
+    "script_bytes_range": [
+      3573,
+      3578
+    ],
+    "script_ops_max": 199,
+    "uses_op_checksig_for_tx_binding": true
+  },
+  "experimental_native_pq_comparisons": [
+    {
+      "active_in_stock_bitcoin_core_31_1": false,
+      "base_bytes": 94,
+      "consensus_engine": "EXPERIMENTAL_ISOLATED_PQ_CONSENSUS_PROTOTYPE_NOT_BITCOIN_CORE",
+      "control_block_bytes": 97,
+      "ecc_keys_present": 0,
+      "profile": "direct_20_chain_402B_at_16leaves",
+      "script_bytes": 85,
+      "sig_bytes": 402,
+      "total_bytes": 686,
+      "vbytes": 242,
+      "weight_units": 968,
+      "witness_bytes": 592
+    },
+    {
+      "active_in_stock_bitcoin_core_31_1": false,
+      "base_bytes": 94,
+      "consensus_engine": "EXPERIMENTAL_ISOLATED_PQ_CONSENSUS_PROTOTYPE_NOT_BITCOIN_CORE",
+      "control_block_bytes": 97,
+      "ecc_keys_present": 0,
+      "profile": "direct_16_chain_338B_at_16leaves",
+      "script_bytes": 85,
+      "sig_bytes": 338,
+      "total_bytes": 622,
+      "vbytes": 226,
+      "weight_units": 904,
+      "witness_bytes": 528
+    },
+    {
+      "active_in_stock_bitcoin_core_31_1": false,
+      "consensus_engine": "EXPERIMENTAL_ISOLATED_PQ_CONSENSUS_PROTOTYPE_NOT_BITCOIN_CORE",
+      "ecc_keys_present": 0,
+      "profile": "imported_espressovm15_shrincs_324B",
+      "sig_bytes": 324,
+      "vbytes": 207,
+      "weight_units": 826
+    },
+    {
+      "active_in_stock_bitcoin_core_31_1": false,
+      "consensus_engine": "EXPERIMENTAL_ISOLATED_PQ_CONSENSUS_PROTOTYPE_NOT_BITCOIN_CORE",
+      "ecc_keys_present": 0,
+      "profile": "imported_espressovm15_stateless_slh_dsa_128s_7856B",
+      "sig_bytes": 7856,
+      "vbytes": 2090,
+      "weight_units": 8358
+    }
+  ],
+  "isolated_core31_spends": [
+    {
+      "consensus_enforces_hbs": false,
+      "core_block_mined": true,
+      "core_mempool_accept_ms": 1.736,
+      "core_wallet_sign_ms": 16.118,
+      "external_hbs_bytes": 0,
+      "external_hbs_sig_sha256": null,
+      "external_tamper_rejected": null,
+      "host_hbs_sign_verify_ms": 0.001,
+      "label": "ordinary_p2wpkh_baseline",
+      "vbytes": 110,
+      "weight_units": 437
+    },
+    {
+      "consensus_enforces_hbs": false,
+      "core_block_mined": true,
+      "core_mempool_accept_ms": 15.944,
+      "core_wallet_sign_ms": 23.377,
+      "external_hbs_bytes": 402,
+      "external_hbs_sig_sha256": "561173969f8ca91c53c5a43eb474e8baf472bbf85c071b12a605e2a57cc45a99",
+      "external_tamper_rejected": true,
+      "host_hbs_sign_verify_ms": 25.387,
+      "label": "host_gated_p2wpkh_direct_402B",
+      "vbytes": 110,
+      "weight_units": 437
+    },
+    {
+      "consensus_enforces_hbs": false,
+      "core_block_mined": true,
+      "core_mempool_accept_ms": 1.908,
+      "core_wallet_sign_ms": 2.225,
+      "external_hbs_bytes": 338,
+      "external_hbs_sig_sha256": "16bddbd092b655842e1795ce81297cd986f8acf860a00b0e14d26df0ac11952a",
+      "external_tamper_rejected": true,
+      "host_hbs_sign_verify_ms": 83.491,
+      "label": "host_gated_p2wpkh_direct_338B",
+      "vbytes": 110,
+      "weight_units": 437
+    },
+    {
+      "consensus_enforces_hbs": false,
+      "core_block_mined": true,
+      "core_mempool_accept_ms": 15.267,
+      "core_wallet_sign_ms": 21.027,
+      "external_hbs_bytes": 0,
+      "external_hbs_sig_sha256": null,
+      "external_tamper_rejected": null,
+      "host_hbs_sign_verify_ms": 0.001,
+      "label": "ecc_bypass_without_hbs_auth",
+      "vbytes": 110,
+      "weight_units": 437
+    }
+  ],
+  "pins": {
+    "bitcoin_core_version": 310100,
+    "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "espresso": "07cb0048101ba7749f17a1217bd5df0972eab818",
+    "pqsb": "3580b122962cca4089b92ae11cbd0ab1791682c5",
+    "shrincs": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+  },
+  "pure_hashlock_p2wsh_control": {
+    "destination_redirection_with_same_preimage_accepted": true,
+    "finding": "Pure hash-lock P2WSH survives any OP_CHECKSIG retirement rule, but provides ZERO transaction-destination binding on stock Bitcoin.",
+    "script_bytes": 35,
+    "uses_ecc_or_checksig": false,
+    "wrong_preimage_rejected": true
+  },
+  "qualification_boundaries": {
+    "espressovm_reduced_wrappers_status": "UNVERIFIED",
+    "experimental_native_pq_active_in_core": false,
+    "no_public_chain_operations": true,
+    "stock_core_enforces_pq_or_hbs": false
+  },
+  "schema": "hbs16-settlement-ecc-retirement-receipt",
+  "stock_core31_segwit_v2_p2mr_control": {
+    "empty_witness_spend_consensus_block_accepted": true,
+    "empty_witness_spend_relay_allowed": false,
+    "empty_witness_spend_relay_reject_reason": "bad-txns-nonstandard-inputs",
+    "interpretation": "Stock Core 31.1 relay policy rejects spending unknown SegWit v2 outputs (disallowed-witness-version / nonstandard), while stock consensus accepts an empty witness without checking any PQ signature (BIP-141 forward-compatibility anyone-can-spend). Native P2MR/SHRINCS enforcement strictly requires a consensus soft fork.",
+    "p2mr_funding_mempool_allowed": true,
+    "p2mr_funding_mined": true
+  }
+}

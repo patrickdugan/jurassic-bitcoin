@@ -1,0 +1,176 @@
+{
+  "auth_scheme": "ML-DSA-44 (NIST FIPS 204, pk=1312B, sig=2420B)",
+  "committee_config": {
+    "epoch": 1,
+    "f": 1,
+    "n": 4,
+    "q": 3
+  },
+  "grant_sign_ms": 42.698,
+  "negative_controls": {
+    "duplicate_committee_voter": {
+      "reason": "duplicate_or_unknown_committee_voter",
+      "rejected": true
+    },
+    "forged_actor_sig": {
+      "reason": "invalid_actor_statement_signature",
+      "rejected": true
+    },
+    "insufficient_committee_quorum": {
+      "reason": "insufficient_committee_quorum",
+      "rejected": true
+    },
+    "invalid_owner_grant_sig": {
+      "reason": "invalid_owner_grant_signature",
+      "rejected": true
+    },
+    "stale_before_root_with_valid_auth": {
+      "reason": "stale_or_mismatched_before_root",
+      "rejected": true
+    },
+    "substituted_statement_from_step3": {
+      "reason": "invalid_actor_statement_signature",
+      "rejected": true
+    },
+    "unverified_transition_proof_with_valid_auth": {
+      "reason": "transition_proof_not_verified",
+      "rejected": true
+    },
+    "wrong_actor_role_sig_device_on_owner_retire": {
+      "reason": "invalid_actor_statement_signature",
+      "rejected": true
+    },
+    "wrong_actor_role_sig_owner_on_device_reserve": {
+      "reason": "invalid_actor_statement_signature",
+      "rejected": true
+    },
+    "wrong_committee_epoch": {
+      "reason": "wrong_committee_epoch",
+      "rejected": true
+    }
+  },
+  "negative_controls_count": 10,
+  "schema": "hbs14-split-verifier-receipt",
+  "scope_note": "Split verifier validates ML-DSA-44 grant provenance, actor signature, and committee ordering quorum over the exact SHA-256 statement digest proved by Spartan-WHIR. Ordering authority and DA remain external to the transition proof.",
+  "sequential_verified_steps": [
+    {
+      "actor": 0,
+      "actor_sign_ms": 67.745,
+      "after_root": "5c38c1835806e2ab94b7f3a630cde7cabd8626cab313274d94d95c009090fc27",
+      "before_root": "dcd9b3fdeda14f505132519c0cd9ee9c32dce224367e402028f733784411e5cc",
+      "mldsa_actor_sig_bytes": 2420,
+      "mldsa_grant_sig_bytes": 2420,
+      "mldsa_quorum_votes_bytes": 7260,
+      "quorum_sign_ms": 163.158,
+      "split_auth_verify_ms": 56.863,
+      "statement": "07f380157e89a0793d624047bd001faa3e68b16490faf9b94e9e866fa73b4c2e",
+      "step": 1,
+      "total_split_verify_100b_ms": 208.435,
+      "verified": true,
+      "whir_100b_verify_ms": 151.572,
+      "whir_116b_verify_ms": 143.251
+    },
+    {
+      "actor": 0,
+      "actor_sign_ms": 23.98,
+      "after_root": "0ed83147b60255f603041d45d4246281ebdf767b0f59c8f92b89dfa2b1cc5aea",
+      "before_root": "5c38c1835806e2ab94b7f3a630cde7cabd8626cab313274d94d95c009090fc27",
+      "mldsa_actor_sig_bytes": 2420,
+      "mldsa_grant_sig_bytes": 2420,
+      "mldsa_quorum_votes_bytes": 7260,
+      "quorum_sign_ms": 236.474,
+      "split_auth_verify_ms": 56.9,
+      "statement": "f0885a279018abbfbe4389f7c1299b52c17a34d4e8008822fdbefa90a3b317c2",
+      "step": 2,
+      "total_split_verify_100b_ms": 205.328,
+      "verified": true,
+      "whir_100b_verify_ms": 148.428,
+      "whir_116b_verify_ms": 150.675
+    },
+    {
+      "actor": 1,
+      "actor_sign_ms": 25.598,
+      "after_root": "5299cf9ad3166106bd6692b52f72d7fbdb5ccd0e71e401cfbfdaa4beb5866943",
+      "before_root": "0ed83147b60255f603041d45d4246281ebdf767b0f59c8f92b89dfa2b1cc5aea",
+      "mldsa_actor_sig_bytes": 2420,
+      "mldsa_grant_sig_bytes": 2420,
+      "mldsa_quorum_votes_bytes": 7260,
+      "quorum_sign_ms": 237.614,
+      "split_auth_verify_ms": 95.205,
+      "statement": "038bd5f389d40b27399bfcaff50e58851cf4b3e6e12d04e64389a5a1b2831175",
+      "step": 3,
+      "total_split_verify_100b_ms": 240.494,
+      "verified": true,
+      "whir_100b_verify_ms": 145.289,
+      "whir_116b_verify_ms": 149.226
+    }
+  ],
+  "split_vs_in_circuit_comparison": [
+    {
+      "batch_len": 2,
+      "in_circuit_wots_arm": {
+        "constraints": 1147533,
+        "delta_constraints": 379373,
+        "forged_wots_rejected": true,
+        "whir_proof_bytes": 559367,
+        "whir_prove_100b_ms": 679.045,
+        "whir_verify_100b_ms": 245.858,
+        "wrong_actor_key_rejected": true
+      },
+      "split_verifier": {
+        "auth_bytes_grant_actor_quorum": 12100,
+        "constraints": 768160,
+        "external_mldsa_verify_ms": 56.863,
+        "total_verify_100b_ms": 208.435,
+        "whir_proof_bytes": 441451,
+        "whir_prove_100b_ms": 175.332,
+        "whir_verify_100b_ms": 151.572
+      },
+      "step": 1
+    },
+    {
+      "batch_len": 1,
+      "in_circuit_wots_arm": {
+        "constraints": 1140001,
+        "delta_constraints": 379373,
+        "forged_wots_rejected": true,
+        "whir_proof_bytes": 559367,
+        "whir_prove_100b_ms": 362.767,
+        "whir_verify_100b_ms": 245.322,
+        "wrong_actor_key_rejected": true
+      },
+      "split_verifier": {
+        "auth_bytes_grant_actor_quorum": 12100,
+        "constraints": 760628,
+        "external_mldsa_verify_ms": 56.9,
+        "total_verify_100b_ms": 205.328,
+        "whir_proof_bytes": 441163,
+        "whir_prove_100b_ms": 179.846,
+        "whir_verify_100b_ms": 148.428
+      },
+      "step": 2
+    },
+    {
+      "batch_len": 2,
+      "in_circuit_wots_arm": {
+        "constraints": 1147533,
+        "delta_constraints": 379373,
+        "forged_wots_rejected": true,
+        "whir_proof_bytes": 558951,
+        "whir_prove_100b_ms": 794.878,
+        "whir_verify_100b_ms": 266.865,
+        "wrong_actor_key_rejected": true
+      },
+      "split_verifier": {
+        "auth_bytes_grant_actor_quorum": 12100,
+        "constraints": 768160,
+        "external_mldsa_verify_ms": 95.205,
+        "total_verify_100b_ms": 240.494,
+        "whir_proof_bytes": 441099,
+        "whir_prove_100b_ms": 179.866,
+        "whir_verify_100b_ms": 145.289
+      },
+      "step": 3
+    }
+  ]
+}

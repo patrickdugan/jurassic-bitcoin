@@ -1,0 +1,500 @@
+{
+  "all_controls_passed": true,
+  "commit_metrics": [
+    {
+      "cert_verify_ms": 24.688,
+      "cmd_bytes": 2796,
+      "commit_wall_ms": 141.437,
+      "epoch": 1,
+      "f": 1,
+      "label": "reg_key20",
+      "n": 4,
+      "op": "register_key",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 1
+    },
+    {
+      "cert_verify_ms": 26.05,
+      "cmd_bytes": 2796,
+      "commit_wall_ms": 159.201,
+      "epoch": 1,
+      "f": 1,
+      "label": "reg_key16",
+      "n": 4,
+      "op": "register_key",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 2
+    },
+    {
+      "cert_verify_ms": 23.174,
+      "cmd_bytes": 10410,
+      "commit_wall_ms": 254.312,
+      "epoch": 1,
+      "f": 1,
+      "label": "lease_16",
+      "n": 4,
+      "op": "lease_range",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 3
+    },
+    {
+      "cert_verify_ms": 23.116,
+      "cmd_bytes": 10410,
+      "commit_wall_ms": 164.364,
+      "epoch": 1,
+      "f": 1,
+      "label": "lease_64",
+      "n": 4,
+      "op": "lease_range",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 4
+    },
+    {
+      "cert_verify_ms": 22.616,
+      "cmd_bytes": 5104,
+      "commit_wall_ms": 280.127,
+      "epoch": 1,
+      "f": 1,
+      "label": "reserve_leaf0",
+      "n": 4,
+      "op": "reserve_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 5
+    },
+    {
+      "cert_verify_ms": 22.422,
+      "cmd_bytes": 5261,
+      "commit_wall_ms": 164.893,
+      "epoch": 1,
+      "f": 1,
+      "label": "complete_leaf0",
+      "n": 4,
+      "op": "complete_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 6
+    },
+    {
+      "cert_verify_ms": 28.226,
+      "cmd_bytes": 4989,
+      "commit_wall_ms": 157.009,
+      "epoch": 1,
+      "f": 1,
+      "label": "strict_cancel_leaf0",
+      "n": 4,
+      "op": "strict_cancel_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 7
+    },
+    {
+      "cert_verify_ms": 25.381,
+      "cmd_bytes": 5104,
+      "commit_wall_ms": 236.878,
+      "epoch": 1,
+      "f": 1,
+      "label": "reserve_leaf1_pending",
+      "n": 4,
+      "op": "reserve_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 8
+    },
+    {
+      "cert_verify_ms": 23.246,
+      "cmd_bytes": 4992,
+      "commit_wall_ms": 223.894,
+      "epoch": 1,
+      "f": 1,
+      "label": "relaxed_retire_leaf1",
+      "n": 4,
+      "op": "relaxed_retire_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 9
+    },
+    {
+      "cert_verify_ms": 27.162,
+      "cmd_bytes": 5104,
+      "commit_wall_ms": 177.277,
+      "epoch": 1,
+      "f": 1,
+      "label": "reserve_leaf2",
+      "n": 4,
+      "op": "reserve_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 10
+    },
+    {
+      "cert_verify_ms": 24.113,
+      "cmd_bytes": 5261,
+      "commit_wall_ms": 177.021,
+      "epoch": 1,
+      "f": 1,
+      "label": "complete_leaf2",
+      "n": 4,
+      "op": "complete_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 11
+    },
+    {
+      "cert_verify_ms": 31.49,
+      "cmd_bytes": 5104,
+      "commit_wall_ms": 159.174,
+      "epoch": 1,
+      "f": 1,
+      "label": "reserve_leaf3_after_view_change",
+      "n": 4,
+      "op": "reserve_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 12
+    },
+    {
+      "cert_verify_ms": 24.121,
+      "cmd_bytes": 5104,
+      "commit_wall_ms": 166.41,
+      "epoch": 1,
+      "f": 1,
+      "label": "reserve_64_leaf0",
+      "n": 4,
+      "op": "reserve_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 13
+    },
+    {
+      "cert_verify_ms": 24.921,
+      "cmd_bytes": 5261,
+      "commit_wall_ms": 185.642,
+      "epoch": 1,
+      "f": 1,
+      "label": "complete_64_leaf0",
+      "n": 4,
+      "op": "complete_leaf",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 14
+    },
+    {
+      "cert_verify_ms": 22.352,
+      "cmd_bytes": 4943,
+      "commit_wall_ms": 109.795,
+      "epoch": 1,
+      "f": 1,
+      "label": "revoke_g16_healed_quorum",
+      "n": 4,
+      "op": "revoke_grant",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 15
+    },
+    {
+      "cert_verify_ms": 24.743,
+      "cmd_bytes": 10422,
+      "commit_wall_ms": 194.374,
+      "epoch": 1,
+      "f": 1,
+      "label": "lease_16_replacement",
+      "n": 4,
+      "op": "lease_range",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 16
+    },
+    {
+      "cert_verify_ms": 18.339,
+      "cmd_bytes": 31,
+      "commit_wall_ms": 195.736,
+      "epoch": 1,
+      "f": 1,
+      "label": "freeze_epoch_1_with_r0_quarantined",
+      "n": 4,
+      "op": "freeze_epoch",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 17
+    },
+    {
+      "cert_verify_ms": 18.924,
+      "cmd_bytes": 68289,
+      "commit_wall_ms": 301.232,
+      "epoch": 1,
+      "f": 1,
+      "label": "install_epoch_1_to_2",
+      "n": 4,
+      "op": "install_epoch",
+      "q": 3,
+      "quorum_commit_sig_bytes": 7260,
+      "seq": 18
+    },
+    {
+      "cert_verify_ms": 47.69,
+      "cmd_bytes": 5104,
+      "commit_wall_ms": 318.281,
+      "epoch": 2,
+      "f": 2,
+      "label": "reserve_64_leaf1_e2",
+      "n": 7,
+      "op": "reserve_leaf",
+      "q": 5,
+      "quorum_commit_sig_bytes": 12100,
+      "seq": 19
+    },
+    {
+      "cert_verify_ms": 48.659,
+      "cmd_bytes": 5261,
+      "commit_wall_ms": 278.345,
+      "epoch": 2,
+      "f": 2,
+      "label": "complete_64_leaf1_e2",
+      "n": 7,
+      "op": "complete_leaf",
+      "q": 5,
+      "quorum_commit_sig_bytes": 12100,
+      "seq": 20
+    },
+    {
+      "cert_verify_ms": 42.39,
+      "cmd_bytes": 31,
+      "commit_wall_ms": 321.514,
+      "epoch": 2,
+      "f": 2,
+      "label": "freeze_epoch_2",
+      "n": 7,
+      "op": "freeze_epoch",
+      "q": 5,
+      "quorum_commit_sig_bytes": 12100,
+      "seq": 21
+    },
+    {
+      "cert_verify_ms": 44.856,
+      "cmd_bytes": 103465,
+      "commit_wall_ms": 618.746,
+      "epoch": 2,
+      "f": 2,
+      "label": "install_epoch_2_to_3",
+      "n": 7,
+      "op": "install_epoch",
+      "q": 5,
+      "quorum_commit_sig_bytes": 12100,
+      "seq": 22
+    },
+    {
+      "cert_verify_ms": 85.151,
+      "cmd_bytes": 4943,
+      "commit_wall_ms": 441.433,
+      "epoch": 3,
+      "f": 3,
+      "label": "revoke_64_e3",
+      "n": 10,
+      "op": "revoke_grant",
+      "q": 7,
+      "quorum_commit_sig_bytes": 16940,
+      "seq": 23
+    },
+    {
+      "cert_verify_ms": 79.207,
+      "cmd_bytes": 10424,
+      "commit_wall_ms": 556.71,
+      "epoch": 3,
+      "f": 3,
+      "label": "lease_64_replacement_e3",
+      "n": 10,
+      "op": "lease_range",
+      "q": 7,
+      "quorum_commit_sig_bytes": 16940,
+      "seq": 24
+    },
+    {
+      "cert_verify_ms": 61.704,
+      "cmd_bytes": 5116,
+      "commit_wall_ms": 427.379,
+      "epoch": 3,
+      "f": 3,
+      "label": "reserve_64rep_leaf64_e3",
+      "n": 10,
+      "op": "reserve_leaf",
+      "q": 7,
+      "quorum_commit_sig_bytes": 16940,
+      "seq": 25
+    },
+    {
+      "cert_verify_ms": 62.833,
+      "cmd_bytes": 5273,
+      "commit_wall_ms": 398.477,
+      "epoch": 3,
+      "f": 3,
+      "label": "complete_64rep_leaf64_e3",
+      "n": 10,
+      "op": "complete_leaf",
+      "q": 7,
+      "quorum_commit_sig_bytes": 16940,
+      "seq": 26
+    }
+  ],
+  "controls": {
+    "abandoned_64_lease_overlap_rejected_in_epoch3": true,
+    "abandoned_lease_reserve_rejected": true,
+    "abandoned_leaves_never_reallocated": true,
+    "all_10_epoch3_replicas_identical_root_and_head": true,
+    "competing_proposal_same_seq_cannot_reach_quorum": true,
+    "consumed_state_preserved_across_4_to_7_handover": true,
+    "cross_epoch_delayed_cert_rejected_at_signer": true,
+    "cross_epoch_delayed_vote_rejected_at_committee": true,
+    "equivocation_fraud_proof_verified": true,
+    "frozen_epoch_blocks_new_ops": true,
+    "healed_revocation_committed": true,
+    "interrupted_handover_partial_quorum_rejected": true,
+    "leaf0_exact_retry_single_call": true,
+    "liveness_maintained_with_f1_quarantined": true,
+    "overlapping_lease_rejected": true,
+    "partial_revocation_below_quorum_rejected": true,
+    "pbft_strict_cancel_refused_on_pending": true,
+    "pbft_view_change_preserves_prepared_command": true,
+    "pending_leaf_retry_blocked_after_restart": true,
+    "signer_strict_cancel_refused_on_pending": true,
+    "stale_snapshot_replica_quarantined": true,
+    "strict_cancel_blocks_cached_replay_preserves_issued_sig": true
+  },
+  "direct_profiles_exercised": {
+    "16_chain_direct": {
+      "chains": 16,
+      "depth_tested": 7,
+      "lease_size": 64,
+      "path_bytes_d7": 112,
+      "restricted_secret_bytes_per_leaf": 272,
+      "sign_links": 3152,
+      "verify_links": 3200,
+      "wire_bytes_at_128_leaves": 386,
+      "wire_bytes_at_16_leaves": 338
+    },
+    "20_chain_direct": {
+      "chains": 20,
+      "depth_tested": 7,
+      "lease_size": 16,
+      "path_bytes_d7": 112,
+      "restricted_secret_bytes_per_leaf": 336,
+      "sign_links": 1063,
+      "verify_links": 1200,
+      "wire_bytes_at_128_leaves": 450,
+      "wire_bytes_at_16_leaves": 402
+    }
+  },
+  "explicit_assumptions": [
+    "Non-clonable serialized signer boundary is software-enforced in this fixture (SQLite WAL + simulated NV counter); physical hardware qualification is FALSE.",
+    "Restricted per-leaf material assumes an offline honest provisioner that never exposes master SK.seed or SK.prf to the device.",
+    "PBFT liveness assumes eventual partial synchrony; safety holds asynchronously up to f < N/3 Byzantine replicas per epoch."
+  ],
+  "final_epoch": 3,
+  "final_journal_head": "50272089657c734b76193535e8da6f2428e08acb690202609aad5c20a535402e",
+  "final_state_root": "7165f40e213c1c746a4d22d910a9004d20d23f0dc5f57ed51bd510d652a1f826",
+  "hardware_probe": {
+    "blocker": "No authorized disposable TPM 2.0 NV monotonic-counter handle or FIPS 140-3 Level 3 HSM provisioned in unprivileged execution context. Physical TPM/HSM writes require explicit human authorization and dedicated disposable test handles. Software SQLite WAL + out-of-band SimulatedMonotonicCounterBackend used; non-clonable signer state remains an explicit assumption.",
+    "espressovm_probe": {
+      "active_backend_kind": "SIMULATED_MONOTONIC_STORAGE_NOT_HARDWARE_BACKED",
+      "hardware_tpm_hsm_available": false,
+      "pkcs11_hsm_available": false,
+      "platform": "Windows",
+      "provides_physical_hardware_assurance": false,
+      "reason": "Windows tbs.dll present but unprivileged process cannot provision TPM 2.0 NV monotonic counters without elevated admin / HSM credentials; using explicitly labeled simulated out-of-band monotonic storage.",
+      "tpm2_tools_installed": false,
+      "tpm_devices_found": [],
+      "tpm_devices_rw_accessible": [],
+      "windows_admin_privileges": false,
+      "windows_tbs_dll_present": true
+    },
+    "hardware_prerequisites_for_non_clonable_state": [
+      "Hardware-enforced monotonic NV counter (TPM 2.0 NV_INDEX_COUNTER or HSM monotonic counter) bound to every replica vote and signer state transition before signature release.",
+      "Non-exportable hardware-isolated leaf-key custody (per-leaf chain starts or HSM-sealed SK.seed) preventing VM snapshot cloning or seed extraction.",
+      "Authenticated attestation binding active hardware counter handle, firmware PCRs, committee configuration digest, and epoch.",
+      "Power-loss atomic counter-increment-before-sign protocol so interrupted signing cannot release a signature without advancing the hardware counter."
+    ],
+    "hardware_qualification": false,
+    "probe_mode": "READ_ONLY_ZERO_DEVICE_WRITES",
+    "windows_security_devices_readonly": [
+      {
+        "FriendlyName": "Trusted Platform Module 2.0",
+        "Status": "OK"
+      },
+      {
+        "FriendlyName": "AMD PSP 11.0 Device",
+        "Status": "OK"
+      },
+      {
+        "FriendlyName": "Microsoft Pluton security processor",
+        "Status": "OK"
+      }
+    ]
+  },
+  "measured_service_costs_by_config": {
+    "N10_Q7_f3": {
+      "commits_measured": 4,
+      "max_commit_wall_ms": 556.71,
+      "mean_cert_verify_ms": 72.224,
+      "mean_cmd_bytes": 6439.0,
+      "mean_commit_wall_ms": 456.0,
+      "quorum_commit_sig_bytes": 16940
+    },
+    "N4_Q3_f1": {
+      "commits_measured": 18,
+      "max_commit_wall_ms": 301.232,
+      "mean_cert_verify_ms": 24.171,
+      "mean_cmd_bytes": 8965.6,
+      "mean_commit_wall_ms": 191.599,
+      "quorum_commit_sig_bytes": 7260
+    },
+    "N7_Q5_f2": {
+      "commits_measured": 4,
+      "max_commit_wall_ms": 618.746,
+      "mean_cert_verify_ms": 45.899,
+      "mean_cmd_bytes": 28465.2,
+      "mean_commit_wall_ms": 384.221,
+      "quorum_commit_sig_bytes": 12100
+    }
+  },
+  "pins": {
+    "espresso": "07cb0048101ba7749f17a1217bd5df0972eab818",
+    "shrincs": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+  },
+  "protocol": "3-phase PBFT-style ordered log (PRE-PREPARE -> PREPARE -> COMMIT) + View-Change + Dual-Quorum Certified Reconfiguration",
+  "reconfiguration_chain": [
+    "Epoch 1: N=4, Q=3, f=1",
+    "Epoch 2: N=7, Q=5, f=2",
+    "Epoch 3: N=10, Q=7, f=3"
+  ],
+  "schema": "hbs13-ordered-bft-service-receipt",
+  "separate_fence_receipts": {
+    "relaxed_irreversible_retirement_receipt": {
+      "leaf": 1,
+      "new_state": "retired_irreversible",
+      "permanently_consumed": true,
+      "previous_state": "pending",
+      "promises_inflight_cancellation": false,
+      "receipt_kind": "relaxed_irreversible_retirement",
+      "retracts_previously_issued_signature": false
+    },
+    "strict_cancellation_receipt": {
+      "blocks_cached_replay": true,
+      "leaf": 0,
+      "new_state": "fenced_strict",
+      "previous_state": "done",
+      "receipt_kind": "strict_cancellation",
+      "retracts_previously_issued_signature": false
+    }
+  },
+  "signature_scheme": "ML-DSA-44",
+  "sqlite_storage_footprint": {
+    "N10_Q7_f3_avg_db_bytes": 36864,
+    "N4_Q3_f1_avg_db_bytes": 387072,
+    "N7_Q5_f2_avg_db_bytes": 188416
+  },
+  "total_ordered_commits": 26
+}

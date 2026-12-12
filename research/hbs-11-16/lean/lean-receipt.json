@@ -1,0 +1,391 @@
+{
+  "axiom_inventory": {
+    "allowed_standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden_axioms_found": [],
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "only_standard_axioms": true
+  },
+  "certified_values": {
+    "baseline_32_240_240": "5181241160064611531897369560287267312",
+    "capacity_31_240_240": "792281269671342175969537518050107040",
+    "direct_profiles_16_leaves": [
+      {
+        "chains": 20,
+        "depth": 4,
+        "min_sign": 1063,
+        "target": "340282366920938463463374607431768211456",
+        "verify": 1200,
+        "wire_bytes": 402
+      },
+      {
+        "chains": 16,
+        "depth": 4,
+        "min_sign": 3152,
+        "target": "340282366920938463463374607431768211456",
+        "verify": 3200,
+        "wire_bytes": 338
+      }
+    ],
+    "minimum_sign": [
+      {
+        "attained": "5252941492560233465370525654984269577",
+        "min_sign": 277,
+        "n": 31,
+        "previous": "5022189794818786253005213467532393617",
+        "target": "5181241160064611531897369560287267312",
+        "verify": 240
+      },
+      {
+        "attained": "5182193840560693000439807710448615436",
+        "min_sign": 985,
+        "n": 20,
+        "previous": "5140825547383502102877824989743984670",
+        "target": "5181241160064611531897369560287267312",
+        "verify": 835
+      },
+      {
+        "attained": "5185656903598308835380233715582208280",
+        "min_sign": 3079,
+        "n": 16,
+        "previous": "5178208585243836480903304040921606336",
+        "target": "5181241160064611531897369560287267312",
+        "verify": 2040
+      },
+      {
+        "attained": "348370781182947612498204107031868650773",
+        "min_sign": 259,
+        "n": 32,
+        "previous": "326633023653676761846611690596005987311",
+        "target": "340282366920938463463374607431768211456",
+        "verify": 300
+      },
+      {
+        "attained": "351342982080965444027247943453634027096",
+        "min_sign": 295,
+        "n": 31,
+        "previous": "334723554645473371442205886680518959112",
+        "target": "340282366920938463463374607431768211456",
+        "verify": 300
+      },
+      {
+        "attained": "341306924093215745910409056036014841986",
+        "min_sign": 1063,
+        "n": 20,
+        "previous": "337935561221661412030389645846826396041",
+        "target": "340282366920938463463374607431768211456",
+        "verify": 1200
+      },
+      {
+        "attained": "340414645318999661536974338398391710235",
+        "min_sign": 3152,
+        "n": 16,
+        "previous": "339593675746414633711107143621096674700",
+        "target": "340282366920938463463374607431768211456",
+        "verify": 3200
+      }
+    ]
+  },
+  "dependencies": [
+    "Lean 4.19.0 core",
+    "Std"
+  ],
+  "differential_checks": {
+    "asymmetric_budget_checks": 168,
+    "coeff_checks_340": 2218,
+    "crossings_340": 6190,
+    "large_budget_checks": 20,
+    "products_340": 340,
+    "small_budget_checks": 180,
+    "words_340": 11110,
+    "zero_cap_coeff_checks": 24,
+    "zero_cap_products": 7,
+    "zero_cap_words": 34
+  },
+  "files": {
+    "CapacityTheorem.lean": "301676429be35cc930267d5a6c15976e6d441f3686a6d5ffad7bd50738a7d15b",
+    "DifferentialCheck.lean": "4cec5f297acb6384230974eebcaccc97ed3eff665fb8333b1a85ddae0c223e02",
+    "axioms.txt": "9186c924aadf0676df74b7543514bae274036b775c41125742222acbb2400ede"
+  },
+  "lean_version": "Lean 4 (version 4.19.0, commit 6caaee842e94)",
+  "scope": "Kernel-checked exact combinatorial joint signing and verification capacity theorem in the fixed product of independent finite hash chains model (one word per label, forward-only hashing). Proves upper bound, exact attainability, constructive rectangle-peeling SCD partition/crossing, coefficient balancing, stars-and-bars projection bound, 32-chain necessity at S=V=240, all seven exact integer minima, and 402 B / 338 B direct-profile capacities with zero sorry and zero compiler-trust axioms. Does NOT prove cryptographic unforgeability, QROM security, or a general post-quantum signature lower bound.",
+  "status": "PASS",
+  "theorem_count": 57,
+  "theorem_inventory": {
+    "HBS.baseline_eq_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.baseline_eq_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_16_3078_2040": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_16_3079_2040": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_16_3151_3200": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_16_3152_3200": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_20_1062_1200": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_20_1063_1200": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_20_984_835": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_20_985_835": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_31_240_240": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_31_240_240_lt_baseline": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_31_276_240": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_31_277_240": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_31_294_300": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_31_295_300": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_32_258_300": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.cap_32_259_300": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.capacity_eq_gieFast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.capacity_eq_verify": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.capacity_le_stars_and_bars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.capacity_mono_S": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.capacity_mono_V": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.capacity_mono_dim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.chooseFast_eq_choose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.coeff_le_balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.coeff_perm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.coeff_symm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.coeff_two_balance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.direct_profile_338B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.direct_profile_402B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.feasible_orient_and_extend": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.feasible_stars_and_bars_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.joint_capacity_attained": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.joint_capacity_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.joint_capacity_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.joint_capacity_upper_le_dim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.min_sign_case7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.necessity_32_chains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.rankWords_antichain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.rankWords_length": [
+      "propext"
+    ],
+    "HBS.rankWords_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.rankWords_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.scd_antichain_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.scd_disjoint_indices": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.scd_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.scd_properties": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.scd_rank_crossing": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.scd_unique_chain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.stars_and_bars_projection_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HBS.sufficiency_32_chains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.19.0"
+}
