@@ -1,0 +1,28 @@
+name: HBS-17 CPU frontier and fixture replay
+on:
+  push:
+    branches: [research/hbs-17-24-start-20261212]
+  pull_request:
+    paths: ['research/hbs-17-24-start/**', '.github/workflows/hbs-17-start.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check manifest, receipt and parent arithmetic
+        working-directory: research/hbs-17-24-start
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B checks.py --parent ../hbs-11-16/security/security_bounds.py
+          python3 -B -m zipfile -e hbs-17-start.zip /tmp/hbs17
+          cd /tmp/hbs17
+          sha256sum -c SHA256SUMS
+          python3 -B checks.py

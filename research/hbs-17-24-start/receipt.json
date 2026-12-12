@@ -1,0 +1,393 @@
+{
+  "accounting_scope": "HBS15 shared-proof projection repriced for depth; no new independent-wallet proof, service or settlement measurements.",
+  "conditional_costs": [
+    {
+      "fleet_depth10": "608.09",
+      "lease64_min_depth6": "543.09",
+      "profile": "16B/20"
+    },
+    {
+      "fleet_depth10": "544.09",
+      "lease64_min_depth6": "479.09",
+      "profile": "16B/16"
+    },
+    {
+      "fleet_depth10": "732.09",
+      "lease64_min_depth6": "651.09",
+      "profile": "20B/20"
+    },
+    {
+      "fleet_depth10": "812.09",
+      "lease64_min_depth6": "731.09",
+      "profile": "20B/24"
+    },
+    {
+      "fleet_depth10": "1111.09",
+      "lease64_min_depth6": "1002.09",
+      "profile": "27B/26"
+    },
+    {
+      "fleet_depth10": "1230.09",
+      "lease64_min_depth6": "1125.09",
+      "profile": "26B/32"
+    },
+    {
+      "fleet_depth10": "1488.09",
+      "lease64_min_depth6": "1359.09",
+      "profile": "32B/32"
+    },
+    {
+      "fleet_depth10": "1744.09",
+      "lease64_min_depth6": "1615.09",
+      "profile": "32B/40"
+    }
+  ],
+  "eligible": 139,
+  "exact_dp_checks": 454,
+  "feasible": 227,
+  "fixture": {
+    "distinct_public_keys": 6,
+    "rows": [
+      {
+        "b": 20,
+        "h": 4,
+        "key_bytes": 44,
+        "n": 20,
+        "rejected": 176,
+        "sign_links": 3638,
+        "transcript": "7a1c8fcdf5e8eed03c5c887d64f21aa9c8c5c1977d7abe979caf04d5e6f7e22c",
+        "verified": 16,
+        "verify_links": 3638,
+        "wire": 502
+      },
+      {
+        "b": 27,
+        "h": 4,
+        "key_bytes": 59,
+        "n": 26,
+        "rejected": 176,
+        "sign_links": 5453,
+        "transcript": "3dd706a94c36754c9f10d8cc78eeff4a508673cffc2fa759289597be5317ab42",
+        "verified": 16,
+        "verify_links": 5452,
+        "wire": 839
+      },
+      {
+        "b": 26,
+        "h": 4,
+        "key_bytes": 58,
+        "n": 32,
+        "rejected": 176,
+        "sign_links": 1737,
+        "transcript": "c0842a107a10515cef84b2e6674c384c6f702d93ec27c0e8b30809e69a517f22",
+        "verified": 16,
+        "verify_links": 1737,
+        "wire": 964
+      },
+      {
+        "b": 32,
+        "h": 4,
+        "key_bytes": 64,
+        "n": 32,
+        "rejected": 176,
+        "sign_links": 5111,
+        "transcript": "89e32e838bebd2462c37539e91c2cb3161fd2acd94cc234ae6b6db3896e8279a",
+        "verified": 16,
+        "verify_links": 5111,
+        "wire": 1186
+      },
+      {
+        "b": 27,
+        "h": 6,
+        "key_bytes": 59,
+        "n": 26,
+        "rejected": 704,
+        "sign_links": 5453,
+        "transcript": "06735f78434b23e3f4815d948ab470f7570cf06559205ec52c879a9d46c1cd2e",
+        "verified": 64,
+        "verify_links": 5452,
+        "wire": 893
+      },
+      {
+        "b": 26,
+        "h": 6,
+        "key_bytes": 58,
+        "n": 32,
+        "rejected": 704,
+        "sign_links": 1737,
+        "transcript": "5cc5d1d8040930d23de9bf02d46d0cdb371889fc405118902912ed031a6f1c7b",
+        "verified": 64,
+        "verify_links": 1737,
+        "wire": 1016
+      }
+    ],
+    "scope": "New synthetic fixture format; no transferred security reduction or durable signing-state claim.",
+    "status": "PASS"
+  },
+  "grid_cases": 330,
+  "grid_sha256": "de08bf6463e9f74ab8d669fe11d6059fc1ad391c96fd90eac0032e99e86af268",
+  "pareto": [
+    {
+      "chains": 26,
+      "node_bytes": 27,
+      "qrom_mod_strict": 98.2749,
+      "verify": 5452,
+      "wire_h10": 1002
+    },
+    {
+      "chains": 27,
+      "node_bytes": 27,
+      "qrom_mod_strict": 98.607,
+      "verify": 4489,
+      "wire_h10": 1029
+    },
+    {
+      "chains": 28,
+      "node_bytes": 27,
+      "qrom_mod_strict": 98.9117,
+      "verify": 3753,
+      "wire_h10": 1056
+    },
+    {
+      "chains": 29,
+      "node_bytes": 27,
+      "qrom_mod_strict": 99.1981,
+      "verify": 3183,
+      "wire_h10": 1083
+    },
+    {
+      "chains": 30,
+      "node_bytes": 27,
+      "qrom_mod_strict": 99.4596,
+      "verify": 2733,
+      "wire_h10": 1110
+    },
+    {
+      "chains": 32,
+      "node_bytes": 26,
+      "qrom_mod_strict": 96.1906,
+      "verify": 1737,
+      "wire_h10": 1121
+    },
+    {
+      "chains": 33,
+      "node_bytes": 26,
+      "qrom_mod_strict": 96.3977,
+      "verify": 1545,
+      "wire_h10": 1147
+    },
+    {
+      "chains": 34,
+      "node_bytes": 26,
+      "qrom_mod_strict": 96.5879,
+      "verify": 1385,
+      "wire_h10": 1173
+    },
+    {
+      "chains": 35,
+      "node_bytes": 26,
+      "qrom_mod_strict": 96.7681,
+      "verify": 1251,
+      "wire_h10": 1199
+    },
+    {
+      "chains": 36,
+      "node_bytes": 26,
+      "qrom_mod_strict": 96.9304,
+      "verify": 1137,
+      "wire_h10": 1225
+    },
+    {
+      "chains": 37,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.0892,
+      "verify": 1039,
+      "wire_h10": 1251
+    },
+    {
+      "chains": 38,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.2408,
+      "verify": 955,
+      "wire_h10": 1277
+    },
+    {
+      "chains": 39,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.3805,
+      "verify": 882,
+      "wire_h10": 1303
+    },
+    {
+      "chains": 40,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.5353,
+      "verify": 819,
+      "wire_h10": 1329
+    },
+    {
+      "chains": 41,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.6367,
+      "verify": 763,
+      "wire_h10": 1355
+    },
+    {
+      "chains": 42,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.7842,
+      "verify": 713,
+      "wire_h10": 1381
+    },
+    {
+      "chains": 43,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.864,
+      "verify": 669,
+      "wire_h10": 1407
+    },
+    {
+      "chains": 44,
+      "node_bytes": 26,
+      "qrom_mod_strict": 97.9927,
+      "verify": 630,
+      "wire_h10": 1433
+    },
+    {
+      "chains": 45,
+      "node_bytes": 26,
+      "qrom_mod_strict": 98.0853,
+      "verify": 595,
+      "wire_h10": 1459
+    },
+    {
+      "chains": 46,
+      "node_bytes": 26,
+      "qrom_mod_strict": 98.1843,
+      "verify": 564,
+      "wire_h10": 1485
+    },
+    {
+      "chains": 47,
+      "node_bytes": 26,
+      "qrom_mod_strict": 98.2906,
+      "verify": 536,
+      "wire_h10": 1511
+    },
+    {
+      "chains": 48,
+      "node_bytes": 26,
+      "qrom_mod_strict": 98.3468,
+      "verify": 510,
+      "wire_h10": 1537
+    }
+  ],
+  "rejected": 2112,
+  "selected": [
+    {
+      "capacity": "1464676958293413265133543204393045350193347998540",
+      "chains": 20,
+      "cl_mod_strict": 129.0,
+      "label_bits": 160,
+      "max_cap": 364,
+      "meets96": false,
+      "node_bytes": 20,
+      "prior_capacity": "1460863414331517970751474287160883409430315356575",
+      "qrom_mod_strict": 70.4797,
+      "seed_bytes": 24,
+      "sign": 3638,
+      "verify": 3638,
+      "wire_h10": 623,
+      "wire_h4": 502,
+      "wire_h6": 542
+    },
+    {
+      "capacity": "1469143032422133810996597742017123436813622949522",
+      "chains": 24,
+      "cl_mod_strict": 129.0,
+      "label_bits": 160,
+      "max_cap": 131,
+      "meets96": false,
+      "node_bytes": 20,
+      "prior_capacity": "1458482050791749026927830610339304242334956720932",
+      "qrom_mod_strict": 71.9322,
+      "seed_bytes": 24,
+      "sign": 1564,
+      "verify": 1563,
+      "wire_h10": 703,
+      "wire_h4": 582,
+      "wire_h6": 622
+    },
+    {
+      "capacity": "105353883270842514309892455902955046881694161481159426621956306003",
+      "chains": 26,
+      "cl_mod_strict": 192.9999,
+      "label_bits": 216,
+      "max_cap": 420,
+      "meets96": true,
+      "node_bytes": 27,
+      "prior_capacity": "105113288453784782456523082949515950110520650816033300559743477178",
+      "qrom_mod_strict": 98.2749,
+      "seed_bytes": 32,
+      "sign": 5453,
+      "verify": 5452,
+      "wire_h10": 1002,
+      "wire_h4": 839,
+      "wire_h6": 893
+    },
+    {
+      "capacity": "412354585205064507148957437774193067573811445009762126240610980",
+      "chains": 32,
+      "cl_mod_strict": 192.99,
+      "label_bits": 208,
+      "max_cap": 109,
+      "meets96": true,
+      "node_bytes": 26,
+      "prior_capacity": "408720872990175268964791752095167354647779627658247159463884120",
+      "qrom_mod_strict": 96.1906,
+      "seed_bytes": 32,
+      "sign": 1737,
+      "verify": 1737,
+      "wire_h10": 1121,
+      "wire_h4": 964,
+      "wire_h6": 1016
+    },
+    {
+      "capacity": "115853349201705935576868370128554321661714157367225778323605978367739432174144",
+      "chains": 32,
+      "cl_mod_strict": 193.0,
+      "label_bits": 256,
+      "max_cap": 320,
+      "meets96": true,
+      "node_bytes": 32,
+      "prior_capacity": "115503650775355171272014032641305977438116677175688893147337112011752519267872",
+      "qrom_mod_strict": 118.6625,
+      "seed_bytes": 32,
+      "sign": 5111,
+      "verify": 5111,
+      "wire_h10": 1379,
+      "wire_h4": 1186,
+      "wire_h6": 1250
+    },
+    {
+      "capacity": "115996877730949882643875147081530890251250245491664469155615148502226098292596",
+      "chains": 40,
+      "cl_mod_strict": 193.0,
+      "label_bits": 256,
+      "max_cap": 98,
+      "meets96": true,
+      "node_bytes": 32,
+      "prior_capacity": "114853970760449502732096180342722354549356228706299271922075597838118960012010",
+      "qrom_mod_strict": 120.3352,
+      "seed_bytes": 32,
+      "sign": 1948,
+      "verify": 1948,
+      "wire_h10": 1635,
+      "wire_h4": 1442,
+      "wire_h6": 1506
+    }
+  ],
+  "small_rank_roundtrips": 1554,
+  "status": "PASS",
+  "verified": 192
+}
