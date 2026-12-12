@@ -1,0 +1,588 @@
+{
+  "active_first_chain_secrets_distinct": true,
+  "active_fixture_seeds_distinct": true,
+  "crypto_samples": 12,
+  "experiment": "UTXO-HBS-04 compact profiles with public-tree caches",
+  "foreign_binding_gate_rejections": 60,
+  "foreign_cache_message_prf_calls": 0,
+  "foreign_cache_rejections_before_message_prf": 30,
+  "foreign_width_primitive_rejections": 24,
+  "profiles": [
+    {
+      "binding_commitment": "0e218b535b3c646369d287dcb7dc0d8f31f99315bb700b835edbf89e4ce7da36",
+      "cache_load_validation_work": {
+        "sha256_calls": 15,
+        "uncached_compression_blocks": 30
+      },
+      "capacity": 16,
+      "cold_signer_import_work": {
+        "sha256_calls": 295981,
+        "uncached_compression_blocks": 596698
+      },
+      "first_chain_secret_sha256": "ca5cfbd31f721086fd129cbab023fd8eeefcbb786c55b1c851322c1f05c97843",
+      "fixture_seed_sha256": "127da5f99f832e13c20dc1fd9c3f94618a721e5f46ec75b448d037e84b2b268e",
+      "foreign_cache_message_prf_calls": 0,
+      "foreign_cache_rejections_before_message_prf": 5,
+      "inner_serialized_cache_bytes": 579,
+      "keygen_work": {
+        "sha256_calls": 295966,
+        "uncached_compression_blocks": 596668
+      },
+      "manifest": {
+        "chain_bits": 4,
+        "chain_count": 32,
+        "constant_sum": 240,
+        "fixture_kdf": "HBS04-profile-v1",
+        "loaded_source_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020",
+        "node_bytes": 16,
+        "reference_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+        "scheme": "experimental-shrincs-stateful",
+        "tree_depth": 4,
+        "tree_shape": "balanced",
+        "version": 1,
+        "wire": "pinned-shrincs-stateful"
+      },
+      "profile_bound_cache_bytes": 661,
+      "profile_bound_cache_sha256": "d8b3fb6b7445f5d08ea98c47d0413f46cd3d000019d9818cccfdcc2c392d02fd",
+      "profile_commitment": "b991b87fbb3bdf58d398fdb116f9c9ae4c0d0ba04e4615395d73506cc0dd65ce",
+      "public_cache_node_bytes": 496,
+      "public_key_sha256": "c0c0e8a27cadffb43748f64cab7ac34ac0e3ce08091b5de7ed64e52c8488e9bd",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 371,
+            "uncached_compression_blocks": 746
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 0,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 8073,
+            "uncached_compression_blocks": 16270
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "1bd08d6e0da70e2ecc09861dd464850d87b39d9b417b4c09e8f33e0d7addf17a",
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 506
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 388,
+            "uncached_compression_blocks": 780
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 15,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 8090,
+            "uncached_compression_blocks": 16304
+          },
+          "signature_bytes": 596,
+          "signature_sha256": "6adf1c8c6690e555d3eb8b7c2708da2590e011bb5157055a4255ea077154b86e",
+          "verify_work": {
+            "sha256_calls": 248,
+            "uncached_compression_blocks": 506
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 8223,
+        "uncached_compression_blocks": 16574
+      }
+    },
+    {
+      "binding_commitment": "37bc641f35bf4eaf19917c14960f56ea5287bf79993fb63497cd5e18fcef3cd7",
+      "cache_load_validation_work": {
+        "sha256_calls": 15,
+        "uncached_compression_blocks": 30
+      },
+      "capacity": 16,
+      "cold_signer_import_work": {
+        "sha256_calls": 310317,
+        "uncached_compression_blocks": 625322
+      },
+      "first_chain_secret_sha256": "a1d1b88e90d98c273b353d8ec24143ccd91756d7923a6f684bbd6cb616b194dd",
+      "fixture_seed_sha256": "7d8e40587437f46a6efd145f0f71d0e7d11d6a1c78bcc23d56e4a6277941a5fe",
+      "foreign_cache_message_prf_calls": 0,
+      "foreign_cache_rejections_before_message_prf": 5,
+      "inner_serialized_cache_bytes": 579,
+      "keygen_work": {
+        "sha256_calls": 310302,
+        "uncached_compression_blocks": 625292
+      },
+      "manifest": {
+        "chain_bits": 6,
+        "chain_count": 22,
+        "constant_sum": 686,
+        "fixture_kdf": "HBS04-profile-v1",
+        "loaded_source_sha256": "166a0d6e32bb4a6d365d1c0c558a66c7dae8cb03e72b0236dca9d3c4ac8a4c52",
+        "node_bytes": 16,
+        "reference_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+        "scheme": "experimental-shrincs-stateful",
+        "tree_depth": 4,
+        "tree_shape": "balanced",
+        "version": 1,
+        "wire": "pinned-shrincs-stateful"
+      },
+      "profile_bound_cache_bytes": 661,
+      "profile_bound_cache_sha256": "ee7e8abadf4f5693928ab3955b01f14cf2f4a19d52dcff4d4c90608c84b20c8a",
+      "profile_commitment": "35d9cde2067021866359900109b53008063d5691c91840efc4760d1840e72da2",
+      "public_cache_node_bytes": 496,
+      "public_key_sha256": "eaefebbc350c59e5593fe04f6e40f70ea30051a42f0ec6e1c04b85bed9bd43ab",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 736,
+            "uncached_compression_blocks": 1476
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 0,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 21878,
+            "uncached_compression_blocks": 43835
+          },
+          "signature_bytes": 436,
+          "signature_sha256": "856c0426145d45b14e7e17a04eb3f7059402a81fb875d3dbe4eaf9e0c4fb3058",
+          "verify_work": {
+            "sha256_calls": 708,
+            "uncached_compression_blocks": 1423
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 1144,
+            "uncached_compression_blocks": 2292
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 15,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 22286,
+            "uncached_compression_blocks": 44651
+          },
+          "signature_bytes": 436,
+          "signature_sha256": "d7e5a55ea7a13513c9f68532d2ac37dfc2e4a7a90864d1928b5239960235a8bc",
+          "verify_work": {
+            "sha256_calls": 708,
+            "uncached_compression_blocks": 1423
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 22559,
+        "uncached_compression_blocks": 45198
+      }
+    },
+    {
+      "binding_commitment": "2b634d3474bc2dcbc8f231c2745b9b28238cfa1ce84f720985eae2c8e446e0e9",
+      "cache_load_validation_work": {
+        "sha256_calls": 15,
+        "uncached_compression_blocks": 30
+      },
+      "capacity": 16,
+      "cold_signer_import_work": {
+        "sha256_calls": 326701,
+        "uncached_compression_blocks": 658090
+      },
+      "first_chain_secret_sha256": "484da7fd43ace9770cb34468385b3011e82357d9e94e9fb894ab761996d7b0c4",
+      "fixture_seed_sha256": "5bbc094465dd3b27b1a421641a86523e57ecff2724f912f00215a48e346ac24e",
+      "foreign_cache_message_prf_calls": 0,
+      "foreign_cache_rejections_before_message_prf": 5,
+      "inner_serialized_cache_bytes": 579,
+      "keygen_work": {
+        "sha256_calls": 326686,
+        "uncached_compression_blocks": 658060
+      },
+      "manifest": {
+        "chain_bits": 7,
+        "chain_count": 19,
+        "constant_sum": 1191,
+        "fixture_kdf": "HBS04-profile-v1",
+        "loaded_source_sha256": "607ffd9642b38f3a502e4e52c2f11c84d6c8b4794516e961ff9a26c02ae6b483",
+        "node_bytes": 16,
+        "reference_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+        "scheme": "experimental-shrincs-stateful",
+        "tree_depth": 4,
+        "tree_shape": "balanced",
+        "version": 1,
+        "wire": "pinned-shrincs-stateful"
+      },
+      "profile_bound_cache_bytes": 661,
+      "profile_bound_cache_sha256": "a06e0e4e8d01f91b113a711325c3571a729080a55b0195ac98627193f1242bd1",
+      "profile_commitment": "775c71d2da2190957116657db1cbacbd3cbd594893a21f24016232466e82e58e",
+      "public_cache_node_bytes": 496,
+      "public_key_sha256": "c8bedeb3fa5655a51ce9824d8846a844f39a82b00407dfd527f251c225efdc47",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 1731,
+            "uncached_compression_blocks": 3466
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 0,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 38233,
+            "uncached_compression_blocks": 76545
+          },
+          "signature_bytes": 388,
+          "signature_sha256": "906f966b09e0b45e648f7511cbf68cbeb671ce2feb259823138eb8d5d1388497",
+          "verify_work": {
+            "sha256_calls": 1230,
+            "uncached_compression_blocks": 2467
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 1349,
+            "uncached_compression_blocks": 2702
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 15,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 37851,
+            "uncached_compression_blocks": 75781
+          },
+          "signature_bytes": 388,
+          "signature_sha256": "4eddddfd5ed92f49919f83804bb6cce9652c2ed2face074a7204417400e861c2",
+          "verify_work": {
+            "sha256_calls": 1230,
+            "uncached_compression_blocks": 2467
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 38943,
+        "uncached_compression_blocks": 77966
+      }
+    },
+    {
+      "binding_commitment": "bea54f7960c61792402f78cba5ab6514a3945902e373eab7166712d635c09ae2",
+      "cache_load_validation_work": {
+        "sha256_calls": 63,
+        "uncached_compression_blocks": 126
+      },
+      "capacity": 64,
+      "cold_signer_import_work": {
+        "sha256_calls": 320701,
+        "uncached_compression_blocks": 646522
+      },
+      "first_chain_secret_sha256": "0d67273c36583bc6e7d0e63f278bbfb62db7e7b6d4082ccf2ee28939c81d8b68",
+      "fixture_seed_sha256": "3d5d049abcfa62c152fcf15b3b0b57f8a49a195ca2396e01ecad4d70b2f175b1",
+      "foreign_cache_message_prf_calls": 0,
+      "foreign_cache_rejections_before_message_prf": 5,
+      "inner_serialized_cache_bytes": 2115,
+      "keygen_work": {
+        "sha256_calls": 320638,
+        "uncached_compression_blocks": 646396
+      },
+      "manifest": {
+        "chain_bits": 4,
+        "chain_count": 32,
+        "constant_sum": 240,
+        "fixture_kdf": "HBS04-profile-v1",
+        "loaded_source_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020",
+        "node_bytes": 16,
+        "reference_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+        "scheme": "experimental-shrincs-stateful",
+        "tree_depth": 6,
+        "tree_shape": "balanced",
+        "version": 1,
+        "wire": "pinned-shrincs-stateful"
+      },
+      "profile_bound_cache_bytes": 2197,
+      "profile_bound_cache_sha256": "cc734d4f4bb573edcd75cc5824872834d20d7694d44530babc70fe80989c1628",
+      "profile_commitment": "37c86371f54807babd971642c5af9ca28aa26cc23609a8c259474e4462bce959",
+      "public_cache_node_bytes": 2032,
+      "public_key_sha256": "fc60bf452e54681f370d96d8ebdc4153c426faf7f6993cd4d66f9cef53a32174",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 337,
+            "uncached_compression_blocks": 678
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 0,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 32707,
+            "uncached_compression_blocks": 65922
+          },
+          "signature_bytes": 628,
+          "signature_sha256": "2c9b30c93a3ee958b4d44b0c555786060086fe74d059c9cfa5edc89200845ad4",
+          "verify_work": {
+            "sha256_calls": 250,
+            "uncached_compression_blocks": 510
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 404,
+            "uncached_compression_blocks": 812
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 63,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 32774,
+            "uncached_compression_blocks": 66056
+          },
+          "signature_bytes": 628,
+          "signature_sha256": "ce892172049bc6e2ce66c95b3e9fe81c979062b81abf6fb25df090daae70b594",
+          "verify_work": {
+            "sha256_calls": 250,
+            "uncached_compression_blocks": 510
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 32895,
+        "uncached_compression_blocks": 66302
+      }
+    },
+    {
+      "binding_commitment": "29ed86091923d4531990256531d492b53d411da9acd4733f76707c2228988032",
+      "cache_load_validation_work": {
+        "sha256_calls": 63,
+        "uncached_compression_blocks": 126
+      },
+      "capacity": 64,
+      "cold_signer_import_work": {
+        "sha256_calls": 378045,
+        "uncached_compression_blocks": 761018
+      },
+      "first_chain_secret_sha256": "104c74301efa4e3a5e2dd403ebf254d1a7924cbca294872f119b8898873f34a8",
+      "fixture_seed_sha256": "17e0bd89beff452e377caabf287f0c57be0bf4a500fb18e2e0ca600431d6ab1f",
+      "foreign_cache_message_prf_calls": 0,
+      "foreign_cache_rejections_before_message_prf": 5,
+      "inner_serialized_cache_bytes": 2115,
+      "keygen_work": {
+        "sha256_calls": 377982,
+        "uncached_compression_blocks": 760892
+      },
+      "manifest": {
+        "chain_bits": 6,
+        "chain_count": 22,
+        "constant_sum": 686,
+        "fixture_kdf": "HBS04-profile-v1",
+        "loaded_source_sha256": "166a0d6e32bb4a6d365d1c0c558a66c7dae8cb03e72b0236dca9d3c4ac8a4c52",
+        "node_bytes": 16,
+        "reference_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+        "scheme": "experimental-shrincs-stateful",
+        "tree_depth": 6,
+        "tree_shape": "balanced",
+        "version": 1,
+        "wire": "pinned-shrincs-stateful"
+      },
+      "profile_bound_cache_bytes": 2197,
+      "profile_bound_cache_sha256": "9cba2c3ce49076b2d27abac5d22a1c1ad4eff4f3d3af20b630cb60fce9196748",
+      "profile_commitment": "4d92a3ae466d9c9b4425100f03e274dc6c23e8c42397a68b3912f5619e43bdfc",
+      "public_cache_node_bytes": 2032,
+      "public_key_sha256": "fdf1c0e00a265e697ae31cd064c14615390ef4f68febfc3e02c9c3347bd93f0f",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 1179,
+            "uncached_compression_blocks": 2362
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 0,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 89997,
+            "uncached_compression_blocks": 180313
+          },
+          "signature_bytes": 468,
+          "signature_sha256": "5e0ed895233dbd11cdb2930a74f22f0a30386ef14cea36515eca66b4a3a84a63",
+          "verify_work": {
+            "sha256_calls": 710,
+            "uncached_compression_blocks": 1427
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 872,
+            "uncached_compression_blocks": 1748
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 63,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 89690,
+            "uncached_compression_blocks": 179699
+          },
+          "signature_bytes": 468,
+          "signature_sha256": "86870faa29431f2222452e44f4dce3077f49554c633e6701cb782944d08e292c",
+          "verify_work": {
+            "sha256_calls": 710,
+            "uncached_compression_blocks": 1427
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 90239,
+        "uncached_compression_blocks": 180798
+      }
+    },
+    {
+      "binding_commitment": "6ea1e5b42a9f038d63c60b2e579610d23b9093118b42f158e9e6b67834a7a108",
+      "cache_load_validation_work": {
+        "sha256_calls": 63,
+        "uncached_compression_blocks": 126
+      },
+      "capacity": 64,
+      "cold_signer_import_work": {
+        "sha256_calls": 443581,
+        "uncached_compression_blocks": 892090
+      },
+      "first_chain_secret_sha256": "ee7203739df126fefe1a3baca21007f5b74014a5c66b854443b4496ad79b5cbd",
+      "fixture_seed_sha256": "d538e466a5a2897872eb7113216c4c945e8780c2bca447e8de704ad5a13f919b",
+      "foreign_cache_message_prf_calls": 0,
+      "foreign_cache_rejections_before_message_prf": 5,
+      "inner_serialized_cache_bytes": 2115,
+      "keygen_work": {
+        "sha256_calls": 443518,
+        "uncached_compression_blocks": 891964
+      },
+      "manifest": {
+        "chain_bits": 7,
+        "chain_count": 19,
+        "constant_sum": 1191,
+        "fixture_kdf": "HBS04-profile-v1",
+        "loaded_source_sha256": "607ffd9642b38f3a502e4e52c2f11c84d6c8b4794516e961ff9a26c02ae6b483",
+        "node_bytes": 16,
+        "reference_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12",
+        "scheme": "experimental-shrincs-stateful",
+        "tree_depth": 6,
+        "tree_shape": "balanced",
+        "version": 1,
+        "wire": "pinned-shrincs-stateful"
+      },
+      "profile_bound_cache_bytes": 2197,
+      "profile_bound_cache_sha256": "0cf2fd51cd8fd329f29cc24c581c4ba7c1bf49f92ed70f53fb68695c9fa82e2c",
+      "profile_commitment": "d9bb008a2538e0eb8fc962246a9aa274073a94df2b5ec73b4e76f5e8be8d5149",
+      "public_cache_node_bytes": 2032,
+      "public_key_sha256": "65e634480bd76f6239db3e38045d0fd146c0aa2b7b68765d631a0adc43fc449b",
+      "samples": [
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 1470,
+            "uncached_compression_blocks": 2944
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 0,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 154800,
+            "uncached_compression_blocks": 309919
+          },
+          "signature_bytes": 420,
+          "signature_sha256": "f1ceb5abe083e7a3fa455a371940e74a4c2d571c81d3a8d6fa2f28877ea19353",
+          "verify_work": {
+            "sha256_calls": 1232,
+            "uncached_compression_blocks": 2471
+          }
+        },
+        {
+          "byte_identical_to_reference": true,
+          "cached_sign_work": {
+            "sha256_calls": 1321,
+            "uncached_compression_blocks": 2646
+          },
+          "changed_message_rejected": true,
+          "changed_signature_rejected": true,
+          "counter": 63,
+          "foreign_binding_gate_rejections": 5,
+          "foreign_width_primitive_rejections": 2,
+          "matched_verifier_accepts": true,
+          "reference_sign_work": {
+            "sha256_calls": 154651,
+            "uncached_compression_blocks": 309621
+          },
+          "signature_bytes": 420,
+          "signature_sha256": "d0e4fe140f9d2083e2f23659fa6052840f37c9935e020435ca2cd1c301051f87",
+          "verify_work": {
+            "sha256_calls": 1232,
+            "uncached_compression_blocks": 2471
+          }
+        }
+      ],
+      "separate_cache_precompute_work": {
+        "sha256_calls": 155775,
+        "uncached_compression_blocks": 311870
+      }
+    }
+  ],
+  "scope": [
+    "Changed-parameter functional experiment. No security reduction or quantum qualification established.",
+    "A trusted provisioner pins the binding digest; initial owner authentication and registry distribution remain external.",
+    "The exact profile and key binding enter the signed context. Raw signature sizes exclude the provisioned public policy.",
+    "Public cache headers bind profile and key before secret-dependent message work. Profile-specific fixture KDF prevents the demonstrated seed overlap.",
+    "Reference and cache evaluate the same internal OTS message for each sampled leaf; counters0/last are distinct.",
+    "SHA work counts cover calls inside the pinned primitive, including per-call padding. Fixture KDF and policy hashing use hashlib outside that counter.",
+    "Key generation, separate precomputation, public cache loading and cold key import are reported separately from online signing.",
+    "Caller must durably reserve leaves. This adapter supplies no state allocator, rollback protection or native Bitcoin verifier.",
+    "Only balanced depths4/6 and widths4/6/7 execute. Stateless fallback and live reservation integration remain outside this arm."
+  ],
+  "shared_seed_negative_control": {
+    "first_chain_secret_equal_across_widths": true,
+    "shared_first_chain_secret_sha256": "5f4cdfc4fc5779b92ad65a807ebccd18db463bcaf145efa82f9f977c49ae2f23",
+    "signatures_produced": 0,
+    "stateful_roots_differ": true,
+    "stateful_roots_sha256": [
+      "b10a12919294d6e9f346674276c3c30b2393117b7b7e3c747b97e73d37828dbf",
+      "786ff18b7b2de8afd649e60e1a29d9c191be1424ba27a1d16a743ff2be44ad89",
+      "babe4194ce8cef6c6756b8d3b1bd38a14d4be72da15daea78a33fd8198269ea8"
+    ]
+  },
+  "status": "PASS",
+  "upstream_commit": "4a01ad55578d83931ffa4b29f6a8931691725a12"
+}

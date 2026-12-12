@@ -1,0 +1,91 @@
+{
+  "callback_event_orders": {
+    "delayed_old_certificate_blocked_after_fence": true,
+    "fence_attempts_blocked_by_pending_callback": 2,
+    "fresh_leaf_callbacks": 10,
+    "legal_event_orders": 10,
+    "maximum_callbacks_per_leaf_per_schedule": 1,
+    "old_callbacks_started": 3,
+    "old_claims_blocked_by_fence": 7
+  },
+  "delayed_certificate_assembly": {
+    "callbacks_after_persisted_fence": 0,
+    "late_certificate_still_valid": true,
+    "old_votes_assembled_after_burn": true
+  },
+  "dependencies": {
+    "hbs03_reservations_sha256": "f887ca7815bbec3af755d63da023712216c777277e4159789cfe56230e24463f"
+  },
+  "experiment": "UTXO-HBS-04 conservative leaf abandonment and signer fence",
+  "isolated_signer_negative_control": {
+    "global_revocation_established": false,
+    "isolated_signer_delayed_old_callbacks": 1,
+    "online_fence_committed": true,
+    "separate_key_state_database": true
+  },
+  "process_crash_observations": {
+    "fence": {
+      "callback_calls_after_restart": 0,
+      "child_exit": 73,
+      "committed_fence_survived": true
+    },
+    "pending": {
+      "callback_calls_after_restart": 0,
+      "child_exit": 73,
+      "fence_acknowledgement_blocked": true
+    }
+  },
+  "rollback_negative_control": {
+    "after_full_signer_restore_distinct_callbacks_same_leaf": 2,
+    "byzantine_equivocates": 3,
+    "conflicting_old_and_new_certificates_valid": true,
+    "honest_replica_restored": 1,
+    "intact_signer_database_blocks_conflict": true
+  },
+  "scope": {
+    "admission": "Owner authorization is an ideal external predicate for signing and burn actions.",
+    "cryptography": "Deterministic callback probes; no real hash signatures or PQ replica signatures in this model.",
+    "liveness": "Fresh leaf progress needs an available honest quorum and one owner-chosen fresh proposal.",
+    "membership": "No committee replacement, epoch handoff or same-leaf view-change protocol is implemented.",
+    "pending": "Unknown pending callbacks block fence acknowledgement until external trusted quiescence.",
+    "persistence": "Observed process exits and reopen only; hardware rollback, power loss and filesystem faults untested.",
+    "replicas": "Fixed committee and epoch, ideal authenticated votes; honest locks and burn flags are retained.",
+    "revocation": "Old certificates remain cryptographically valid; issued signatures retain validity.",
+    "signer": "All key holders share one enforced SQLite journal; raw keys and restored independent signers bypass it."
+  },
+  "sign_burn_quorums": {
+    "attempted_post_burn_collections": 160,
+    "f": 1,
+    "minimum_honest_quorum_overlap": 1,
+    "n": 4,
+    "old_signing_certificates_still_valid": 80,
+    "ordered_cases": 80,
+    "previously_emitted_votes_may_be_assembled_later": true,
+    "q": 3,
+    "quorums_from_fresh_vote_collections_after_burn": 0
+  },
+  "split_vote_recovery": {
+    "burn_voters": [
+      0,
+      1,
+      2
+    ],
+    "byzantine_withholds": true,
+    "fence_survived_database_reopen": true,
+    "fresh_callback_calls_including_retry": 1,
+    "fresh_leaf": 1,
+    "fresh_voters": [
+      0,
+      1,
+      2
+    ],
+    "initial_honest_votes": [
+      2,
+      1
+    ],
+    "old_proposals_blocked": 2,
+    "old_vote_locks_retained": true,
+    "retry_bytes_match": true
+  },
+  "status": "PASS"
+}

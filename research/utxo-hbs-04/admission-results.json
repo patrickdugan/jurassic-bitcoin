@@ -1,0 +1,200 @@
+{
+  "certificate_sha256": "c0d060ac7f25ebf263ced0c5ff06d8aa043026784398636be14f258f1d4d3c9e",
+  "checked_admission_cases": 27,
+  "checks": {
+    "all_updated_replicas_reject_revoked_grant_including_cached_votes": true,
+    "authenticated_request_replay_preserves_votes_counters_and_signature": true,
+    "one_updated_replica_cannot_enforce_global_revocation": true,
+    "ordinary_restart_retains_installed_revocation_snapshot": true,
+    "outsider_and_semantic_mutations_precede_all_store_changes": true,
+    "oversized_frame_rejected_before_payload_or_store": true,
+    "owner_uses_attacked_leaf0_with_real_shrincs": true,
+    "prior_certificate_and_cached_signature_survive_admission_revocation": true,
+    "process_restart_preserves_exact_votes_and_locks": true
+  },
+  "committee": {
+    "f": 1,
+    "n": 4,
+    "q": 3,
+    "scheme": "ML-DSA-44"
+  },
+  "device_request_signature_bytes": 2420,
+  "direct_rejections": 108,
+  "espresso_commit": "07cb0048101ba7749f17a1217bd5df0972eab818",
+  "experiment": "HBS04 authenticated replica admission",
+  "grant_body_sha256": "73f099a8aa46ddbc94c038675530e7f852e7c5c771c30913657ddfca0573e58f",
+  "owner_grant_signature_bytes": 2420,
+  "partial_revocation_certificate_replicas": [
+    1,
+    2,
+    3
+  ],
+  "partial_revocation_shrincs_signatures": 0,
+  "quorum_vote_signature_bytes": 7260,
+  "rejected_cases": {
+    "bare_upstream_rpc": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "boolean_epoch": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "boolean_leaf": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "duplicate_payload_json_key": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "expired_grant": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "forbidden_read": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "forbidden_set_byzantine": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "forbidden_shutdown": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "forbidden_sign_handover": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "foreign_device_payload": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "future_grant": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "grant_exceeds_capacity": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "intent_scoped_reservation_id": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "malformed_signature_hex": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "noncanonical_key_hash": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "out_of_range_leaf": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "payload_changed_after_device_signature": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "policy_substitution": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "self_signed_outsider_grant": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "unknown_key": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "unknown_payload_field": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "untrusted_height_override": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "wrong_device_identity": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "wrong_device_signature": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "wrong_epoch": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "wrong_network": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    },
+    "wrong_profile": {
+      "replica_rejections": 4,
+      "state_unchanged": true
+    }
+  },
+  "replica_processes": 4,
+  "revocation_quorum_enumeration": {
+    "f": 1,
+    "intersection_condition": "u + q - n > f",
+    "minimum_updated_replicas_for_new_vote_quorums": 3,
+    "n": 4,
+    "q": 3,
+    "rows": [
+      {
+        "cases": 20,
+        "guaranteed_blocks_new_quorums": false,
+        "possible_revoked_grant_quorums": 20,
+        "updated_replicas": 0
+      },
+      {
+        "cases": 80,
+        "guaranteed_blocks_new_quorums": false,
+        "possible_revoked_grant_quorums": 32,
+        "updated_replicas": 1
+      },
+      {
+        "cases": 120,
+        "guaranteed_blocks_new_quorums": false,
+        "possible_revoked_grant_quorums": 12,
+        "updated_replicas": 2
+      },
+      {
+        "cases": 80,
+        "guaranteed_blocks_new_quorums": true,
+        "possible_revoked_grant_quorums": 0,
+        "updated_replicas": 3
+      },
+      {
+        "cases": 20,
+        "guaranteed_blocks_new_quorums": true,
+        "possible_revoked_grant_quorums": 0,
+        "updated_replicas": 4
+      }
+    ],
+    "scope": "Retained honest updates and ideal identities; old votes/certificates remain valid."
+  },
+  "scope": [
+    "Actual local replica processes around pinned upstream store; original raw listener absent.",
+    "Trusted bootstrap binds owner key to full SHRINCS public-key identity, profile and capacity.",
+    "Admission authenticates a device and its exact request; delegated devices can consume their allowed leaf range.",
+    "Signer enforces transaction policy; replicas see its digest rather than interpreting the transaction.",
+    "Trusted height and revocation snapshots installed while stopped; freshness and global ordering remain open.",
+    "Existing certificates and signatures remain valid after grant revocation; cached output still returns.",
+    "Simulated NV state; hardware rollback resistance and key isolation untested.",
+    "No native Bitcoin PQ spend; no new cryptographic or network-service qualification."
+  ],
+  "shrincs_counter": 0,
+  "shrincs_signature_bytes": 596,
+  "shrincs_signature_sha256": "ce98b5f154175c05e2f553f5d7c205d8597827b586e8f4e4e9167f5c31d2f4bd",
+  "status": "PASS",
+  "successful_shrincs_signatures": 1
+}
