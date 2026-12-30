@@ -71,7 +71,24 @@ def find_local_coinbase_case(height: int) -> Path | None:
     return matches[0]
 
 
+def _validate_txid(txid: str) -> str:
+    if len(txid) != 64 or any(ch not in "0123456789abcdefABCDEF" for ch in txid):
+        raise ValueError(f"invalid txid: {txid!r}")
+    return txid
+
+
+def _allowed_manifest_root(manifest_dir: Path) -> Path:
+    resolved_dir = manifest_dir.resolve()
+    if resolved_dir.name == "manifests":
+        parent = resolved_dir.parent
+        if parent.name == "fixtures":
+            return parent.parent
+        return parent
+    return resolved_dir
+
+
 def load_cached_tx_hex(cache_dir: Path, txid: str) -> str | None:
+    _validate_txid(txid)
     cache_path = cache_dir / f"{txid}.json"
     if not cache_path.exists():
         return None
@@ -280,9 +297,14 @@ def load_local_coinbase_record(height: int) -> dict | None:
 
 def summarize_manifest_blob(manifest_path: Path, fixture: dict) -> dict:
     blob_ref = fixture.get("tx_hex_blob")
-    if not blob_ref:
-        raise RuntimeError(f"fixture {fixture.get('id')} is missing tx_hex_blob")
+    if not blob_ref or not isinstance(blob_ref, str) or "\x00" in blob_ref:
+        raise RuntimeError(f"fixture {fixture.get('id')} is missing valid tx_hex_blob")
+    if Path(blob_ref).is_absolute():
+        raise RuntimeError(f"fixture {fixture.get('id')} tx_hex_blob must be relative")
+    allowed_root = _allowed_manifest_root(manifest_path.parent)
     blob_path = (manifest_path.parent / blob_ref).resolve()
+    if not blob_path.is_relative_to(allowed_root):
+        raise RuntimeError(f"fixture {fixture.get('id')} tx_hex_blob escapes allowed root")
     testcase = json.loads(blob_path.read_text(encoding="utf-8"))
     tx_hex_field = str(fixture.get("tx_hex_field") or "tx_hex")
     tx_hex = testcase.get(tx_hex_field)

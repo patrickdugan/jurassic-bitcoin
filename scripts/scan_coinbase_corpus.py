@@ -16,18 +16,26 @@ from pathlib import Path
 COINBASE_TAG_RE = re.compile(r"^[A-Za-z0-9 ./,:+_-]{4,}$")
 
 
+def _require_bytes(buf: bytes, offset: int, n: int, label: str) -> tuple[bytes, int]:
+    if n < 0 or offset < 0 or len(buf) - offset < n:
+        raise ValueError(f"{label} out of bounds")
+    end = offset + n
+    return buf[offset:end], end
+
+
 def read_varint(buf: bytes, offset: int) -> tuple[int, int]:
-    if offset >= len(buf):
-        raise ValueError("varint out of bounds")
-    first = buf[offset]
-    offset += 1
+    raw_first, offset = _require_bytes(buf, offset, 1, "varint")
+    first = raw_first[0]
     if first < 0xFD:
         return first, offset
     if first == 0xFD:
-        return int.from_bytes(buf[offset : offset + 2], "little"), offset + 2
+        raw, offset = _require_bytes(buf, offset, 2, "varint16")
+        return int.from_bytes(raw, "little"), offset
     if first == 0xFE:
-        return int.from_bytes(buf[offset : offset + 4], "little"), offset + 4
-    return int.from_bytes(buf[offset : offset + 8], "little"), offset + 8
+        raw, offset = _require_bytes(buf, offset, 4, "varint32")
+        return int.from_bytes(raw, "little"), offset
+    raw, offset = _require_bytes(buf, offset, 8, "varint64")
+    return int.from_bytes(raw, "little"), offset
 
 
 def parse_tx(tx_hex: str) -> dict:
@@ -37,8 +45,8 @@ def parse_tx(tx_hex: str) -> dict:
     if len(buf) < 10:
         raise ValueError("transaction too short")
 
-    version = int.from_bytes(buf[offset : offset + 4], "little")
-    offset += 4
+    raw_ver, offset = _require_bytes(buf, offset, 4, "version")
+    version = int.from_bytes(raw_ver, "little")
 
     serialization_flags = 0
     has_extended_marker = offset + 1 < len(buf) and buf[offset] == 0 and buf[offset + 1] != 0
@@ -49,17 +57,17 @@ def parse_tx(tx_hex: str) -> dict:
     has_mweb_extension = bool(serialization_flags & 0x08)
 
     input_count, offset = read_varint(buf, offset)
+    if input_count > (len(buf) - offset) // 41:
+        raise ValueError("input_count exceeds remaining transaction bytes")
     inputs = []
     for _ in range(input_count):
-        prev_txid = buf[offset : offset + 32]
-        offset += 32
-        prev_vout = int.from_bytes(buf[offset : offset + 4], "little")
-        offset += 4
+        prev_txid, offset = _require_bytes(buf, offset, 32, "prev_txid")
+        raw_vout, offset = _require_bytes(buf, offset, 4, "prev_vout")
+        prev_vout = int.from_bytes(raw_vout, "little")
         script_len, offset = read_varint(buf, offset)
-        script_sig = buf[offset : offset + script_len]
-        offset += script_len
-        sequence = int.from_bytes(buf[offset : offset + 4], "little")
-        offset += 4
+        script_sig, offset = _require_bytes(buf, offset, script_len, "script_sig")
+        raw_seq, offset = _require_bytes(buf, offset, 4, "sequence")
+        sequence = int.from_bytes(raw_seq, "little")
         inputs.append(
             {
                 "prev_txid": prev_txid,
@@ -70,23 +78,26 @@ def parse_tx(tx_hex: str) -> dict:
         )
 
     output_count, offset = read_varint(buf, offset)
+    if output_count > (len(buf) - offset) // 9:
+        raise ValueError("output_count exceeds remaining transaction bytes")
     outputs = []
     for _ in range(output_count):
-        value_sats = int.from_bytes(buf[offset : offset + 8], "little")
-        offset += 8
+        raw_val, offset = _require_bytes(buf, offset, 8, "value_sats")
+        value_sats = int.from_bytes(raw_val, "little")
         script_len, offset = read_varint(buf, offset)
-        script_pubkey = buf[offset : offset + script_len]
-        offset += script_len
+        script_pubkey, offset = _require_bytes(buf, offset, script_len, "script_pubkey")
         outputs.append({"value_sats": value_sats, "script_pubkey": script_pubkey})
 
     if has_witness:
         for txin in inputs:
             item_count, offset = read_varint(buf, offset)
+            if item_count > len(buf) - offset:
+                raise ValueError("witness item_count exceeds remaining transaction bytes")
             witness_items = []
             for _ in range(item_count):
                 item_len, offset = read_varint(buf, offset)
-                witness_items.append(buf[offset : offset + item_len])
-                offset += item_len
+                item, offset = _require_bytes(buf, offset, item_len, "witness_item")
+                witness_items.append(item)
             txin["witness"] = witness_items
 
     if offset + 4 > len(buf):

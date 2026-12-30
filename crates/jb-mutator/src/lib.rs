@@ -97,12 +97,15 @@ fn parse_tx_layout(tx: &[u8]) -> Option<TxLayout> {
         i += 2;
     }
 
-    let vin_count = read_varint(tx, &mut i)? as usize;
+    let vin_count = usize::try_from(read_varint(tx, &mut i)?).ok()?;
+    if vin_count > (tx.len() - i) / 41 {
+        return None;
+    }
     let mut sequence_offsets = Vec::with_capacity(vin_count);
     for _ in 0..vin_count {
         i = i.checked_add(32)?; // txid
         i = i.checked_add(4)?; // vout
-        let script_len = read_varint(tx, &mut i)? as usize;
+        let script_len = usize::try_from(read_varint(tx, &mut i)?).ok()?;
         i = i.checked_add(script_len)?;
         let seq_off = i;
         i = i.checked_add(4)?;
@@ -112,10 +115,13 @@ fn parse_tx_layout(tx: &[u8]) -> Option<TxLayout> {
         }
     }
 
-    let vout_count = read_varint(tx, &mut i)? as usize;
+    let vout_count = usize::try_from(read_varint(tx, &mut i)?).ok()?;
+    if vout_count > (tx.len() - i) / 9 {
+        return None;
+    }
     for _ in 0..vout_count {
         i = i.checked_add(8)?; // amount
-        let spk_len = read_varint(tx, &mut i)? as usize;
+        let spk_len = usize::try_from(read_varint(tx, &mut i)?).ok()?;
         i = i.checked_add(spk_len)?;
         if i > tx.len() {
             return None;
@@ -125,10 +131,13 @@ fn parse_tx_layout(tx: &[u8]) -> Option<TxLayout> {
     let mut witness_len_offsets = Vec::new();
     if has_witness {
         for _ in 0..vin_count {
-            let item_count = read_varint(tx, &mut i)? as usize;
+            let item_count = usize::try_from(read_varint(tx, &mut i)?).ok()?;
+            if item_count > tx.len() - i {
+                return None;
+            }
             for _ in 0..item_count {
                 let len_off = i;
-                let item_len = read_varint(tx, &mut i)? as usize;
+                let item_len = usize::try_from(read_varint(tx, &mut i)?).ok()?;
                 i = i.checked_add(item_len)?;
                 if i > tx.len() {
                     return None;
@@ -177,26 +186,41 @@ fn mutate_varint_prefix_byte<R: Rng>(bytes: &mut [u8], off: usize, rng: &mut R) 
 
 fn read_varint(tx: &[u8], i: &mut usize) -> Option<u64> {
     let first = *tx.get(*i)?;
-    *i += 1;
+    *i = i.checked_add(1)?;
     match first {
         0x00..=0xfc => Some(first as u64),
         0xfd => {
-            let b0 = *tx.get(*i)? as u16;
-            let b1 = *tx.get(*i + 1)? as u16;
-            *i += 2;
-            Some((b1 << 8 | b0) as u64)
+            let end = i.checked_add(2)?;
+            let raw = tx.get(*i..end)?;
+            *i = end;
+            Some(u16::from_le_bytes([raw[0], raw[1]]) as u64)
         }
         0xfe => {
-            let mut arr = [0u8; 4];
-            arr.copy_from_slice(tx.get(*i..*i + 4)?);
-            *i += 4;
-            Some(u32::from_le_bytes(arr) as u64)
+            let end = i.checked_add(4)?;
+            let raw = tx.get(*i..end)?;
+            *i = end;
+            Some(u32::from_le_bytes([raw[0], raw[1], raw[2], raw[3]]) as u64)
         }
         0xff => {
-            let mut arr = [0u8; 8];
-            arr.copy_from_slice(tx.get(*i..*i + 8)?);
-            *i += 8;
-            Some(u64::from_le_bytes(arr))
+            let end = i.checked_add(8)?;
+            let raw = tx.get(*i..end)?;
+            *i = end;
+            Some(u64::from_le_bytes([
+                raw[0], raw[1], raw[2], raw[3], raw[4], raw[5], raw[6], raw[7],
+            ]))
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_tx_layout;
+
+    #[test]
+    fn parse_tx_layout_rejects_huge_varint_without_oom() {
+        let huge_vin = [
+            0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        ];
+        assert!(parse_tx_layout(&huge_vin).is_none());
     }
 }

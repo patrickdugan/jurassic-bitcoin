@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FixtureManifest {
@@ -218,7 +218,19 @@ pub fn fetch_txid_fixtures(manifest: &FixtureManifest, cache_dir: &Path) -> Resu
     let mut failed = 0usize;
 
     for txid in txids {
-        let cache_path = cache_file_path(cache_dir, &txid);
+        let cache_path = match cache_file_path(cache_dir, &txid) {
+            Ok(p) => p,
+            Err(e) => {
+                failed += 1;
+                items.push(FetchItemReport {
+                    txid,
+                    status: "failed".to_string(),
+                    cache_path: None,
+                    error: Some(format!("{e:#}")),
+                });
+                continue;
+            }
+        };
         if read_cached_tx_hex(cache_dir, &txid)?.is_some() {
             cached += 1;
             items.push(FetchItemReport {
@@ -274,10 +286,8 @@ fn resolve_tx_hex(
         return Ok(tx_hex.clone());
     }
     if let Some(blob_path) = &fixture.tx_hex_blob {
-        return read_blob_tx_hex(
-            &manifest_dir.join(blob_path),
-            fixture.tx_hex_field.as_deref(),
-        );
+        let resolved = resolve_blob_path(manifest_dir, blob_path)?;
+        return read_blob_tx_hex(&resolved, fixture.tx_hex_field.as_deref());
     }
     if let Some(txid) = &fixture.txid {
         if let Some(cached) = read_cached_tx_hex(cache_dir, txid)? {
@@ -334,8 +344,57 @@ struct CacheFile {
     tx_hex: String,
 }
 
+fn validate_txid(txid: &str) -> Result<()> {
+    if txid.len() != 64 || !txid.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err(anyhow!("invalid txid {txid:?}: expected 64 hex characters"));
+    }
+    Ok(())
+}
+
+fn allowed_manifest_root(manifest_dir: &Path) -> PathBuf {
+    if manifest_dir.file_name().and_then(|s| s.to_str()) == Some("manifests") {
+        if let Some(parent) = manifest_dir.parent() {
+            if parent.file_name().and_then(|s| s.to_str()) == Some("fixtures") {
+                if let Some(repo_root) = parent.parent() {
+                    if !repo_root.as_os_str().is_empty() {
+                        return repo_root.to_path_buf();
+                    }
+                    return PathBuf::from(".");
+                }
+            }
+            return parent.to_path_buf();
+        }
+    }
+    manifest_dir.to_path_buf()
+}
+
+fn resolve_blob_path(manifest_dir: &Path, blob_ref: &str) -> Result<PathBuf> {
+    if blob_ref.is_empty() || blob_ref.contains('\0') {
+        return Err(anyhow!("invalid tx_hex_blob path"));
+    }
+    let rel = Path::new(blob_ref);
+    if rel.is_absolute()
+        || rel
+            .components()
+            .any(|c| matches!(c, Component::Prefix(_) | Component::RootDir))
+    {
+        return Err(anyhow!("tx_hex_blob must be a relative path: {blob_ref:?}"));
+    }
+    let allowed_root = fs::canonicalize(allowed_manifest_root(manifest_dir))
+        .with_context(|| format!("canonicalizing manifest root for {}", manifest_dir.display()))?;
+    let joined = manifest_dir.join(rel);
+    let canonical = fs::canonicalize(&joined)
+        .with_context(|| format!("canonicalizing blob {}", joined.display()))?;
+    if !canonical.starts_with(&allowed_root) {
+        return Err(anyhow!(
+            "tx_hex_blob escapes allowed workspace root: {blob_ref:?}"
+        ));
+    }
+    Ok(canonical)
+}
+
 fn read_cached_tx_hex(cache_dir: &Path, txid: &str) -> Result<Option<String>> {
-    let path = cache_file_path(cache_dir, txid);
+    let path = cache_file_path(cache_dir, txid)?;
     if !path.exists() {
         return Ok(None);
     }
@@ -347,7 +406,7 @@ fn read_cached_tx_hex(cache_dir: &Path, txid: &str) -> Result<Option<String>> {
 
 fn write_cached_tx_hex(cache_dir: &Path, txid: &str, tx_hex: &str) -> Result<()> {
     fs::create_dir_all(cache_dir).with_context(|| format!("creating {}", cache_dir.display()))?;
-    let path = cache_file_path(cache_dir, txid);
+    let path = cache_file_path(cache_dir, txid)?;
     let payload = CacheFile {
         txid: txid.to_string(),
         tx_hex: tx_hex.to_string(),
@@ -357,8 +416,9 @@ fn write_cached_tx_hex(cache_dir: &Path, txid: &str, tx_hex: &str) -> Result<()>
     Ok(())
 }
 
-fn cache_file_path(cache_dir: &Path, txid: &str) -> PathBuf {
-    cache_dir.join(format!("{}.json", txid))
+fn cache_file_path(cache_dir: &Path, txid: &str) -> Result<PathBuf> {
+    validate_txid(txid)?;
+    Ok(cache_dir.join(format!("{}.json", txid)))
 }
 
 fn fetch_tx_hex_by_txid(rpc: &SimpleRpc, txid: &str) -> Result<String> {
@@ -420,5 +480,49 @@ impl SimpleRpc {
         }
         resp.result
             .ok_or_else(|| anyhow!("rpc {method} returned null result"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{cache_file_path, resolve_blob_path};
+    use std::fs;
+
+    #[test]
+    fn cache_file_path_rejects_non_hex_or_traversal_txid() {
+        let dir = std::env::temp_dir();
+        assert!(cache_file_path(&dir, "../escape").is_err());
+        assert!(cache_file_path(&dir, "abcd").is_err());
+        assert!(cache_file_path(&dir, &format!("{}g", "a".repeat(63))).is_err());
+        let ok = cache_file_path(&dir, &"a".repeat(64)).expect("valid 64-hex txid");
+        assert!(ok.ends_with(format!("{}.json", "a".repeat(64))));
+    }
+
+    #[test]
+    fn resolve_blob_path_rejects_absolute_and_escaping_paths() {
+        let root = std::env::temp_dir().join(format!("jb-fix-sec-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let nested = root.join("sub");
+        fs::create_dir_all(&nested).unwrap();
+        let outside = root.join("outside.json");
+        let inside = nested.join("inside.json");
+        fs::write(&outside, br#"{"tx_hex":"00"}"#).unwrap();
+        fs::write(&inside, br#"{"tx_hex":"00"}"#).unwrap();
+
+        assert!(resolve_blob_path(&nested, "inside.json").is_ok());
+        assert!(resolve_blob_path(&nested, "../outside.json").is_err());
+        assert!(resolve_blob_path(&nested, outside.to_str().unwrap()).is_err());
+
+        // Under fixtures/manifests, ../blobs and ../../corpus stay within workspace root.
+        let ws = root.join("ws");
+        let manifests = ws.join("fixtures").join("manifests");
+        let blobs = ws.join("fixtures").join("blobs");
+        fs::create_dir_all(&manifests).unwrap();
+        fs::create_dir_all(&blobs).unwrap();
+        fs::write(blobs.join("ok.json"), br#"{"tx_hex":"00"}"#).unwrap();
+        assert!(resolve_blob_path(&manifests, "../blobs/ok.json").is_ok());
+        assert!(resolve_blob_path(&manifests, "../../../outside.json").is_err());
+
+        let _ = fs::remove_dir_all(&root);
     }
 }

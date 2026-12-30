@@ -5,6 +5,8 @@ use sha2::{Digest, Sha256};
 use std::env;
 
 const BIP16_ENFORCEMENT_HEIGHT: u32 = 173_805;
+const MAX_STACK_ITEMS: usize = 1_000;
+const MAX_TOTAL_STACK_BYTES: usize = 1_048_576;
 
 pub fn run_testcase_rust(tc: &TestCase) -> ExecResult {
     let template = tc.core_template.as_ref();
@@ -392,7 +394,7 @@ fn apply_modeled_codeseparator(scriptcode: &[u8], codeseparator_pos: i32) -> Vec
         return scriptcode.to_vec();
     }
     let pos = codeseparator_pos as usize;
-    if pos + 1 >= scriptcode.len() {
+    if pos.saturating_add(1) >= scriptcode.len() {
         return Vec::new();
     }
     scriptcode[pos + 1..].to_vec()
@@ -774,44 +776,44 @@ fn decode_push_only_script(script: &[u8]) -> Result<Vec<Vec<u8>>, ScriptExecErro
             0x00 => out.push(Vec::new()),
             0x01..=0x4b => {
                 let n = opcode as usize;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err("malformed pushdata length", "0x00", 0));
                 }
                 out.push(script[i..i + n].to_vec());
                 i += n;
             }
             0x4c => {
-                if i + 1 > script.len() {
+                if script.len() - i < 1 {
                     return Err(script_err("malformed pushdata1 header", "0x4c", 0));
                 }
                 let n = script[i] as usize;
                 i += 1;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err("malformed pushdata1 length", "0x4c", 0));
                 }
                 out.push(script[i..i + n].to_vec());
                 i += n;
             }
             0x4d => {
-                if i + 2 > script.len() {
+                if script.len() - i < 2 {
                     return Err(script_err("malformed pushdata2 header", "0x4d", 0));
                 }
                 let n = u16::from_le_bytes([script[i], script[i + 1]]) as usize;
                 i += 2;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err("malformed pushdata2 length", "0x4d", 0));
                 }
                 out.push(script[i..i + n].to_vec());
                 i += n;
             }
             0x4e => {
-                if i + 4 > script.len() {
+                if script.len() - i < 4 {
                     return Err(script_err("malformed pushdata4 header", "0x4e", 0));
                 }
                 let n = u32::from_le_bytes([script[i], script[i + 1], script[i + 2], script[i + 3]])
                     as usize;
                 i += 4;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err("malformed pushdata4 length", "0x4e", 0));
                 }
                 out.push(script[i..i + n].to_vec());
@@ -836,11 +838,20 @@ fn build_p2wpkh_script_code(pubkey_hash: &[u8; 20]) -> Vec<u8> {
     s
 }
 
+/// Bitcoin Core `CastToBool`: empty, all-zero, and negative-zero (`0x00* 0x80`) are false.
 fn stack_is_truthy(top: Option<&Vec<u8>>) -> bool {
-    match top {
-        None => false,
-        Some(v) => v.iter().any(|b| *b != 0),
+    let Some(v) = top else {
+        return false;
+    };
+    for (idx, &b) in v.iter().enumerate() {
+        if b != 0 {
+            if idx == v.len() - 1 && b == 0x80 {
+                return false;
+            }
+            return true;
+        }
     }
+    false
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -876,6 +887,7 @@ fn execute_script(
 ) -> Result<(), ScriptExecError> {
     let mut i = 0usize;
     let mut last_opcode: String;
+    let mut stack_bytes: usize = stack.iter().map(Vec::len).sum();
     while i < script.len() {
         let opcode = script[i];
         i += 1;
@@ -890,18 +902,19 @@ fn execute_script(
             0x00 => stack.push(Vec::new()),
             0x01..=0x4b => {
                 let n = opcode as usize;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err(
                         "malformed pushdata length",
                         &last_opcode,
                         stack.len(),
                     ));
                 }
+                stack_bytes = stack_bytes.saturating_add(n);
                 stack.push(script[i..i + n].to_vec());
                 i += n;
             }
             0x4c => {
-                if i + 1 > script.len() {
+                if script.len() - i < 1 {
                     return Err(script_err(
                         "malformed pushdata1 header",
                         &last_opcode,
@@ -910,18 +923,19 @@ fn execute_script(
                 }
                 let n = script[i] as usize;
                 i += 1;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err(
                         "malformed pushdata1 length",
                         &last_opcode,
                         stack.len(),
                     ));
                 }
+                stack_bytes = stack_bytes.saturating_add(n);
                 stack.push(script[i..i + n].to_vec());
                 i += n;
             }
             0x4d => {
-                if i + 2 > script.len() {
+                if script.len() - i < 2 {
                     return Err(script_err(
                         "malformed pushdata2 header",
                         &last_opcode,
@@ -930,18 +944,19 @@ fn execute_script(
                 }
                 let n = u16::from_le_bytes([script[i], script[i + 1]]) as usize;
                 i += 2;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err(
                         "malformed pushdata2 length",
                         &last_opcode,
                         stack.len(),
                     ));
                 }
+                stack_bytes = stack_bytes.saturating_add(n);
                 stack.push(script[i..i + n].to_vec());
                 i += n;
             }
             0x4e => {
-                if i + 4 > script.len() {
+                if script.len() - i < 4 {
                     return Err(script_err(
                         "malformed pushdata4 header",
                         &last_opcode,
@@ -951,39 +966,54 @@ fn execute_script(
                 let n = u32::from_le_bytes([script[i], script[i + 1], script[i + 2], script[i + 3]])
                     as usize;
                 i += 4;
-                if i + n > script.len() {
+                if script.len() - i < n {
                     return Err(script_err(
                         "malformed pushdata4 length",
                         &last_opcode,
                         stack.len(),
                     ));
                 }
+                stack_bytes = stack_bytes.saturating_add(n);
                 stack.push(script[i..i + n].to_vec());
                 i += n;
             }
-            0x4f => stack.push(vec![0x81]),
+            0x4f => {
+                stack_bytes = stack_bytes.saturating_add(1);
+                stack.push(vec![0x81]);
+            }
             0x51..=0x60 => {
                 let n = opcode - 0x50;
+                stack_bytes = stack_bytes.saturating_add(1);
                 stack.push(vec![n]);
             }
             0x69 => {
                 let top = stack.pop().ok_or_else(|| {
                     script_err("stack underflow on OP_VERIFY", &last_opcode, stack.len())
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(top.len());
                 if !stack_is_truthy(Some(&top)) {
                     return Err(script_err("verify false", &last_opcode, stack.len()));
                 }
             }
             0x6a => return Err(script_err("op_return", &last_opcode, stack.len())),
             0x75 => {
-                let _ = stack.pop().ok_or_else(|| {
+                let top = stack.pop().ok_or_else(|| {
                     script_err("stack underflow on OP_DROP", &last_opcode, stack.len())
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(top.len());
             }
             0x76 => {
                 let top = stack.last().cloned().ok_or_else(|| {
                     script_err("stack underflow on OP_DUP", &last_opcode, stack.len())
                 })?;
+                if stack_bytes.saturating_add(top.len()) > MAX_TOTAL_STACK_BYTES {
+                    return Err(script_err(
+                        "stack memory limit exceeded",
+                        &last_opcode,
+                        stack.len(),
+                    ));
+                }
+                stack_bytes = stack_bytes.saturating_add(top.len());
                 stack.push(top);
             }
             0x82 => {
@@ -992,6 +1022,7 @@ fn execute_script(
                 })?;
                 let n = top.len();
                 if n <= 252 {
+                    stack_bytes = stack_bytes.saturating_add(1);
                     stack.push(vec![n as u8]);
                 } else {
                     return Err(script_err(
@@ -1008,7 +1039,9 @@ fn execute_script(
                 let b = stack.pop().ok_or_else(|| {
                     script_err("stack underflow on OP_EQUAL", &last_opcode, stack.len())
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(a.len() + b.len());
                 if a == b {
+                    stack_bytes = stack_bytes.saturating_add(1);
                     stack.push(vec![1]);
                 } else {
                     stack.push(Vec::new());
@@ -1029,6 +1062,7 @@ fn execute_script(
                         stack.len(),
                     )
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(a.len() + b.len());
                 if a != b {
                     return Err(script_err(
                         "equalverify mismatch",
@@ -1041,30 +1075,35 @@ fn execute_script(
                 let v = stack.pop().ok_or_else(|| {
                     script_err("stack underflow on OP_HASH160", &last_opcode, stack.len())
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(v.len()).saturating_add(20);
                 stack.push(hash160(&v).to_vec());
             }
             0xac => {
-                let _pubkey = stack.pop().ok_or_else(|| {
+                let pubkey = stack.pop().ok_or_else(|| {
                     script_err("stack underflow on OP_CHECKSIG", &last_opcode, stack.len())
                 })?;
-                let _sig = stack.pop().ok_or_else(|| {
+                let sig = stack.pop().ok_or_else(|| {
                     script_err("stack underflow on OP_CHECKSIG", &last_opcode, stack.len())
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(pubkey.len() + sig.len());
                 if checksig_true {
+                    stack_bytes = stack_bytes.saturating_add(1);
                     stack.push(vec![1]);
                 } else {
                     return Err(script_err("checksighook-false", &last_opcode, stack.len()));
                 }
             }
             0xae => {
-                let _n_keys = stack.pop().ok_or_else(|| {
+                let n_keys = stack.pop().ok_or_else(|| {
                     script_err(
                         "stack underflow on OP_CHECKMULTISIG",
                         &last_opcode,
                         stack.len(),
                     )
                 })?;
+                stack_bytes = stack_bytes.saturating_sub(n_keys.len());
                 if checksig_true {
+                    stack_bytes = stack_bytes.saturating_add(1);
                     stack.push(vec![1]);
                 } else {
                     return Err(script_err(
@@ -1075,6 +1114,13 @@ fn execute_script(
                 }
             }
             _ => return Err(script_err("unsupported opcode", &last_opcode, stack.len())),
+        }
+        if stack.len() > MAX_STACK_ITEMS || stack_bytes > MAX_TOTAL_STACK_BYTES {
+            return Err(script_err(
+                "stack limit exceeded",
+                &last_opcode,
+                stack.len(),
+            ));
         }
     }
     Ok(())
@@ -1198,13 +1244,20 @@ fn parse_transaction(tx_hex: &str) -> Result<Transaction, ()> {
         i = advance(&bytes, i, 2)?;
     }
 
-    let vin_count = read_varint(&bytes, &mut i).ok_or(())? as usize;
+    let vin_count = read_varint(&bytes, &mut i)
+        .and_then(|v| usize::try_from(v).ok())
+        .ok_or(())?;
+    if vin_count > (bytes.len() - i) / 41 {
+        return Err(());
+    }
     let mut inputs = Vec::with_capacity(vin_count);
     for _ in 0..vin_count {
         let txid_le = read_bytes(&bytes, &mut i, 32).ok_or(())?;
         let txid_hex: String = txid_le.iter().rev().map(|b| format!("{:02x}", b)).collect();
         let vout = read_u32_le(&bytes, &mut i).ok_or(())?;
-        let script_len = read_varint(&bytes, &mut i).ok_or(())? as usize;
+        let script_len = read_varint(&bytes, &mut i)
+            .and_then(|v| usize::try_from(v).ok())
+            .ok_or(())?;
         let script_sig = read_bytes(&bytes, &mut i, script_len).ok_or(())?.to_vec();
         let sequence = read_u32_le(&bytes, &mut i).ok_or(())?;
         inputs.push(TxIn {
@@ -1215,11 +1268,18 @@ fn parse_transaction(tx_hex: &str) -> Result<Transaction, ()> {
         });
     }
 
-    let vout_count = read_varint(&bytes, &mut i).ok_or(())? as usize;
+    let vout_count = read_varint(&bytes, &mut i)
+        .and_then(|v| usize::try_from(v).ok())
+        .ok_or(())?;
+    if vout_count > (bytes.len() - i) / 9 {
+        return Err(());
+    }
     let mut outputs = Vec::with_capacity(vout_count);
     for _ in 0..vout_count {
         let value_sats = read_u64_le(&bytes, &mut i).ok_or(())?;
-        let spk_len = read_varint(&bytes, &mut i).ok_or(())? as usize;
+        let spk_len = read_varint(&bytes, &mut i)
+            .and_then(|v| usize::try_from(v).ok())
+            .ok_or(())?;
         let script_pubkey = read_bytes(&bytes, &mut i, spk_len).ok_or(())?.to_vec();
         outputs.push(TxOut {
             value_sats,
@@ -1229,10 +1289,17 @@ fn parse_transaction(tx_hex: &str) -> Result<Transaction, ()> {
 
     if has_witness {
         for input in &mut inputs {
-            let item_count = read_varint(&bytes, &mut i).ok_or(())? as usize;
+            let item_count = read_varint(&bytes, &mut i)
+                .and_then(|v| usize::try_from(v).ok())
+                .ok_or(())?;
+            if item_count > bytes.len() - i {
+                return Err(());
+            }
             let mut items = Vec::with_capacity(item_count);
             for _ in 0..item_count {
-                let n = read_varint(&bytes, &mut i).ok_or(())? as usize;
+                let n = read_varint(&bytes, &mut i)
+                    .and_then(|v| usize::try_from(v).ok())
+                    .ok_or(())?;
                 let item = read_bytes(&bytes, &mut i, n).ok_or(())?.to_vec();
                 items.push(item);
             }
@@ -1254,7 +1321,7 @@ fn parse_transaction(tx_hex: &str) -> Result<Transaction, ()> {
 }
 
 fn advance(bytes: &[u8], idx: usize, n: usize) -> Result<usize, ()> {
-    let next = idx.saturating_add(n);
+    let next = idx.checked_add(n).ok_or(())?;
     if next > bytes.len() {
         return Err(());
     }
@@ -1557,5 +1624,43 @@ mod tests {
             out.details.get("sighash_single_bug").map(String::as_str),
             Some("true")
         );
+    }
+
+    #[test]
+    fn stack_truthiness_treats_negative_zero_as_false() {
+        assert!(!super::stack_is_truthy(None));
+        assert!(!super::stack_is_truthy(Some(&vec![])));
+        assert!(!super::stack_is_truthy(Some(&vec![0x00])));
+        assert!(!super::stack_is_truthy(Some(&vec![0x80])));
+        assert!(!super::stack_is_truthy(Some(&vec![0x00, 0x80])));
+        assert!(super::stack_is_truthy(Some(&vec![0x80, 0x00])));
+        assert!(super::stack_is_truthy(Some(&vec![0x01])));
+        // OP_PUSH1 0x80 OP_VERIFY must fail in Bitcoin Script.
+        let mut stack = Vec::new();
+        let mut trace = Vec::new();
+        let err = execute_script(
+            &[0x01, 0x80, 0x69],
+            &mut stack,
+            true,
+            ScriptPhase::ScriptSig,
+            &mut trace,
+        )
+        .expect_err("negative zero must fail OP_VERIFY");
+        assert!(err.reason.contains("verify false"));
+    }
+
+    #[test]
+    fn parse_transaction_and_script_reject_oom_bombs() {
+        // Huge varint vin_count must return Err without OOM abort.
+        assert!(super::parse_transaction("01000000ffffffffffffffffffff").is_err());
+
+        // OP_DUP loop exceeding MAX_STACK_ITEMS must error cleanly.
+        let mut script = vec![0x51]; // OP_1
+        script.resize(1 + super::MAX_STACK_ITEMS + 5, 0x76); // OP_DUP
+        let mut stack = Vec::new();
+        let mut trace = Vec::new();
+        let err = execute_script(&script, &mut stack, true, ScriptPhase::ScriptSig, &mut trace)
+            .expect_err("must reject excessive stack growth");
+        assert!(err.reason.contains("stack"));
     }
 }
