@@ -1,8 +1,27 @@
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, anyhow};
 use chrono::Utc;
 use jb_model::{DivergenceEvent, TestCase};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
+
+/// Validates that an untrusted identifier is a single safe path component (no separators,
+/// traversal segments, drive prefixes, NUL, or control characters).
+pub fn validate_safe_path_segment(id: &str) -> Result<()> {
+    if id.is_empty()
+        || id.len() > 200
+        || id == "."
+        || id == ".."
+        || id.contains(['/', '\\', ':', '\0'])
+        || id.chars().any(|c| c.is_control())
+    {
+        return Err(anyhow!("unsafe path segment: {id:?}"));
+    }
+    let mut comps = Path::new(id).components();
+    match (comps.next(), comps.next()) {
+        (Some(Component::Normal(_)), None) => Ok(()),
+        _ => Err(anyhow!("unsafe path segment: {id:?}")),
+    }
+}
 
 pub fn load_corpus(dir: &Path) -> Result<Vec<TestCase>> {
     let mut cases = Vec::new();
@@ -29,6 +48,7 @@ pub fn write_divergence_event(
     event: &DivergenceEvent,
     case: &TestCase,
 ) -> Result<PathBuf> {
+    validate_safe_path_segment(&event.testcase_id)?;
     let day = Utc::now().format("%Y-%m-%d").to_string();
     let out_dir = base_dir.join(day);
     fs::create_dir_all(&out_dir).with_context(|| format!("creating {}", out_dir.display()))?;
@@ -127,6 +147,36 @@ mod tests {
         };
         let path = write_divergence_event(&temp, &event, &case).expect("write event");
         assert!(path.exists());
+        let _ = std::fs::remove_dir_all(&temp);
+    }
+
+    #[test]
+    fn rejects_path_traversal_testcase_ids() {
+        let temp = std::env::temp_dir().join(format!("jb-artifacts-trav-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&temp);
+        std::fs::create_dir_all(&temp).expect("create artifact dir");
+
+        let case = sample_case();
+        for bad_id in ["../escape", "..\\escape", "a/b", "C:evil", "", ".", ".."] {
+            let event = DivergenceEvent {
+                testcase_id: bad_id.to_string(),
+                core: ExecResult::ok(),
+                rust: ExecResult::err("mismatch"),
+                core_allowed: true,
+                rust_ok: false,
+                core_reason: None,
+                rust_reason: Some("mismatch".to_string()),
+                normalized_class: "UNCLASSIFIED".to_string(),
+                mutations_applied: Vec::new(),
+                diff_summary: "ok mismatch".to_string(),
+                timestamp: Utc::now(),
+                artifacts: vec![],
+            };
+            assert!(
+                write_divergence_event(&temp, &event, &case).is_err(),
+                "expected traversal id {bad_id:?} to be rejected"
+            );
+        }
         let _ = std::fs::remove_dir_all(&temp);
     }
 }

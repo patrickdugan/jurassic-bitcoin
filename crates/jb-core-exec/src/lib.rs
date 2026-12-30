@@ -218,7 +218,11 @@ fn run_spend_harness_template(rpc: &RpcClient, template: &CoreTemplate) -> Resul
         )));
     }
     let state = ensure_harness_state(rpc)?;
-    let fee_sats = template.feerate_sats_vb.unwrap_or(2).max(1) * 150;
+    let fee_sats = template
+        .feerate_sats_vb
+        .unwrap_or(2)
+        .max(1)
+        .saturating_mul(150);
     let signed_hex = build_signed_spend_harness_tx(&state, fee_sats)?;
     testmempoolaccept_result(
         &state,
@@ -303,7 +307,7 @@ fn testmempoolaccept_result_direct(
 }
 
 fn build_signed_spend_harness_tx(state: &HarnessState, fee_sats: u64) -> Result<String> {
-    if state.funding.amount_sats <= fee_sats + 330 {
+    if state.funding.amount_sats <= fee_sats.saturating_add(330) {
         return Err(anyhow!(
             "funding outpoint too small: {} sats",
             state.funding.amount_sats
@@ -677,34 +681,53 @@ fn parse_input_outpoints(tx_hex: &str) -> Result<Vec<TxInputOutpoint>> {
         i = advance(&tx, i, 2)?;
     }
 
-    let vin_count = read_varint(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
-    let mut outpoints = Vec::with_capacity(vin_count as usize);
+    let vin_count = read_varint(&tx, &mut i)
+        .and_then(|v| usize::try_from(v).ok())
+        .ok_or_else(|| anyhow!("invalid tx encoding"))?;
+    if vin_count > (tx.len() - i) / 41 {
+        return Err(anyhow!("invalid tx encoding"));
+    }
+    let mut outpoints = Vec::with_capacity(vin_count);
     for _ in 0..vin_count {
         let txid_le = read_bytes(&tx, &mut i, 32).ok_or_else(|| anyhow!("invalid tx encoding"))?;
         let txid = txid_le.iter().rev().map(|b| format!("{:02x}", b)).collect();
         let vout = read_u32_le(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
         outpoints.push(TxInputOutpoint { txid, vout });
 
-        let script_len = read_varint(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
-        i = advance(&tx, i, script_len as usize)?;
+        let script_len = read_varint(&tx, &mut i)
+            .and_then(|v| usize::try_from(v).ok())
+            .ok_or_else(|| anyhow!("invalid tx encoding"))?;
+        i = advance(&tx, i, script_len)?;
         i = advance(&tx, i, 4)?; // sequence
     }
 
-    let vout_count = read_varint(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
+    let vout_count = read_varint(&tx, &mut i)
+        .and_then(|v| usize::try_from(v).ok())
+        .ok_or_else(|| anyhow!("invalid tx encoding"))?;
+    if vout_count > (tx.len() - i) / 9 {
+        return Err(anyhow!("invalid tx encoding"));
+    }
     for _ in 0..vout_count {
         i = advance(&tx, i, 8)?; // value
-        let spk_len = read_varint(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
-        i = advance(&tx, i, spk_len as usize)?;
+        let spk_len = read_varint(&tx, &mut i)
+            .and_then(|v| usize::try_from(v).ok())
+            .ok_or_else(|| anyhow!("invalid tx encoding"))?;
+        i = advance(&tx, i, spk_len)?;
     }
 
     if has_witness {
         for _ in 0..vin_count {
-            let item_count =
-                read_varint(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
+            let item_count = read_varint(&tx, &mut i)
+                .and_then(|v| usize::try_from(v).ok())
+                .ok_or_else(|| anyhow!("invalid tx encoding"))?;
+            if item_count > tx.len() - i {
+                return Err(anyhow!("invalid tx encoding"));
+            }
             for _ in 0..item_count {
-                let item_len =
-                    read_varint(&tx, &mut i).ok_or_else(|| anyhow!("invalid tx encoding"))?;
-                i = advance(&tx, i, item_len as usize)?;
+                let item_len = read_varint(&tx, &mut i)
+                    .and_then(|v| usize::try_from(v).ok())
+                    .ok_or_else(|| anyhow!("invalid tx encoding"))?;
+                i = advance(&tx, i, item_len)?;
             }
         }
     }
@@ -717,7 +740,9 @@ fn parse_input_outpoints(tx_hex: &str) -> Result<Vec<TxInputOutpoint>> {
 }
 
 fn advance(bytes: &[u8], idx: usize, n: usize) -> Result<usize> {
-    let next = idx.saturating_add(n);
+    let next = idx
+        .checked_add(n)
+        .ok_or_else(|| anyhow!("invalid tx encoding"))?;
     if next > bytes.len() {
         return Err(anyhow!("invalid tx encoding"));
     }
@@ -792,5 +817,12 @@ mod tests {
     fn state_path_resolution_has_default() {
         let path = resolve_state_path();
         assert!(!path.as_os_str().is_empty());
+    }
+
+    #[test]
+    fn parse_input_outpoints_rejects_huge_varint_without_oom() {
+        // 13-byte tx claiming vin_count = u64::MAX must fail cleanly without OOM abort.
+        let huge_vin_hex = "01000000ffffffffffffffffffff";
+        assert!(super::parse_input_outpoints(huge_vin_hex).is_err());
     }
 }

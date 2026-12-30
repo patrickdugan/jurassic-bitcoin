@@ -5,7 +5,7 @@ use jb_consensus_profile::{
     ContextView as ProfileContextView, epoch_for_height, flags_for_context,
 };
 use jb_core_exec::{doctor_report, mint_seed_testcase, run_testcase_core};
-use jb_corpus::{load_corpus, write_divergence_event};
+use jb_corpus::{load_corpus, validate_safe_path_segment, write_divergence_event};
 use jb_diff::diff_results;
 use jb_fixtures::{
     FetchReport, FixtureOptions, default_cache_dir, fetch_txid_fixtures, load_manifest,
@@ -286,6 +286,7 @@ fn reduce(event_path: &Path, artifacts: &Path) -> Result<()> {
         fs::read(event_path).with_context(|| format!("reading event {}", event_path.display()))?;
     let event: jb_model::DivergenceEvent =
         serde_json::from_slice(&bytes).context("parsing event json")?;
+    validate_safe_path_segment(&event.testcase_id)?;
     let day_dir = event_path
         .parent()
         .with_context(|| format!("missing parent dir for {}", event_path.display()))?;
@@ -294,6 +295,7 @@ fn reduce(event_path: &Path, artifacts: &Path) -> Result<()> {
         .with_context(|| format!("reading testcase {}", case_path.display()))?;
     let case: TestCase = serde_json::from_slice(&case_bytes).context("parsing testcase json")?;
     let reduced = reduce_divergence(&case);
+    validate_safe_path_segment(&reduced.id)?;
     let out = artifacts.join("reduced");
     fs::create_dir_all(&out).with_context(|| format!("creating {}", out.display()))?;
     let reduced_path = out.join(format!("{}-reduced.json", reduced.id));
@@ -1687,6 +1689,7 @@ fn demo_run(
         let (event, case, event_path) = &all_events[idx];
         best_event_path = Some(event_path.clone());
         let reduced = reduce_divergence(case);
+        validate_safe_path_segment(&reduced.id)?;
         let out = reduced_dir.join(format!("{}.json", reduced.id));
         fs::write(&out, serde_json::to_vec_pretty(&reduced)?)
             .with_context(|| format!("writing {}", out.display()))?;
@@ -1782,6 +1785,7 @@ fn replay_era(
     }
 
     for (window, cases) in fixtures_by_window {
+        validate_safe_path_segment(&window)?;
         let epoch_dir = out_dir.join(&window);
         fs::create_dir_all(&epoch_dir)
             .with_context(|| format!("creating {}", epoch_dir.display()))?;
@@ -2251,16 +2255,26 @@ struct SegwitOneInputTx {
     locktime: [u8; 4],
 }
 
+fn read_slice<'a>(bytes: &'a [u8], idx: &mut usize, n: usize, label: &str) -> Result<&'a [u8]> {
+    let end = idx
+        .checked_add(n)
+        .ok_or_else(|| anyhow!("{label} offset overflow"))?;
+    let out = bytes
+        .get(*idx..end)
+        .ok_or_else(|| anyhow!("{label} out of bounds"))?;
+    *idx = end;
+    Ok(out)
+}
+
 fn parse_segwit_tx_one_input(tx_hex: &str) -> Result<SegwitOneInputTx> {
     let bytes = hex::decode(tx_hex).context("decode tx hex")?;
     let mut i = 0usize;
     if bytes.len() < 10 {
         return Err(anyhow!("tx too short"));
     }
-    let version = bytes[i..i + 4]
+    let version = read_slice(&bytes, &mut i, 4, "version")?
         .try_into()
         .map_err(|_| anyhow!("version parse"))?;
-    i += 4;
     if bytes.get(i) != Some(&0x00) || bytes.get(i + 1) != Some(&0x01) {
         return Err(anyhow!("not segwit marker/flag tx"));
     }
@@ -2269,51 +2283,58 @@ fn parse_segwit_tx_one_input(tx_hex: &str) -> Result<SegwitOneInputTx> {
     if vin != 1 {
         return Err(anyhow!("expected one input, got {}", vin));
     }
-    let prev_txid_le = bytes[i..i + 32]
+    let prev_txid_le = read_slice(&bytes, &mut i, 32, "prev txid")?
         .try_into()
         .map_err(|_| anyhow!("prev txid parse"))?;
-    i += 32;
-    let prev_vout = bytes[i..i + 4]
+    let prev_vout = read_slice(&bytes, &mut i, 4, "prev vout")?
         .try_into()
         .map_err(|_| anyhow!("prev vout parse"))?;
-    i += 4;
-    let script_len = read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("script len"))?;
-    let script_sig = bytes[i..i + script_len as usize].to_vec();
-    i += script_len as usize;
-    let sequence = bytes[i..i + 4]
+    let script_len = usize::try_from(
+        read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("script len"))?,
+    )
+    .map_err(|_| anyhow!("script len overflow"))?;
+    let script_sig = read_slice(&bytes, &mut i, script_len, "script_sig")?.to_vec();
+    let sequence = read_slice(&bytes, &mut i, 4, "sequence")?
         .try_into()
         .map_err(|_| anyhow!("sequence parse"))?;
-    i += 4;
 
     let out_count_pos = i;
-    let vout_count = read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("vout count"))?;
+    let vout_count = usize::try_from(
+        read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("vout count"))?,
+    )
+    .map_err(|_| anyhow!("vout count overflow"))?;
+    if vout_count > (bytes.len() - i) / 9 {
+        return Err(anyhow!("vout count exceeds tx length"));
+    }
     for _ in 0..vout_count {
-        i += 8;
-        let spk_len = read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("spk len"))?;
-        i += spk_len as usize;
-        if i > bytes.len() {
-            return Err(anyhow!("malformed vout"));
-        }
+        let _ = read_slice(&bytes, &mut i, 8, "vout value")?;
+        let spk_len = usize::try_from(
+            read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("spk len"))?,
+        )
+        .map_err(|_| anyhow!("spk len overflow"))?;
+        let _ = read_slice(&bytes, &mut i, spk_len, "vout script")?;
     }
     let outputs_raw = bytes[out_count_pos..i].to_vec();
 
-    let witness_count = read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("wit count"))?;
-    let mut witness_items = Vec::new();
+    let witness_count = usize::try_from(
+        read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("wit count"))?,
+    )
+    .map_err(|_| anyhow!("wit count overflow"))?;
+    if witness_count > bytes.len() - i {
+        return Err(anyhow!("witness count exceeds tx length"));
+    }
+    let mut witness_items = Vec::with_capacity(witness_count);
     for _ in 0..witness_count {
-        let n = read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("wit item len"))?;
-        let item = bytes
-            .get(i..i + n as usize)
-            .ok_or_else(|| anyhow!("wit item bytes"))?
-            .to_vec();
-        i += n as usize;
+        let n = usize::try_from(
+            read_varint_bytes(&bytes, &mut i).ok_or_else(|| anyhow!("wit item len"))?,
+        )
+        .map_err(|_| anyhow!("wit item len overflow"))?;
+        let item = read_slice(&bytes, &mut i, n, "wit item bytes")?.to_vec();
         witness_items.push(item);
     }
-    let locktime = bytes
-        .get(i..i + 4)
-        .ok_or_else(|| anyhow!("locktime"))?
+    let locktime = read_slice(&bytes, &mut i, 4, "locktime")?
         .try_into()
         .map_err(|_| anyhow!("locktime parse"))?;
-    i += 4;
     if i != bytes.len() {
         return Err(anyhow!("unexpected trailing bytes"));
     }
@@ -2353,22 +2374,25 @@ fn serialize_segwit_tx_one_input(tx: &SegwitOneInputTx) -> String {
 
 fn read_varint_bytes(bytes: &[u8], idx: &mut usize) -> Option<u64> {
     let first = *bytes.get(*idx)?;
-    *idx += 1;
+    *idx = idx.checked_add(1)?;
     match first {
         0x00..=0xfc => Some(first as u64),
         0xfd => {
-            let raw = bytes.get(*idx..*idx + 2)?;
-            *idx += 2;
+            let end = idx.checked_add(2)?;
+            let raw = bytes.get(*idx..end)?;
+            *idx = end;
             Some(u16::from_le_bytes([raw[0], raw[1]]) as u64)
         }
         0xfe => {
-            let raw = bytes.get(*idx..*idx + 4)?;
-            *idx += 4;
+            let end = idx.checked_add(4)?;
+            let raw = bytes.get(*idx..end)?;
+            *idx = end;
             Some(u32::from_le_bytes([raw[0], raw[1], raw[2], raw[3]]) as u64)
         }
         _ => {
-            let raw = bytes.get(*idx..*idx + 8)?;
-            *idx += 8;
+            let end = idx.checked_add(8)?;
+            let raw = bytes.get(*idx..end)?;
+            *idx = end;
             Some(u64::from_le_bytes([
                 raw[0], raw[1], raw[2], raw[3], raw[4], raw[5], raw[6], raw[7],
             ]))
@@ -2704,9 +2728,13 @@ fn summarize_compare_offline(root: &Path) -> Result<CompareOutput> {
                     sighash_digests.insert(digest.clone());
                 }
             }
-            let testcase_path = event_path
-                .parent()
-                .map(|p| p.join(format!("{}-testcase.json", event.testcase_id)));
+            let testcase_path = if validate_safe_path_segment(&event.testcase_id).is_ok() {
+                event_path
+                    .parent()
+                    .map(|p| p.join(format!("{}-testcase.json", event.testcase_id)))
+            } else {
+                None
+            };
             let specimen_source = testcase_path
                 .as_ref()
                 .and_then(|p| fs::read(p).ok())
@@ -3263,19 +3291,21 @@ fn strip_height_suffix(testcase_id: &str) -> String {
 }
 
 fn shorten_hex(raw: &str) -> String {
-    if raw.len() <= 16 {
+    if raw.chars().count() <= 16 {
         raw.to_string()
     } else {
-        format!("{}...", &raw[..16])
+        let prefix: String = raw.chars().take(16).collect();
+        format!("{prefix}...")
     }
 }
 
 fn shorten_reason(raw: &str) -> String {
     const MAX: usize = 48;
-    if raw.len() <= MAX {
+    if raw.chars().count() <= MAX {
         raw.to_string()
     } else {
-        format!("{}...", &raw[..MAX])
+        let prefix: String = raw.chars().take(MAX).collect();
+        format!("{prefix}...")
     }
 }
 
@@ -3284,13 +3314,23 @@ fn blank_dash(raw: &str) -> &str {
 }
 
 fn latex_escape(raw: &str) -> String {
-    raw.replace('\\', "\\textbackslash{}")
-        .replace('_', "\\_")
-        .replace('&', "\\&")
-        .replace('%', "\\%")
-        .replace('#', "\\#")
-        .replace('{', "\\{")
-        .replace('}', "\\}")
+    let mut out = String::with_capacity(raw.len());
+    for ch in raw.chars() {
+        match ch {
+            '\\' => out.push_str("\\textbackslash{}"),
+            '_' => out.push_str("\\_"),
+            '&' => out.push_str("\\&"),
+            '%' => out.push_str("\\%"),
+            '#' => out.push_str("\\#"),
+            '$' => out.push_str("\\$"),
+            '{' => out.push_str("\\{"),
+            '}' => out.push_str("\\}"),
+            '~' => out.push_str("\\textasciitilde{}"),
+            '^' => out.push_str("\\textasciicircum{}"),
+            _ => out.push(ch),
+        }
+    }
+    out
 }
 
 fn load_labels_map(path: &Path) -> Result<BTreeMap<String, String>> {
@@ -3335,9 +3375,13 @@ fn build_museum_data(in_dir: &Path, labels: &BTreeMap<String, String>) -> Result
             Err(_) => continue,
         };
 
-        let testcase_path = event_path
-            .parent()
-            .map(|p| p.join(format!("{}-testcase.json", event.testcase_id)));
+        let testcase_path = if validate_safe_path_segment(&event.testcase_id).is_ok() {
+            event_path
+                .parent()
+                .map(|p| p.join(format!("{}-testcase.json", event.testcase_id)))
+        } else {
+            None
+        };
         let testcase_value = testcase_path
             .as_ref()
             .and_then(|p| fs::read(p).ok())
@@ -3805,26 +3849,42 @@ function apply(){
   renderRows();
   el('counts').textContent = `${state.filtered.length} specimens`;
 }
+function escHtml(v){
+  return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function safeHref(v){
+  const s = String(v ?? '').trim();
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s) || s.startsWith('//')) return null;
+  return s;
+}
+function makeLink(path, label){
+  const href = safeHref(path);
+  if (!href) return '';
+  return `<a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">${escHtml(label)}</a>`;
+}
 function renderRows(){
   const tbody = el('rows');
   tbody.innerHTML = '';
   for (const s of state.filtered){
     const tr = document.createElement('tr');
+    const links = [
+      makeLink(s.event_path, 'event'),
+      s.reduced_testcase_path ? makeLink(s.reduced_testcase_path, 'reduced') : '',
+      s.testcase_path ? makeLink(s.testcase_path, 'testcase') : '',
+    ].filter(Boolean).join(' | ');
     tr.innerHTML = `
-      <td><code>${s.specimen_id.slice(0,16)}</code><br/><span class="muted">${s.testcase_id}</span></td>
-      <td>${s.epoch}</td>
-      <td>${s.normalized_class}</td>
-      <td>${s.label||''}</td>
-      <td>${s.policy_allowed ? 'allowed' : 'rejected'}<br/><span class="muted">${s.policy_reason||''}${s.core_mode ? ` [${s.core_mode}]` : ''}</span></td>
-      <td>${s.core_reason||''}</td>
-      <td>${s.rust_reason||''}</td>
-      <td>${s.script_trace||''}</td>
-      <td>${(s.mutations_applied||[]).join(', ')}</td>
-      <td>
-        <a href="${s.event_path}" target="_blank">event</a>
-        ${s.reduced_testcase_path ? ` | <a href="${s.reduced_testcase_path}" target="_blank">reduced</a>` : ''}
-        ${s.testcase_path ? ` | <a href="${s.testcase_path}" target="_blank">testcase</a>` : ''}
-      </td>`;
+      <td><code>${escHtml((s.specimen_id||'').slice(0,16))}</code><br/><span class="muted">${escHtml(s.testcase_id)}</span></td>
+      <td>${escHtml(s.epoch)}</td>
+      <td>${escHtml(s.normalized_class)}</td>
+      <td>${escHtml(s.label||'')}</td>
+      <td>${s.policy_allowed ? 'allowed' : 'rejected'}<br/><span class="muted">${escHtml(s.policy_reason||'')}${s.core_mode ? ` [${escHtml(s.core_mode)}]` : ''}</span></td>
+      <td>${escHtml(s.core_reason||'')}</td>
+      <td>${escHtml(s.rust_reason||'')}</td>
+      <td>${escHtml(s.script_trace||'')}</td>
+      <td>${escHtml((s.mutations_applied||[]).join(', '))}</td>
+      <td>${links}</td>`;
     tbody.appendChild(tr);
   }
 }
@@ -3834,7 +3894,7 @@ function renderEpochSummary(){
   for (const e of state.data.epochs){
     const div = document.createElement('div');
     div.className = 'card';
-    div.innerHTML = `<strong>${e.epoch}</strong><div class="muted">${e.total_events} events</div><div class="muted">policy allowed=${e.policy_allowed_count} rejected=${e.policy_rejected_count}</div>`;
+    div.innerHTML = `<strong>${escHtml(e.epoch)}</strong><div class="muted">${escHtml(e.total_events)} events</div><div class="muted">policy allowed=${escHtml(e.policy_allowed_count)} rejected=${escHtml(e.policy_rejected_count)}</div>`;
     host.appendChild(div);
   }
 }
@@ -4338,5 +4398,27 @@ mod tests {
         assert!(latex.contains("DUMMYGRIND\\_TXID\\_AXIS"));
         assert!(latex.contains("post\\_bip16\\_h173805"));
         assert!(latex.contains("Dummy CHECKMULTISIG argument must be zero"));
+    }
+
+    #[test]
+    fn security_regressions_latex_segwit_parser_and_museum_xss() {
+        // Backslash must not be double-escaped into \textbackslash\{\}, and $, ^, ~ must be escaped.
+        assert_eq!(latex_escape(r"a\b$c^d~e"), r"a\textbackslash{}b\$c\textasciicircum{}d\textasciitilde{}e");
+
+        // Multi-byte UTF-8 truncation must never panic.
+        let utf8 = "🦀".repeat(20);
+        assert!(super::shorten_reason(&utf8).ends_with("...") || super::shorten_reason(&utf8).chars().count() <= 48);
+        assert!(shorten_hex(&utf8).ends_with("..."));
+
+        // Truncated or huge-varint segwit tx must return Err without panicking or OOM.
+        assert!(super::parse_segwit_tx_one_input("01000000000101").is_err());
+        assert!(super::parse_segwit_tx_one_input("01000000000101000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffff00000000").is_err());
+
+        // Museum HTML template must escape interpolated fields and guard href schemes.
+        let html = super::museum_html_template();
+        assert!(html.contains("function escHtml("));
+        assert!(html.contains("function safeHref("));
+        assert!(html.contains("rel=\"noopener noreferrer\""));
+        assert!(!html.contains("<td>${s.epoch}</td>"));
     }
 }

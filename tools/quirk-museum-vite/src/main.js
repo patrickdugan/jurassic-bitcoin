@@ -450,7 +450,7 @@ function renderEpoch() {
     </div>
     <div class="class-row">
       ${Object.entries(epochSummary?.counts_by_normalized_class || {})
-        .map(([klass, count]) => `<span class="class-pill class-${klass}">${escapeHtml(klass)}: ${count}</span>`)
+        .map(([klass, count]) => `<span class="class-pill class-${safeCssToken(klass)}">${escapeHtml(klass)}: ${escapeHtml(count)}</span>`)
         .join('')}
     </div>
   `;
@@ -496,9 +496,9 @@ function renderDetail(specimen) {
     <p><strong>Trace:</strong> ${escapeHtml(trace)}</p>
     <p><strong>Mutations:</strong> ${escapeHtml(mutations)}</p>
     <p class="detail-links">
-      <a href="${specimen.event_path}" target="_blank" rel="noreferrer">event.json</a>
-      ${specimen.testcase_path ? `<a href="${specimen.testcase_path}" target="_blank" rel="noreferrer">testcase.json</a>` : ''}
-      ${specimen.reduced_testcase_path ? `<a href="${specimen.reduced_testcase_path}" target="_blank" rel="noreferrer">reduced.json</a>` : ''}
+      ${renderArtifactLink(specimen.event_path, 'event.json')}
+      ${specimen.testcase_path ? renderArtifactLink(specimen.testcase_path, 'testcase.json') : ''}
+      ${specimen.reduced_testcase_path ? renderArtifactLink(specimen.reduced_testcase_path, 'reduced.json') : ''}
     </p>
   `;
 }
@@ -529,7 +529,7 @@ function renderGraftMap() {
     const card = document.createElement('article');
     card.className = 'motif-card';
     card.innerHTML = `
-      <span class="motif-index">0${motifId}</span>
+      <span class="motif-index">0${escapeHtml(motifId)}</span>
       <h3>${escapeHtml(motif.name)}</h3>
       <p>${escapeHtml((motif.bitcoin_code_handles || []).join('; '))}</p>
       <div class="mini-pills">
@@ -728,12 +728,51 @@ function renderMotifMechanic(item) {
 }
 
 function renderSourceLink(link) {
+  const safeUrl = safeHttpUrl(link?.url);
+  if (!safeUrl) {
+    return `
+      <span>
+        <span>${escapeHtml(link?.label || link?.id || 'Bitcoin Core source')}</span>
+        <small>${escapeHtml(link?.why || '')}</small>
+      </span>
+    `;
+  }
   return `
-    <a href="${escapeAttr(link.url)}" target="_blank" rel="noreferrer">
+    <a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer">
       <span>${escapeHtml(link.label || link.id || 'Bitcoin Core source')}</span>
       <small>${escapeHtml(link.why || '')}</small>
     </a>
   `;
+}
+
+function renderArtifactLink(path, label) {
+  const safeHref = safeArtifactHref(path);
+  if (!safeHref) return '';
+  return `<a href="${escapeAttr(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
+
+function safeHttpUrl(url) {
+  const raw = String(url ?? '').trim();
+  if (!raw || !/^https?:\/\//i.test(raw)) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    return parsed.href;
+  } catch {
+    return null;
+  }
+}
+
+function safeArtifactHref(href) {
+  const raw = String(href ?? '').trim();
+  if (!raw) return null;
+  if (/^https?:\/\//i.test(raw)) return safeHttpUrl(raw);
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith('//')) return null;
+  return raw;
+}
+
+function safeCssToken(value) {
+  return String(value ?? '').replace(/[^A-Za-z0-9_-]/g, '_');
 }
 
 function truncate(v, max) {
